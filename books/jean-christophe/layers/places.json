@@ -1,0 +1,686 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Rhine to Paris, Switzerland, and Rome.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Several places are not named in the book and are put where they seem to fit, marked uncertain. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "town",
+ "author": "Romain Rolland",
+ "view": {
+  "center": [
+   6.5,
+   47.8
+  ],
+  "zoom": 4.6,
+  "minZoom": 3.2,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "town",
+   "name": "Christophe’s town",
+   "lat": 50.74,
+   "lon": 7.1,
+   "region": "Germany",
+   "about": "The unnamed seat of a small princely court, where Christophe is born. The book never names it. It is placed here near Bonn, Beethoven’s birthplace, as a guess.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c004-p0054",
+    "c005-p0003",
+    "c010-p0001"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "cologne",
+   "name": "Cologne",
+   "lat": 50.938,
+   "lon": 6.96,
+   "region": "Germany",
+   "about": "The great Rhine city downstream, where Christophe goes to give concerts.",
+   "named": [
+    "c004-p0054",
+    "c005-p0083",
+    "c013-p0003",
+    "c014-p0198",
+    "c018-p0301"
+   ],
+   "first": "c004-p0054"
+  },
+  {
+   "id": "dusseldorf",
+   "name": "Düsseldorf",
+   "lat": 51.227,
+   "lon": 6.773,
+   "region": "Germany",
+   "about": "Another Rhine city on Christophe’s concert tour.",
+   "named": [
+    "c014-p0198"
+   ],
+   "first": "c014-p0198"
+  },
+  {
+   "id": "coblentz",
+   "name": "Coblentz (Koblenz)",
+   "lat": 50.357,
+   "lon": 7.589,
+   "region": "Germany",
+   "about": "Where the Moselle joins the Rhine. Uncle Gottfried uses it to measure greatness.",
+   "named": [
+    "c006-p0146"
+   ],
+   "first": "c006-p0146"
+  },
+  {
+   "id": "mainz",
+   "name": "Mainz",
+   "lat": 49.993,
+   "lon": 8.247,
+   "region": "Germany",
+   "about": "A Rhine port upstream, one end of the steamer run.",
+   "named": [
+    "c013-p0003",
+    "c021-p0019"
+   ],
+   "first": "c013-p0003"
+  },
+  {
+   "id": "frankfurt",
+   "name": "Frankfurt",
+   "lat": 50.11,
+   "lon": 8.682,
+   "region": "Germany",
+   "about": "A few hours away by train. Christophe follows the French players there.",
+   "named": [
+    "c010-p0138",
+    "c018-p0182"
+   ],
+   "first": "c010-p0138"
+  },
+  {
+   "id": "mannheim",
+   "name": "Mannheim",
+   "lat": 49.489,
+   "lon": 8.467,
+   "region": "Germany",
+   "about": "The musicians of the Kraffts’ part of the Rhine are known as far as here.",
+   "named": [
+    "c004-p0054"
+   ],
+   "first": "c004-p0054"
+  },
+  {
+   "id": "thuringia",
+   "name": "Schulz’s town",
+   "lat": 50.93,
+   "lon": 11.32,
+   "region": "Germany",
+   "about": "A little university town in Thuringia, not named, where old Schulz lives. The position is a guess.",
+   "approx": true,
+   "named": [
+    "c018-p0409"
+   ],
+   "first": "c018-p0409"
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "lat": 52.52,
+   "lon": 13.405,
+   "region": "Germany",
+   "about": "The capital of the Empire, where the young Hassler lives and the Kerichs come from.",
+   "named": [
+    "c006-p0018",
+    "c010-p0001",
+    "c018-p0408",
+    "c019-p0026",
+    "c042-p0043"
+   ],
+   "first": "c006-p0018"
+  },
+  {
+   "id": "antwerp",
+   "name": "Antwerp",
+   "lat": 51.22,
+   "lon": 4.4,
+   "region": "Germany",
+   "about": "The Flemish port the Kraffts came from.",
+   "named": [
+    "c005-p0003",
+    "c022-p0012"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Paris",
+   "about": "Where Christophe spends the middle years of his life.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c018-p0002",
+    "c019-p0351",
+    "c021-p0001",
+    "c022-p0008",
+    "c023-p0001",
+    "c025-p0047",
+    "c027-p0003",
+    "c028-p0002",
+    "c029-p0007",
+    "c031-p0002",
+    "c034-p0094",
+    "c035-p0001",
+    "c041-p0004",
+    "c042-p0001",
+    "c043-p0003",
+    "c044-p0004"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "plantes",
+   "name": "Jardin des Plantes",
+   "lat": 48.844,
+   "lon": 2.36,
+   "region": "Paris",
+   "about": "The botanical garden near which the Jeannins and later Olivier live.",
+   "named": [
+    "c025-p0127",
+    "c027-p0004"
+   ],
+   "first": "c025-p0127"
+  },
+  {
+   "id": "schola",
+   "name": "Rue Saint-Jacques",
+   "lat": 48.842,
+   "lon": 2.341,
+   "region": "Paris",
+   "about": "The street of the music school that the book calls a temple.",
+   "named": [
+    "c021-p0300"
+   ],
+   "first": "c021-p0300"
+  },
+  {
+   "id": "louvre",
+   "name": "The Louvre",
+   "lat": 48.861,
+   "lon": 2.337,
+   "region": "Paris",
+   "about": "The great museum, where Christophe wanders one evening.",
+   "named": [
+    "c021-p0284",
+    "c022-p0186",
+    "c023-p0133"
+   ],
+   "first": "c021-p0284"
+  },
+  {
+   "id": "notredame",
+   "name": "Notre Dame",
+   "lat": 48.853,
+   "lon": 2.35,
+   "region": "Paris",
+   "about": "The cathedral on the island in the Seine.",
+   "named": [
+    "c018-p0002",
+    "c022-p0186"
+   ],
+   "first": "c018-p0002"
+  },
+  {
+   "id": "invalides",
+   "name": "The Invalides",
+   "lat": 48.857,
+   "lon": 2.313,
+   "region": "Paris",
+   "about": "The old soldiers’ home under its gilded dome, with Napoleon’s tomb.",
+   "named": [
+    "c022-p0186"
+   ],
+   "first": "c022-p0186"
+  },
+  {
+   "id": "chatelet",
+   "name": "Théâtre du Châtelet",
+   "lat": 48.857,
+   "lon": 2.346,
+   "region": "Paris",
+   "about": "A theater where Sunday orchestral concerts were given, with cheap gallery seats.",
+   "named": [
+    "c021-p0379",
+    "c023-p0125",
+    "c025-p0165"
+   ],
+   "first": "c021-p0379"
+  },
+  {
+   "id": "luxembourg",
+   "name": "Luxembourg Gardens",
+   "lat": 48.846,
+   "lon": 2.337,
+   "region": "Paris",
+   "about": "The public garden on the Left Bank.",
+   "named": [
+    "c023-p0111",
+    "c025-p0197",
+    "c027-p0101",
+    "c028-p0184",
+    "c034-p0257",
+    "c044-p0090"
+   ],
+   "first": "c023-p0111"
+  },
+  {
+   "id": "denfert",
+   "name": "Place Denfert",
+   "lat": 48.834,
+   "lon": 2.332,
+   "region": "Paris",
+   "about": "The square in Montparnasse near which Christophe and Olivier share a flat.",
+   "named": [
+    "c027-p0111"
+   ],
+   "first": "c027-p0111"
+  },
+  {
+   "id": "montmartre",
+   "name": "Montmartre",
+   "lat": 48.886,
+   "lon": 2.343,
+   "region": "Paris",
+   "about": "The hill on the north side of the city.",
+   "named": [
+    "c023-p0115",
+    "c031-p0728"
+   ],
+   "first": "c023-p0115"
+  },
+  {
+   "id": "meudon",
+   "name": "Meudon",
+   "lat": 48.813,
+   "lon": 2.235,
+   "region": "Paris",
+   "about": "Woods just outside Paris.",
+   "named": [
+    "c023-p0112",
+    "c031-p0421"
+   ],
+   "first": "c023-p0112"
+  },
+  {
+   "id": "jeannins",
+   "name": "The Jeannins’ town",
+   "lat": 47.46,
+   "lon": 3.52,
+   "region": "France",
+   "about": "A small, sleepy canal town, not named. Rolland was born at Clamecy, and the pin is put there as a guess.",
+   "approx": true,
+   "named": [
+    "c025-p0002"
+   ],
+   "first": "c025-p0001"
+  },
+  {
+   "id": "pontarlier",
+   "name": "Pontarlier",
+   "lat": 46.904,
+   "lon": 6.355,
+   "region": "France",
+   "about": "The last French town on the railway to Switzerland.",
+   "named": [
+    "c025-p0256",
+    "c034-p0304"
+   ],
+   "first": "c025-p0256"
+  },
+  {
+   "id": "spiez",
+   "name": "Spiez",
+   "lat": 46.686,
+   "lon": 7.68,
+   "region": "Switzerland",
+   "about": "On the Lake of Thun. Above it lies the village of a summer holiday.",
+   "named": [
+    "c025-p0261"
+   ],
+   "first": "c025-p0256"
+  },
+  {
+   "id": "swisstown",
+   "name": "The Brauns’ city",
+   "lat": 47.56,
+   "lon": 7.59,
+   "region": "Switzerland",
+   "about": "A Swiss city of towers and factory chimneys, not named. It is placed at Basel as a guess.",
+   "approx": true,
+   "named": [
+    "c035-p0418"
+   ],
+   "first": "c034-p0304"
+  },
+  {
+   "id": "jura",
+   "name": "The Jura farm",
+   "lat": 47.25,
+   "lon": 7.0,
+   "region": "Switzerland",
+   "about": "A lonely farm high in the Swiss Jura. The position is a guess.",
+   "approx": true,
+   "named": [
+    "c036-p0006"
+   ],
+   "first": "c036-p0006"
+  },
+  {
+   "id": "lucerne",
+   "name": "Lucerne",
+   "lat": 47.05,
+   "lon": 8.309,
+   "region": "Switzerland",
+   "about": "Where a traveler changes for the St. Gothard railway.",
+   "named": [
+    "c035-p0416"
+   ],
+   "first": "c035-p0416"
+  },
+  {
+   "id": "altdorf",
+   "name": "Between Altorf and Goeschenen",
+   "lat": 46.78,
+   "lon": 8.63,
+   "region": "Switzerland",
+   "about": "A small station on the St. Gothard line.",
+   "approx": true,
+   "named": [
+    "c035-p0416"
+   ],
+   "first": "c035-p0416"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.894,
+   "lon": 12.483,
+   "region": "Italy",
+   "about": "Where Grazia lives, and where Christophe learns to see Italy.",
+   "major": true,
+   "named": [
+    "c001-p0004",
+    "c017-p0059",
+    "c021-p0331",
+    "c022-p0003",
+    "c025-p0020",
+    "c027-p0246",
+    "c028-p0067",
+    "c034-p0098",
+    "c041-p0005",
+    "c042-p0013",
+    "c043-p0018",
+    "c044-p0004"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "janiculum",
+   "name": "The Janiculum",
+   "lat": 41.891,
+   "lon": 12.461,
+   "region": "Italy",
+   "about": "A hill above the Tiber with a view over all Rome.",
+   "named": [
+    "c044-p0005"
+   ],
+   "first": "c044-p0005"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "town"
+  },
+  {
+   "at": "c004-p0054",
+   "kind": "mention",
+   "place": "mannheim"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "mention",
+   "place": "antwerp"
+  },
+  {
+   "at": "c006-p0146",
+   "kind": "mention",
+   "place": "coblentz"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "mention",
+   "place": "berlin"
+  },
+  {
+   "at": "c013-p0003",
+   "kind": "mention",
+   "place": "mainz"
+  },
+  {
+   "at": "c014-p0198",
+   "kind": "scene",
+   "place": "cologne"
+  },
+  {
+   "at": "c014-p0240",
+   "kind": "scene",
+   "place": "town"
+  },
+  {
+   "at": "c018-p0184",
+   "kind": "scene",
+   "place": "frankfurt"
+  },
+  {
+   "at": "c019-p0003",
+   "kind": "scene",
+   "place": "berlin"
+  },
+  {
+   "at": "c019-p0129",
+   "kind": "scene",
+   "place": "thuringia"
+  },
+  {
+   "at": "c019-p0339",
+   "kind": "scene",
+   "place": "town"
+  },
+  {
+   "at": "c021-p0001",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c021-p0001",
+   "kind": "route",
+   "route": [
+    "town",
+    "paris"
+   ],
+   "label": "Flight from Germany to Paris"
+  },
+  {
+   "at": "c021-p0300",
+   "kind": "mention",
+   "place": "schola"
+  },
+  {
+   "at": "c022-p0186",
+   "kind": "mention",
+   "place": "notredame"
+  },
+  {
+   "at": "c022-p0186",
+   "kind": "mention",
+   "place": "invalides"
+  },
+  {
+   "at": "c022-p0186",
+   "kind": "mention",
+   "place": "louvre"
+  },
+  {
+   "at": "c023-p0112",
+   "kind": "mention",
+   "place": "meudon"
+  },
+  {
+   "at": "c023-p0115",
+   "kind": "mention",
+   "place": "montmartre"
+  },
+  {
+   "at": "c023-p0125",
+   "kind": "mention",
+   "place": "chatelet"
+  },
+  {
+   "at": "c025-p0001",
+   "kind": "scene",
+   "place": "jeannins"
+  },
+  {
+   "at": "c025-p0127",
+   "kind": "scene",
+   "place": "plantes"
+  },
+  {
+   "at": "c025-p0218",
+   "kind": "route",
+   "route": [
+    "paris",
+    "town"
+   ],
+   "label": "Antoinette goes to Germany as a governess"
+  },
+  {
+   "at": "c025-p0256",
+   "kind": "route",
+   "route": [
+    "paris",
+    "pontarlier",
+    "spiez"
+   ],
+   "label": "The Jeannins’ holiday in Switzerland"
+  },
+  {
+   "at": "c027-p0101",
+   "kind": "mention",
+   "place": "luxembourg"
+  },
+  {
+   "at": "c027-p0111",
+   "kind": "scene",
+   "place": "denfert"
+  },
+  {
+   "at": "c031-p0005",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c031-p0706",
+   "kind": "scene",
+   "place": "town"
+  },
+  {
+   "at": "c034-p0304",
+   "kind": "route",
+   "route": [
+    "paris",
+    "pontarlier",
+    "swisstown"
+   ],
+   "label": "The night flight to Switzerland"
+  },
+  {
+   "at": "c035-p0031",
+   "kind": "scene",
+   "place": "swisstown"
+  },
+  {
+   "at": "c035-p0416",
+   "kind": "route",
+   "route": [
+    "swisstown",
+    "lucerne",
+    "altdorf"
+   ],
+   "label": "Away by the St. Gothard line"
+  },
+  {
+   "at": "c036-p0006",
+   "kind": "scene",
+   "place": "jura"
+  },
+  {
+   "at": "c041-p0048",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c041-p0048",
+   "kind": "route",
+   "route": [
+    "swisstown",
+    "rome"
+   ],
+   "label": "South to Rome"
+  },
+  {
+   "at": "c042-p0001",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c044-p0005",
+   "kind": "scene",
+   "place": "janiculum"
+  },
+  {
+   "at": "c044-p0006",
+   "kind": "scene",
+   "place": "paris"
+  }
+ ]
+}

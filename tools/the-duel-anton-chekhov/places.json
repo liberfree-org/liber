@@ -1,0 +1,311 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "A town on the Black Sea, and the places its people dream of.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the town and the inn are guesses, and routes are drawn by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Chekhov",
+ "start": "town",
+ "view": {
+  "center": [
+   37,
+   49
+  ],
+  "zoom": 3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "trail": false,
+ "groups": [
+  [
+   "coast",
+   "The Black Sea coast",
+   [
+    "Coast"
+   ]
+  ],
+  [
+   "road",
+   "The road north",
+   [
+    "Road"
+   ]
+  ],
+  [
+   "learning",
+   "Universities and laboratories",
+   [
+    "Learning"
+   ]
+  ],
+  [
+   "expedition",
+   "Von Koren’s expedition",
+   [
+    "Expedition"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "town",
+   "name": "The town",
+   "lat": 43.0,
+   "lon": 41.02,
+   "region": "Coast",
+   "names": [
+    "the town"
+   ],
+   "about": "Never named in the story. It is often linked with Sukhum, the port in Abkhazia, so it is placed there as a guess.",
+   "approx": true,
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "duhan",
+   "name": "Kerbalay’s duhan",
+   "lat": 42.94,
+   "lon": 41.12,
+   "region": "Coast",
+   "names": [
+    "duhan"
+   ],
+   "about": "The inn where the Black River joins the Yellow, about five miles out on the road south. The spot is a guess from that distance alone; the two rivers are not matched to real ones.",
+   "approx": true
+  },
+  {
+   "id": "athos",
+   "name": "New Athos",
+   "lat": 43.085,
+   "lon": 40.82,
+   "region": "Coast",
+   "names": [
+    "Novy Athon"
+   ],
+   "about": "A Russian monastery and its village up the coast, founded in 1875."
+  },
+  {
+   "id": "novorossiisk",
+   "name": "Novorossiisk",
+   "lat": 44.72,
+   "lon": 37.77,
+   "region": "Coast",
+   "names": [
+    "Novorossiisk"
+   ],
+   "about": "A Black Sea port with a railway to the rest of Russia."
+  },
+  {
+   "id": "sevastopol",
+   "name": "Sevastopol",
+   "lat": 44.61,
+   "lon": 33.53,
+   "region": "Road",
+   "names": [
+    "Sevastopol"
+   ],
+   "about": "The Crimean port where Laevsky imagines leaving the steamer for the train."
+  },
+  {
+   "id": "kursk",
+   "name": "Kursk",
+   "lat": 51.73,
+   "lon": 36.19,
+   "region": "Road",
+   "names": [
+    "Kursk"
+   ],
+   "about": "A city on the railway north to Moscow."
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.755,
+   "lon": 37.62,
+   "region": "Road",
+   "names": [
+    "Moscow"
+   ],
+   "about": "On the way to Petersburg, and part of the northern Russia Laevsky longs for."
+  },
+  {
+   "id": "tula",
+   "name": "Tula",
+   "lat": 54.19,
+   "lon": 37.62,
+   "region": "Road",
+   "names": [
+    "Tula"
+   ],
+   "about": "A city south of Moscow. Laevsky would give much for a swim in a stream there."
+  },
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.937,
+   "lon": 30.314,
+   "region": "Road",
+   "names": [
+    "Petersburg",
+    "Nevsky Prospect"
+   ],
+   "about": "The capital, where Laevsky was a student and where he longs to return.",
+   "major": true
+  },
+  {
+   "id": "dorpat",
+   "name": "Dorpat (Tartu)",
+   "lat": 58.38,
+   "lon": 26.72,
+   "region": "Learning",
+   "names": [
+    "Dorpat"
+   ],
+   "about": "The university town where Samoylenko studied medicine."
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.833,
+   "lon": 14.24,
+   "region": "Learning",
+   "names": [
+    "Naples"
+   ],
+   "about": "Home of a well-known station for the study of sea life."
+  },
+  {
+   "id": "villefranche",
+   "name": "Villefranche",
+   "lat": 43.7,
+   "lon": 7.31,
+   "region": "Learning",
+   "names": [
+    "Villefranche"
+   ],
+   "about": "A small port near Nice with another marine laboratory."
+  },
+  {
+   "id": "vladivostok",
+   "name": "Vladivostok",
+   "lat": 43.12,
+   "lon": 131.89,
+   "region": "Expedition",
+   "names": [
+    "Vladivostok"
+   ],
+   "about": "Russia’s port on the Pacific, where Von Koren means to begin his expedition."
+  },
+  {
+   "id": "bering",
+   "name": "Bering Strait",
+   "lat": 65.9,
+   "lon": -169.0,
+   "region": "Expedition",
+   "names": [
+    "Bering Straits"
+   ],
+   "about": "The strait between Siberia and Alaska."
+  },
+  {
+   "id": "yenisei",
+   "name": "Mouth of the Yenisei",
+   "lat": 72.4,
+   "lon": 80.5,
+   "region": "Expedition",
+   "names": [
+    "Yenisei"
+   ],
+   "about": "Where the great Siberian river reaches the Arctic Ocean, the planned end of the journey."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "town"
+  ],
+  [
+   6,
+   "It was agreed to drive",
+   "duhan"
+  ],
+  [
+   9,
+   null,
+   "town"
+  ],
+  [
+   18,
+   "The valley of the Yellow River opened",
+   "duhan"
+  ],
+  [
+   20,
+   "Afterwards, when he got home",
+   "town"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "get into the train at Sevastopol",
+   [
+    "town",
+    "sevastopol",
+    "kursk",
+    "moscow",
+    "petersburg"
+   ],
+   "The journey home that Laevsky imagines"
+  ],
+  [
+   6,
+   "by the seacoast from Vladivostok",
+   [
+    "vladivostok",
+    "bering",
+    "yenisei"
+   ],
+   "The expedition Von Koren plans"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "the province of Moscow or Tula",
+   "tula"
+  ],
+  [
+   4,
+   "Since Samoylenko had left Dorpat",
+   "dorpat"
+  ],
+  [
+   9,
+   "biological station at Naples",
+   "naples"
+  ],
+  [
+   9,
+   "biological station at Naples",
+   "villefranche"
+  ],
+  [
+   15,
+   "to Novy Athon or Novorossiisk",
+   "athos"
+  ],
+  [
+   15,
+   "to Novy Athon or Novorossiisk",
+   "novorossiisk"
+  ]
+ ]
+}

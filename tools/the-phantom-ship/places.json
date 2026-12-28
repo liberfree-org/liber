@@ -1,0 +1,898 @@
+{
+ "id": "places",
+ "title": "Voyage map",
+ "description": "Philip’s voyages from Terneuse to the Cape, the East Indies, South America, and Goa.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join stopping places in order and do not follow an actual track. Unnamed islands are placed by guess.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Marryat",
+ "start": "terneuse",
+ "view": {
+  "world": true,
+  "center": [
+   50,
+   0
+  ],
+  "zoom": 1.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "netherlands",
+   "Netherlands",
+   [
+    "Netherlands"
+   ]
+  ],
+  [
+   "atlantic-and-africa",
+   "Atlantic and Africa",
+   [
+    "Atlantic and Africa"
+   ]
+  ],
+  [
+   "india-and-the-gulf",
+   "India and the Gulf",
+   [
+    "India and the Gulf"
+   ]
+  ],
+  [
+   "east-indies-and-the-east",
+   "East Indies and the East",
+   [
+    "East Indies and the East"
+   ]
+  ],
+  [
+   "south-america",
+   "South America",
+   [
+    "South America"
+   ]
+  ],
+  [
+   "elsewhere-in-europe-and-beyond",
+   "Elsewhere in Europe and beyond",
+   [
+    "Elsewhere in Europe and beyond"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "terneuse",
+   "name": "Terneuse (Terneuzen)",
+   "lat": 51.336,
+   "lon": 3.828,
+   "region": "Netherlands",
+   "names": [
+    "Terneuse"
+   ],
+   "about": "Philip’s home town on the Scheldt.",
+   "major": true
+  },
+  {
+   "id": "flushing",
+   "name": "Flushing",
+   "lat": 51.442,
+   "lon": 3.574,
+   "region": "Netherlands",
+   "names": [
+    "Flushing"
+   ],
+   "about": "Vlissingen, the port across the Scheldt."
+  },
+  {
+   "id": "middleburgh",
+   "name": "Middleburgh",
+   "lat": 51.499,
+   "lon": 3.611,
+   "region": "Netherlands",
+   "names": [
+    "Middleburgh"
+   ],
+   "about": "Middelburg, chief town of Walcheren."
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "lat": 52.373,
+   "lon": 4.9,
+   "region": "Netherlands",
+   "names": [
+    "Amsterdam"
+   ],
+   "about": "Seat of the East India Company’s business, where Philip’s voyages begin.",
+   "major": true
+  },
+  {
+   "id": "lisbon",
+   "name": "Lisbon",
+   "lat": 38.71,
+   "lon": -9.14,
+   "region": "Elsewhere in Europe and beyond",
+   "names": [
+    "Lisbon"
+   ],
+   "about": "Capital of Portugal."
+  },
+  {
+   "id": "hartz",
+   "name": "Hartz Mountains",
+   "lat": 51.75,
+   "lon": 10.6,
+   "region": "Elsewhere in Europe and beyond",
+   "names": [
+    "Hartz Mountains",
+    "Hartz"
+   ],
+   "about": "The Harz, in Germany: the setting of Krantz’s story."
+  },
+  {
+   "id": "transylvania",
+   "name": "Transylvania",
+   "lat": 46.5,
+   "lon": 24.5,
+   "region": "Elsewhere in Europe and beyond",
+   "names": [
+    "Transylvania"
+   ],
+   "about": "A region of present-day Romania.",
+   "approx": true
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "Elsewhere in Europe and beyond",
+   "names": [
+    "Cairo"
+   ],
+   "about": "Where Mynheer Poots once practiced."
+  },
+  {
+   "id": "azores",
+   "name": "Western Isles (Azores)",
+   "lat": 38.5,
+   "lon": -28.2,
+   "region": "Atlantic and Africa",
+   "names": [
+    "Western Isles"
+   ],
+   "about": "Portuguese islands in mid-Atlantic.",
+   "approx": true
+  },
+  {
+   "id": "sthelena",
+   "name": "St Helena",
+   "lat": -15.925,
+   "lon": -5.72,
+   "region": "Atlantic and Africa",
+   "names": [
+    "St Helena"
+   ],
+   "about": "A watering place in the South Atlantic for ships homeward bound.",
+   "major": true
+  },
+  {
+   "id": "tablebay",
+   "name": "Table Bay",
+   "lat": -33.89,
+   "lon": 18.43,
+   "region": "Atlantic and Africa",
+   "names": [
+    "Table Bay"
+   ],
+   "about": "The anchorage at the Dutch settlement on the Cape.",
+   "major": true
+  },
+  {
+   "id": "falsebay",
+   "name": "False Bay",
+   "lat": -34.2,
+   "lon": 18.65,
+   "region": "Atlantic and Africa",
+   "names": [
+    "False Bay"
+   ],
+   "about": "The wide bay just east of the Cape peninsula."
+  },
+  {
+   "id": "cape",
+   "name": "Cape of Good Hope",
+   "lat": -34.36,
+   "lon": 18.47,
+   "region": "Atlantic and Africa",
+   "names": [
+    "Cape of Good Hope"
+   ],
+   "about": "The stormy cape of the legend."
+  },
+  {
+   "id": "agulhas",
+   "name": "Lagullas coast",
+   "lat": -35.6,
+   "lon": 20.0,
+   "region": "Atlantic and Africa",
+   "names": [
+    "Lagullas"
+   ],
+   "about": "The sea off Cape Agulhas, Africa’s southern tip.",
+   "approx": true
+  },
+  {
+   "id": "madagascar",
+   "name": "Madagascar",
+   "lat": -19.0,
+   "lon": 46.7,
+   "region": "Atlantic and Africa",
+   "names": [
+    "Madagascar"
+   ],
+   "about": "The great island ships passed on the way east."
+  },
+  {
+   "id": "gambroon",
+   "name": "Gambroon",
+   "lat": 27.18,
+   "lon": 56.28,
+   "region": "India and the Gulf",
+   "names": [
+    "Gambroon"
+   ],
+   "about": "Bandar Abbas, on the Persian Gulf."
+  },
+  {
+   "id": "goa",
+   "name": "Goa",
+   "lat": 15.503,
+   "lon": 73.912,
+   "region": "India and the Gulf",
+   "names": [
+    "Goa"
+   ],
+   "about": "Capital of Portuguese Asia.",
+   "major": true
+  },
+  {
+   "id": "ceylon",
+   "name": "Ceylon",
+   "lat": 7.3,
+   "lon": 80.7,
+   "region": "India and the Gulf",
+   "names": [
+    "Ceylon"
+   ],
+   "about": "Sri Lanka."
+  },
+  {
+   "id": "andaman",
+   "name": "Andaman Isles",
+   "lat": 12.0,
+   "lon": 92.8,
+   "region": "India and the Gulf",
+   "names": [
+    "Andaman Isles"
+   ],
+   "about": "Islands in the Bay of Bengal."
+  },
+  {
+   "id": "penang",
+   "name": "Pulo Penang",
+   "lat": 5.41,
+   "lon": 100.33,
+   "region": "East Indies and the East",
+   "names": [
+    "Pulo Penang"
+   ],
+   "about": "Penang, an island off the Malay Peninsula."
+  },
+  {
+   "id": "malacca",
+   "name": "Straits of Malacca",
+   "lat": 3.0,
+   "lon": 100.6,
+   "region": "East Indies and the East",
+   "names": [
+    "Straits of Malacca"
+   ],
+   "about": "Between Sumatra and the Malay Peninsula.",
+   "approx": true
+  },
+  {
+   "id": "sumatra",
+   "name": "Sumatra",
+   "lat": -0.5,
+   "lon": 101.5,
+   "region": "East Indies and the East",
+   "names": [
+    "Sumatra"
+   ],
+   "about": "Great island west of the Malay Peninsula."
+  },
+  {
+   "id": "batavia",
+   "name": "Batavia",
+   "lat": -6.13,
+   "lon": 106.81,
+   "region": "East Indies and the East",
+   "names": [
+    "town of Batavia",
+    "for Batavia"
+   ],
+   "about": "Jakarta, the Dutch capital in the East.",
+   "major": true
+  },
+  {
+   "id": "japan",
+   "name": "Japan",
+   "lat": 32.6,
+   "lon": 130.6,
+   "region": "East Indies and the East",
+   "names": [
+    "Japan"
+   ],
+   "about": "Scene of the old priest’s account; Ximo is Kyushu."
+  },
+  {
+   "id": "boton",
+   "name": "Boton",
+   "lat": -5.3,
+   "lon": 122.9,
+   "region": "East Indies and the East",
+   "names": [
+    "Boton"
+   ],
+   "about": "Buton, off Celebes."
+  },
+  {
+   "id": "galolo",
+   "name": "Galolo",
+   "lat": -0.8,
+   "lon": 128.3,
+   "region": "East Indies and the East",
+   "names": [
+    "Galolo"
+   ],
+   "about": "Halmahera, the largest of the Moluccas."
+  },
+  {
+   "id": "newguinea",
+   "name": "New Guinea coast",
+   "lat": -0.85,
+   "lon": 131.3,
+   "region": "East Indies and the East",
+   "names": [
+    "New Guinea"
+   ],
+   "about": "Where the raft fetches up; placed here only roughly.",
+   "approx": true
+  },
+  {
+   "id": "isle",
+   "name": "The cocoa-nut island",
+   "lat": -0.2,
+   "lon": 129.9,
+   "region": "East Indies and the East",
+   "names": [],
+   "about": "An unnamed islet; its position is a guess.",
+   "approx": true
+  },
+  {
+   "id": "ternate",
+   "name": "Ternate",
+   "lat": 0.79,
+   "lon": 127.33,
+   "region": "East Indies and the East",
+   "names": [
+    "Ternate"
+   ],
+   "about": "A spice island and sultanate.",
+   "major": true
+  },
+  {
+   "id": "tidore",
+   "name": "Tidore",
+   "lat": 0.68,
+   "lon": 127.45,
+   "region": "East Indies and the East",
+   "names": [
+    "Tidore"
+   ],
+   "about": "Ternate’s neighbor and rival, with a Portuguese fort in the story.",
+   "major": true
+  },
+  {
+   "id": "falklands",
+   "name": "Falkland Islands",
+   "lat": -51.7,
+   "lon": -59.0,
+   "region": "South America",
+   "names": [
+    "Falkland Islands"
+   ],
+   "about": "The fleet’s rendezvous."
+  },
+  {
+   "id": "magellan",
+   "name": "Straits of Magellan",
+   "lat": -53.5,
+   "lon": -70.9,
+   "region": "South America",
+   "names": [
+    "Straits of Magellan"
+   ],
+   "about": "The passage to the Pacific.",
+   "major": true
+  },
+  {
+   "id": "stmarie",
+   "name": "Isle St Marie",
+   "lat": -37.03,
+   "lon": -73.52,
+   "region": "South America",
+   "names": [
+    "Isle St Marie"
+   ],
+   "about": "Santa María, off the coast of Chile."
+  },
+  {
+   "id": "lima",
+   "name": "Lima",
+   "lat": -12.05,
+   "lon": -77.14,
+   "region": "South America",
+   "names": [
+    "Lima"
+   ],
+   "about": "Capital of Spanish Peru."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "terneuse"
+  ],
+  [
+   6,
+   "In two days Philip arrived at Amsterdam",
+   "amsterdam"
+  ],
+  [
+   6,
+   "determined to return to the cottage",
+   "terneuse"
+  ],
+  [
+   8,
+   "In two days he arrived at Amsterdam",
+   "amsterdam"
+  ],
+  [
+   9,
+   "and her consorts arrived at Table Bay",
+   "tablebay"
+  ],
+  [
+   10,
+   "The vessel, after running to the southward",
+   "falsebay"
+  ],
+  [
+   11,
+   "Philip made all possible haste",
+   "terneuse"
+  ],
+  [
+   11,
+   "Philip soon arrived at Amsterdam",
+   "amsterdam"
+  ],
+  [
+   12,
+   "Before noon she was at anchor",
+   "batavia"
+  ],
+  [
+   13,
+   "with difficulty he kept pace",
+   "terneuse"
+  ],
+  [
+   15,
+   "quitted for Amsterdam",
+   "amsterdam"
+  ],
+  [
+   16,
+   "By their reckoning, they were not more than fifty miles",
+   "tablebay"
+  ],
+  [
+   18,
+   "after three weeks’ useless struggle",
+   "magellan"
+  ],
+  [
+   19,
+   "was, by their reckoning, about thirty miles from the island",
+   "stmarie"
+  ],
+  [
+   20,
+   null,
+   "terneuse"
+  ],
+  [
+   21,
+   "cast anchor off Gambroon",
+   "gambroon"
+  ],
+  [
+   23,
+   "It was twelve o’clock at night",
+   "newguinea"
+  ],
+  [
+   26,
+   "A few hours after he had thrown",
+   "isle"
+  ],
+  [
+   28,
+   "When Amine again came to her senses",
+   "newguinea"
+  ],
+  [
+   28,
+   "Amine was led up to the Portuguese factory",
+   "tidore"
+  ],
+  [
+   30,
+   "arrived at the principal port and town of Ternate",
+   "ternate"
+  ],
+  [
+   30,
+   "On the evening of the second day they had made",
+   "tidore"
+  ],
+  [
+   34,
+   null,
+   "goa"
+  ],
+  [
+   39,
+   null,
+   "isle"
+  ],
+  [
+   39,
+   "in six weeks they anchored in the roads of Goa",
+   "goa"
+  ],
+  [
+   41,
+   "The ship had now gained off the southern coast",
+   "agulhas"
+  ]
+ ],
+ "routes": [
+  [
+   8,
+   "In two days he arrived at Amsterdam",
+   [
+    "terneuse",
+    "amsterdam"
+   ],
+   "To Amsterdam and the fleet"
+  ],
+  [
+   9,
+   "and her consorts arrived at Table Bay",
+   [
+    "amsterdam",
+    "tablebay"
+   ],
+   "The Ter Schilling to the Cape"
+  ],
+  [
+   10,
+   "The vessel, after running to the southward",
+   [
+    "tablebay",
+    "falsebay"
+   ],
+   "Into False Bay"
+  ],
+  [
+   10,
+   "found himself once more at anchor before the town",
+   [
+    "tablebay",
+    "sthelena",
+    "amsterdam"
+   ],
+   "Home to Amsterdam"
+  ],
+  [
+   12,
+   "they rounded the Cape, passed by Madagascar",
+   [
+    "amsterdam",
+    "tablebay",
+    "batavia"
+   ],
+   "The Batavia to Java"
+  ],
+  [
+   12,
+   "they found themselves abreast of St Helena",
+   [
+    "batavia",
+    "sthelena"
+   ],
+   "Homeward by St Helena"
+  ],
+  [
+   12,
+   "Philip again found himself at anchor in the Zuyder Zee",
+   [
+    "sthelena",
+    "amsterdam"
+   ],
+   "Home again"
+  ],
+  [
+   17,
+   "they had arrived opposite False Bay",
+   [
+    "amsterdam",
+    "tablebay"
+   ],
+   "The Vrow Katerina and her boats"
+  ],
+  [
+   17,
+   "sailed, and soon arrived at St Helena",
+   [
+    "tablebay",
+    "sthelena",
+    "azores"
+   ],
+   "Homeward in the Wilhelmina"
+  ],
+  [
+   18,
+   "The fleet remained three weeks at the Falkland Islands",
+   [
+    "azores",
+    "falklands",
+    "magellan"
+   ],
+   "With the fleet to the Straits"
+  ],
+  [
+   19,
+   "had passed through the Straits of Magellan",
+   [
+    "magellan",
+    "stmarie",
+    "lima"
+   ],
+   "Up the Pacific coast"
+  ],
+  [
+   19,
+   "anchored in the roads three weeks after the combat",
+   [
+    "lima",
+    "batavia"
+   ],
+   "Across the Pacific"
+  ],
+  [
+   21,
+   "and Philip sailed and arrived at Amsterdam",
+   [
+    "batavia",
+    "sthelena",
+    "amsterdam"
+   ],
+   "The Dort goes home"
+  ],
+  [
+   22,
+   "sailed from Gambroon, touched at Ceylon",
+   [
+    "amsterdam",
+    "tablebay",
+    "gambroon",
+    "ceylon",
+    "andaman"
+   ],
+   "The Utrecht outward"
+  ],
+  [
+   23,
+   "They now had run through the Straits of Malacca",
+   [
+    "andaman",
+    "malacca",
+    "boton",
+    "newguinea"
+   ],
+   "Among the islands"
+  ],
+  [
+   30,
+   "It was four days before they arrived",
+   [
+    "isle",
+    "ternate"
+   ],
+   "To Ternate"
+  ],
+  [
+   28,
+   "By the evening they had arrived at the southern point",
+   [
+    "newguinea",
+    "galolo",
+    "tidore"
+   ],
+   "Amine to Tidore"
+  ],
+  [
+   29,
+   "crossing the mouth of the Bay of Bengal",
+   [
+    "tidore",
+    "ceylon",
+    "goa"
+   ],
+   "Amine to Goa"
+  ],
+  [
+   30,
+   "made sail for the island of Tidore",
+   [
+    "ternate",
+    "tidore"
+   ],
+   "The war fleet to Tidore"
+  ],
+  [
+   38,
+   "passed the island of Ternate at ten leagues",
+   [
+    "tidore",
+    "isle"
+   ],
+   "Back to the island"
+  ],
+  [
+   39,
+   "Philip arrived at Pulo Penang",
+   [
+    "isle",
+    "sumatra",
+    "penang"
+   ],
+   "Philip and Krantz westward"
+  ],
+  [
+   39,
+   "in six weeks they anchored in the roads of Goa",
+   [
+    "penang",
+    "goa"
+   ],
+   "To Goa"
+  ],
+  [
+   41,
+   "The ship had now gained off the southern coast",
+   [
+    "goa",
+    "agulhas"
+   ],
+   "Bound for Lisbon"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "of the small but fortified town of Terneuse",
+   "terneuse"
+  ],
+  [
+   5,
+   "We were but one year at Middleburgh",
+   "middleburgh"
+  ],
+  [
+   5,
+   "he returned to Cairo",
+   "cairo"
+  ],
+  [
+   8,
+   "Gambroon, in the Gulf of Persia",
+   "gambroon"
+  ],
+  [
+   8,
+   "I have doubled the Cape twice",
+   "cape"
+  ],
+  [
+   9,
+   "Table Bay, where they found the remainder",
+   "tablebay"
+  ],
+  [
+   11,
+   "Philip took a boat from Flushing",
+   "flushing"
+  ],
+  [
+   12,
+   "we were made acquainted with the islands of Japan",
+   "japan"
+  ],
+  [
+   12,
+   "passed by Madagascar, and arrived",
+   "madagascar"
+  ],
+  [
+   18,
+   "as the Falkland Islands, in case of parting",
+   "falklands"
+  ],
+  [
+   22,
+   "was not far from the Andaman Isles",
+   "andaman"
+  ],
+  [
+   28,
+   "When the Tidore people returned",
+   "tidore"
+  ],
+  [
+   39,
+   "up the Straits as far as Pulo Penang",
+   "penang"
+  ],
+  [
+   39,
+   "you have heard people speak of the Hartz",
+   "hartz"
+  ],
+  [
+   39,
+   "of great possessions, in Transylvania",
+   "transylvania"
+  ],
+  [
+   41,
+   "a brig of three hundred tons, bound for Lisbon",
+   "lisbon"
+  ]
+ ]
+}

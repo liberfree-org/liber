@@ -1,0 +1,246 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Real places",
+ "description": "The real places of the story. Mur, Harmac, the oasis of Zeu, and the river Ebur are invented and are not shown.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference; route lines join the ends of a journey and do not show the way taken.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "london",
+ "author": "Haggard",
+ "view": {
+  "center": [
+   20,
+   35
+  ],
+  "zoom": 2.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "britain",
+   "about": "Higgs has rooms in Guildford Street, Bloomsbury, where the expedition is planned.",
+   "major": true,
+   "named": [
+    "c001-p0003",
+    "c003-p0013",
+    "c005-p0010",
+    "c007-p0022",
+    "c010-p0035",
+    "c012-p0047",
+    "c015-p0009",
+    "c019-p0003"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "cumberland",
+   "name": "Cumberland",
+   "lat": 54.6,
+   "lon": -3.1,
+   "region": "britain",
+   "about": "The northwest English county of Adams’s family.",
+   "named": [
+    "c001-p0007"
+   ],
+   "first": "c001-p0007"
+  },
+  {
+   "id": "brindisi",
+   "name": "Brindisi",
+   "lat": 40.632,
+   "lon": 17.936,
+   "region": "med",
+   "about": "Italian port where the mail route to Egypt took ship, as Quick knows.",
+   "named": [
+    "c002-p0025"
+   ],
+   "first": "c002-p0025"
+  },
+  {
+   "id": "tunis",
+   "name": "Tunis",
+   "lat": 36.806,
+   "lon": 10.181,
+   "region": "med",
+   "about": "The other way to Africa that Quick proposes.",
+   "named": [
+    "c002-p0025"
+   ],
+   "first": "c002-p0025"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "nile",
+   "about": "Where Adams practiced as a doctor, met Higgs, and married.",
+   "major": true,
+   "named": [
+    "c001-p0011"
+   ],
+   "first": "c001-p0011"
+  },
+  {
+   "id": "giza",
+   "name": "Giza",
+   "lat": 29.975,
+   "lon": 31.138,
+   "region": "nile",
+   "about": "Site of the Great Sphinx, which Adams uses as a measure.",
+   "named": [
+    "c006-p0033"
+   ],
+   "first": "c006-p0033"
+  },
+  {
+   "id": "assouan",
+   "name": "Assouan (Aswan)",
+   "lat": 24.089,
+   "lon": 32.899,
+   "region": "nile",
+   "about": "Town on the Nile where Adams later practiced, and the starting point for the desert.",
+   "major": true,
+   "named": [
+    "c001-p0013",
+    "c003-p0001"
+   ],
+   "first": "c001-p0013"
+  },
+  {
+   "id": "khartoum",
+   "name": "Khartoum",
+   "lat": 15.5,
+   "lon": 32.56,
+   "region": "nile",
+   "about": "Capital of the Sudan, where General Gordon was killed in 1885.",
+   "named": [
+    "c007-p0061"
+   ],
+   "first": "c007-p0061"
+  },
+  {
+   "id": "spion-kop",
+   "name": "Spion Kop",
+   "lat": -28.65,
+   "lon": 29.52,
+   "region": "south",
+   "about": "Hill in Natal, South Africa, where Quick was badly wounded.",
+   "named": [
+    "c002-p0030",
+    "c008-p0014"
+   ],
+   "first": "c002-p0030"
+  },
+  {
+   "id": "tokyo",
+   "name": "Tokyo",
+   "lat": 35.68,
+   "lon": 139.76,
+   "region": "east",
+   "about": "From here Orme cables his consent to the book.",
+   "named": [
+    "c001-p0004"
+   ],
+   "first": "c001-p0004"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c001-p0004",
+   "kind": "mention",
+   "place": "tokyo"
+  },
+  {
+   "at": "c001-p0007",
+   "kind": "mention",
+   "place": "cumberland"
+  },
+  {
+   "at": "c001-p0011",
+   "kind": "mention",
+   "place": "cairo"
+  },
+  {
+   "at": "c001-p0081",
+   "kind": "route",
+   "route": [
+    "assouan",
+    "london"
+   ],
+   "label": "Adams’s journey to England for help"
+  },
+  {
+   "at": "c002-p0025",
+   "kind": "mention",
+   "place": "brindisi"
+  },
+  {
+   "at": "c002-p0025",
+   "kind": "mention",
+   "place": "tunis"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "scene",
+   "place": "assouan"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "route",
+   "route": [
+    "london",
+    "assouan"
+   ],
+   "label": "London to Assouan"
+  },
+  {
+   "at": "c006-p0033",
+   "kind": "mention",
+   "place": "giza"
+  },
+  {
+   "at": "c007-p0061",
+   "kind": "mention",
+   "place": "khartoum"
+  },
+  {
+   "at": "c008-p0014",
+   "kind": "mention",
+   "place": "spion-kop"
+  }
+ ]
+}

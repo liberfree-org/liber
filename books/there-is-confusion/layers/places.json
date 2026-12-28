@@ -1,0 +1,256 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "New York, Philadelphia, and the towns of the story, at home and in wartime France.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "newyork",
+ "author": "Fauset",
+ "view": {
+  "center": [
+   -40,
+   42
+  ],
+  "zoom": 2.2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.75,
+   "lon": -73.98,
+   "region": "Home",
+   "about": "Home of the Marshalls, first in the West Fifties and later in Harlem.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0006",
+    "c006-p0011",
+    "c007-p0009",
+    "c008-p0003",
+    "c010-p0038",
+    "c012-p0047",
+    "c013-p0064",
+    "c014-p0001",
+    "c015-p0001",
+    "c016-p0005",
+    "c017-p0062",
+    "c018-p0109",
+    "c019-p0040",
+    "c022-p0015",
+    "c025-p0010",
+    "c026-p0001",
+    "c027-p0001",
+    "c028-p0045",
+    "c029-p0003",
+    "c030-p0001",
+    "c033-p0003",
+    "c034-p0030",
+    "c035-p0001",
+    "c036-p0001",
+    "c037-p0001"
+   ],
+   "first": "c003-p0006"
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.95,
+   "lon": -75.165,
+   "region": "Home",
+   "about": "Home of the black and white Byes, and where Peter goes to study.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0005",
+    "c006-p0009",
+    "c007-p0005",
+    "c008-p0007",
+    "c011-p0019",
+    "c012-p0022",
+    "c013-p0006",
+    "c014-p0009",
+    "c015-p0007",
+    "c016-p0007",
+    "c017-p0027",
+    "c018-p0092",
+    "c019-p0055",
+    "c020-p0048",
+    "c022-p0015",
+    "c024-p0020",
+    "c025-p0008",
+    "c026-p0049",
+    "c027-p0001",
+    "c031-p0002",
+    "c035-p0028",
+    "c036-p0040"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "brynmawr",
+   "name": "Bryn Mawr",
+   "lat": 40.02,
+   "lon": -75.316,
+   "region": "Home",
+   "about": "A wealthy suburb of Philadelphia, seat of the white Byes.",
+   "zoom": 7,
+   "named": [
+    "c005-p0012",
+    "c006-p0007",
+    "c024-p0019",
+    "c031-p0023",
+    "c036-p0040",
+    "c038-p0014"
+   ],
+   "first": "c005-p0012"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 37.54,
+   "lon": -77.436,
+   "region": "Home",
+   "about": "Where Joel Marshall was born, and where Joanna sings on tour.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c003-p0004",
+    "c004-p0012",
+    "c020-p0048"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "atlantic",
+   "name": "Atlantic City",
+   "lat": 39.364,
+   "lon": -74.423,
+   "region": "Home",
+   "about": "A seaside resort on the New Jersey shore.",
+   "zoom": 7,
+   "named": [
+    "c013-p0102",
+    "c016-p0002",
+    "c018-p0004",
+    "c025-p0014"
+   ],
+   "first": "c013-p0102"
+  },
+  {
+   "id": "stroudsburg",
+   "name": "Stroudsburg",
+   "lat": 40.987,
+   "lon": -75.195,
+   "region": "Home",
+   "about": "A town in northeastern Pennsylvania that comes up in Annie Mason’s story.",
+   "zoom": 7,
+   "named": [
+    "c016-p0074"
+   ],
+   "first": "c016-p0074"
+  },
+  {
+   "id": "desmoines",
+   "name": "Des Moines",
+   "lat": 41.6,
+   "lon": -93.61,
+   "region": "Home",
+   "about": "Where the army trained Black officers.",
+   "zoom": 6,
+   "named": [
+    "c027-p0020",
+    "c031-p0002",
+    "c034-p0018",
+    "c037-p0001"
+   ],
+   "first": "c027-p0020"
+  },
+  {
+   "id": "brest",
+   "name": "Brest",
+   "lat": 48.39,
+   "lon": -4.486,
+   "region": "France",
+   "about": "The great port where American troops landed.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c032-p0001",
+    "c033-p0035"
+   ],
+   "first": "c032-p0001"
+  },
+  {
+   "id": "courtine",
+   "name": "La Courtine",
+   "lat": 45.7,
+   "lon": 2.265,
+   "region": "France",
+   "about": "A large military training camp in central France.",
+   "zoom": 6,
+   "named": [
+    "c032-p0001"
+   ],
+   "first": "c032-p0001"
+  },
+  {
+   "id": "toul",
+   "name": "Toul",
+   "lat": 48.675,
+   "lon": 5.89,
+   "region": "France",
+   "about": "A garrison town in Lorraine with military hospitals.",
+   "zoom": 6,
+   "named": [
+    "c033-p0044"
+   ],
+   "first": "c033-p0044"
+  },
+  {
+   "id": "chambery",
+   "name": "Chambéry",
+   "lat": 45.565,
+   "lon": 5.92,
+   "region": "France",
+   "about": "Capital of Savoy, where American soldiers spent their leave.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c033-p0001",
+    "c034-p0003",
+    "c036-p0014",
+    "c037-p0004"
+   ],
+   "first": "c033-p0001"
+  }
+ ],
+ "items": []
+}

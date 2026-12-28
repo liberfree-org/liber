@@ -1,10 +1,18 @@
 {
  "layers": [
   {
+   "id": "plates",
+   "file": "layers/plates.json",
+   "title": "Pictures",
+   "about": "Paintings the book names, at the lines that name them, with scenes by Monet, Pissarro, Whistler, Helleu, and others.",
+   "ai": false,
+   "on": true
+  },
+  {
    "id": "notes",
    "file": "layers/notes.json",
    "title": "Notes",
-   "about": "The Paris of the 1880s, French society, and the paintings, music and plays the characters mention.",
+   "about": "The Paris of the 1880s, French society, Combray’s Catholic year, and the paintings, music, and plays the characters mention.",
    "ai": true,
    "on": false
   },
@@ -12,7 +20,24 @@
    "id": "people",
    "file": "layers/people.json",
    "title": "Who’s who",
-   "about": "Tap a name to see who they are: the Combray family and neighbours, the Swanns, the Verdurins’ circle and Paris society.",
+   "about": "Tap a name to see who they are: the Combray family and neighbors, the Swanns, the Verdurins’ circle, and Paris society.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "places",
+   "file": "layers/places.json",
+   "title": "Story map",
+   "about": "Combray at Illiers and Balbec at Cabourg (both approximate), Paris, and the cities the narrator and Swann dream of.",
+   "ai": true,
+   "on": true
+  },
+  {
+   "id": "glossary",
+   "file": "layers/glossary.json",
+   "title": "Glossary",
+   "kind": "wiki",
+   "about": "Church words, carriages, clothes, and other old or unfamiliar words, in plain English.",
    "ai": true,
    "on": false
   }
@@ -25,13 +50,18 @@
   {
    "file": "timeline.html",
    "title": "Timeline"
+  },
+  {
+   "file": "places.html",
+   "title": "Places"
+  },
+  {
+   "file": "glossary.html",
+   "title": "Glossary"
+  },
+  {
+   "file": "illustrations.html",
+   "title": "Pictures"
   }
- ],
- "_about": [
-  "This is a Liber book: plain web pages you can read in any browser, keep forever, and share freely. No app, no account, no DRM.",
-  "<strong>Text.</strong> Marcel Proust, <cite>Swann’s Way</cite>, first published 1922, translated by C. K. Scott Moncrieff. The transcription comes from <a href=\"https://www.gutenberg.org/ebooks/7178\">Standard Ebooks</a>, who dedicate their work to the public domain (CC0). Only the text and metadata were used.",
-  "<strong>Layers.</strong> Everything extra sits on top of the text in separate files and never changes it. Turn layers on and off with the settings button. The notes, who’s who and timeline were written by Claude, an AI, and are labelled as such (CC BY 4.0).",
-  "<strong>Rights.</strong> The text is in the public domain. The cover, layout and styling of this edition are by the Liber contributors, licensed <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
-  "<strong>Share.</strong> Every paragraph has a permanent address. Tap <strong>Share</strong> while reading, or select a few words, to send a link that opens the book at that exact line, or a picture of the quote. Learn more at <a href=\"https://liberfree.org\">liberfree.org</a>."
  ]
 }

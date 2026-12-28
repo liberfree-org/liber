@@ -1,0 +1,656 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Edinburgh, the road to London, and the Firth of Clyde.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow the actual roads or sailing tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "tolbooth",
+ "author": "Scott",
+ "view": {
+  "center": [
+   -2.6,
+   54.0
+  ],
+  "zoom": 4.8,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "tolbooth",
+   "name": "The Tolbooth, Edinburgh",
+   "lat": 55.9496,
+   "lon": -3.1909,
+   "region": "Edinburgh",
+   "about": "The old city jail beside St. Giles’s Church, nicknamed the Heart of Mid-Lothian. It was pulled down in 1817.",
+   "major": true,
+   "named": [
+    "c003-p0040",
+    "c004-p0009",
+    "c006-p0008",
+    "c008-p0004",
+    "c009-p0002",
+    "c012-p0032",
+    "c015-p0015",
+    "c018-p0006",
+    "c020-p0078",
+    "c022-p0008",
+    "c024-p0013",
+    "c026-p0012",
+    "c027-p0009",
+    "c031-p0064",
+    "c035-p0053",
+    "c045-p0025",
+    "c053-p0014",
+    "c055-p0007"
+   ],
+   "first": "c003-p0040"
+  },
+  {
+   "id": "grassmarket",
+   "name": "The Grassmarket",
+   "lat": 55.9475,
+   "lon": -3.196,
+   "region": "Edinburgh",
+   "about": "The open square below the Castle where public executions were held.",
+   "named": [
+    "c004-p0003",
+    "c005-p0020",
+    "c006-p0003",
+    "c008-p0009",
+    "c009-p0007",
+    "c015-p0085",
+    "c023-p0018",
+    "c055-p0051"
+   ],
+   "first": "c004-p0003"
+  },
+  {
+   "id": "st-leonards",
+   "name": "St. Leonard’s Crags",
+   "lat": 55.942,
+   "lon": -3.175,
+   "region": "Edinburgh",
+   "about": "David Deans’s small dairy farm, on the southern edge of the city below Salisbury Crags.",
+   "approx": true,
+   "named": [
+    "c007-p0034",
+    "c012-p0003",
+    "c013-p0002",
+    "c015-p0088",
+    "c016-p0002",
+    "c019-p0018",
+    "c020-p0018",
+    "c021-p0015",
+    "c022-p0059",
+    "c025-p0006",
+    "c027-p0010",
+    "c028-p0002",
+    "c032-p0069",
+    "c037-p0064",
+    "c044-p0025",
+    "c045-p0002",
+    "c046-p0004",
+    "c051-p0006"
+   ],
+   "first": "c007-p0034"
+  },
+  {
+   "id": "muschat",
+   "name": "Muschat’s Cairn",
+   "lat": 55.954,
+   "lon": -3.159,
+   "region": "Edinburgh",
+   "about": "A heap of stones in the King’s Park, raised in memory of a murder.",
+   "approx": true,
+   "named": [
+    "c001-p0003",
+    "c013-p0030",
+    "c014-p0034",
+    "c018-p0050",
+    "c019-p0032",
+    "c020-p0008",
+    "c021-p0006",
+    "c022-p0004",
+    "c035-p0029",
+    "c036-p0065"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "liberton",
+   "name": "Liberton",
+   "lat": 55.914,
+   "lon": -3.16,
+   "region": "Around Edinburgh",
+   "about": "A village south of the city, where Reuben Butler teaches.",
+   "named": [
+    "c007-p0046",
+    "c008-p0013",
+    "c013-p0028",
+    "c020-p0083",
+    "c028-p0052",
+    "c029-p0004",
+    "c030-p0022",
+    "c045-p0017",
+    "c049-p0019"
+   ],
+   "first": "c007-p0046"
+  },
+  {
+   "id": "dalkeith",
+   "name": "Dalkeith",
+   "lat": 55.895,
+   "lon": -3.068,
+   "region": "Around Edinburgh",
+   "about": "A town southeast of Edinburgh.",
+   "named": [
+    "c010-p0005",
+    "c028-p0004",
+    "c029-p0055",
+    "c040-p0017"
+   ],
+   "first": "c010-p0005"
+  },
+  {
+   "id": "pittenweem",
+   "name": "Pittenweem",
+   "lat": 56.213,
+   "lon": -2.728,
+   "region": "Fife",
+   "about": "A fishing town on the Fife coast, where the customs collector was robbed.",
+   "named": [
+    "c004-p0007"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "durham",
+   "name": "Durham",
+   "lat": 54.776,
+   "lon": -1.575,
+   "region": "The road south",
+   "about": "A cathedral city on the Great North Road.",
+   "named": [
+    "c030-p0004"
+   ],
+   "first": "c030-p0004"
+  },
+  {
+   "id": "york",
+   "name": "York",
+   "lat": 53.959,
+   "lon": -1.0815,
+   "region": "The road south",
+   "about": "The Seven Stars inn, in Castlegate, is Jeanie’s resting place here.",
+   "named": [
+    "c030-p0008",
+    "c031-p0004",
+    "c032-p0005",
+    "c034-p0034",
+    "c036-p0043",
+    "c049-p0020",
+    "c050-p0005",
+    "c052-p0012"
+   ],
+   "first": "c030-h"
+  },
+  {
+   "id": "ferrybridge",
+   "name": "Ferrybridge",
+   "lat": 53.712,
+   "lon": -1.275,
+   "region": "The road south",
+   "about": "A coaching stop on the Great North Road, where the road crosses the River Aire.",
+   "named": [
+    "c031-p0004",
+    "c037-p0050",
+    "c039-p0065"
+   ],
+   "first": "c031-h"
+  },
+  {
+   "id": "newark",
+   "name": "Newark",
+   "lat": 53.077,
+   "lon": -0.809,
+   "region": "The road south",
+   "about": "A town on the River Trent, with a castle ruined in the Civil War.",
+   "named": [
+    "c031-p0004",
+    "c035-p0036"
+   ],
+   "first": "c031-p0004"
+  },
+  {
+   "id": "grantham",
+   "name": "Grantham",
+   "lat": 52.912,
+   "lon": -0.642,
+   "region": "The road south",
+   "about": "A Lincolnshire town on the Great North Road, beyond Gunnerby Hill.",
+   "named": [
+    "c031-p0008",
+    "c036-p0063",
+    "c041-p0002",
+    "c053-p0006"
+   ],
+   "first": "c031-p0004"
+  },
+  {
+   "id": "willingham",
+   "name": "Willingham",
+   "lat": 52.95,
+   "lon": -0.58,
+   "region": "Lincolnshire",
+   "about": "A village and rectory near Grantham, as the story places it.",
+   "approx": true,
+   "named": [
+    "c034-p0024",
+    "c035-p0051",
+    "c036-p0063",
+    "c041-p0002",
+    "c046-p0007",
+    "c050-p0023",
+    "c051-p0002",
+    "c052-p0035",
+    "c053-p0006"
+   ],
+   "first": "c034-h"
+  },
+  {
+   "id": "stamford",
+   "name": "Stamford",
+   "lat": 52.652,
+   "lon": -0.478,
+   "region": "The road south",
+   "about": "Where travelers could join a coach to London.",
+   "named": [
+    "c030-p0038",
+    "c036-p0033",
+    "c041-p0002"
+   ],
+   "first": "c030-p0038"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.125,
+   "region": "London",
+   "about": "Mrs. Glass keeps her snuff shop at the sign of the Thistle, in the Strand.",
+   "major": true,
+   "named": [
+    "c001-p0012",
+    "c002-p0011",
+    "c006-p0015",
+    "c008-p0022",
+    "c009-p0047",
+    "c020-p0103",
+    "c026-p0044",
+    "c027-p0030",
+    "c028-p0034",
+    "c029-p0047",
+    "c030-p0002",
+    "c031-p0004",
+    "c032-p0011",
+    "c034-p0064",
+    "c035-p0074",
+    "c036-p0022",
+    "c037-p0011",
+    "c038-p0003",
+    "c039-p0003",
+    "c040-p0039",
+    "c041-p0013",
+    "c042-p0026",
+    "c045-p0004",
+    "c046-p0019",
+    "c047-p0023",
+    "c050-p0004",
+    "c055-p0091"
+   ],
+   "first": "c001-p0012"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.448,
+   "lon": -0.29,
+   "region": "London",
+   "about": "Royal parkland and gardens on the Thames, a favorite residence of Queen Caroline.",
+   "named": [
+    "c039-p0081",
+    "c040-p0002",
+    "c042-p0027",
+    "c044-p0027"
+   ],
+   "first": "c038-h"
+  },
+  {
+   "id": "carlisle",
+   "name": "Carlisle",
+   "lat": 54.893,
+   "lon": -2.933,
+   "region": "The road north",
+   "about": "The English city near the Scottish border. Harabee Hill, just outside, was a place of execution.",
+   "named": [
+    "c042-p0029",
+    "c043-p0005",
+    "c052-p0006",
+    "c053-p0006"
+   ],
+   "first": "c042-h"
+  },
+  {
+   "id": "longtown",
+   "name": "Longtown",
+   "lat": 55.009,
+   "lon": -2.97,
+   "region": "The road north",
+   "about": "The last English village before the border.",
+   "named": [
+    "c042-p0059",
+    "c043-p0002",
+    "c052-p0006"
+   ],
+   "first": "c042-p0059"
+  },
+  {
+   "id": "rutherglen",
+   "name": "Rutherglen",
+   "lat": 55.829,
+   "lon": -4.214,
+   "region": "The road north",
+   "about": "A small town just outside Glasgow.",
+   "named": [
+    "c043-p0007"
+   ],
+   "first": "c043-p0007"
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.858,
+   "lon": -4.25,
+   "region": "The Clyde",
+   "about": "The great city of the west.",
+   "named": [
+    "c040-p0029",
+    "c041-p0027",
+    "c043-p0007",
+    "c050-p0021",
+    "c052-p0012",
+    "c053-p0010",
+    "c054-p0018",
+    "c055-p0007"
+   ],
+   "first": "c040-p0029"
+  },
+  {
+   "id": "dumbarton",
+   "name": "Dumbarton",
+   "lat": 55.936,
+   "lon": -4.563,
+   "region": "The Clyde",
+   "about": "A fortress on a rock where the River Leven meets the Clyde.",
+   "named": [
+    "c040-p0037",
+    "c043-p0022",
+    "c053-p0055",
+    "c054-p0044"
+   ],
+   "first": "c040-p0037"
+  },
+  {
+   "id": "roseneath",
+   "name": "Roseneath",
+   "lat": 56.011,
+   "lon": -4.802,
+   "region": "The Clyde",
+   "about": "The Duke of Argyle’s lodge on the Gare Loch. The book calls it an island, though it is a peninsula.",
+   "named": [
+    "c043-p0026",
+    "c044-p0002",
+    "c045-p0045",
+    "c046-p0009",
+    "c048-p0006",
+    "c049-p0003",
+    "c050-p0009",
+    "c052-p0035",
+    "c053-p0038"
+   ],
+   "first": "c043-p0026"
+  },
+  {
+   "id": "knocktarlitie",
+   "name": "Knocktarlitie",
+   "lat": 56.035,
+   "lon": -4.83,
+   "region": "The Clyde",
+   "about": "An invented Highland parish near Roseneath.",
+   "approx": true,
+   "named": [
+    "c044-p0032",
+    "c045-p0002",
+    "c046-p0009",
+    "c047-p0002",
+    "c048-p0003",
+    "c051-p0004",
+    "c052-p0006",
+    "c053-p0043",
+    "c054-p0043"
+   ],
+   "first": "c044-p0032"
+  },
+  {
+   "id": "mid-calder",
+   "name": "Mid-Calder",
+   "lat": 55.892,
+   "lon": -3.48,
+   "region": "Around Edinburgh",
+   "about": "The first stage on the road west from Edinburgh.",
+   "named": [
+    "c053-p0054"
+   ],
+   "first": "c053-p0054"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "pittenweem"
+  },
+  {
+   "at": "c004-p0007",
+   "kind": "mention",
+   "place": "pittenweem"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "tolbooth"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "grassmarket"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "st-leonards"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "st-leonards"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "tolbooth"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "tolbooth"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "st-leonards"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "york"
+  },
+  {
+   "at": "c030-p0004",
+   "kind": "route",
+   "route": [
+    "st-leonards",
+    "liberton",
+    "durham",
+    "york"
+   ],
+   "label": "Jeanie walks south"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "ferrybridge"
+  },
+  {
+   "at": "c031-p0004",
+   "kind": "route",
+   "route": [
+    "york",
+    "ferrybridge",
+    "newark",
+    "grantham"
+   ],
+   "label": "On from York"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "willingham"
+  },
+  {
+   "at": "c036-p0080",
+   "kind": "route",
+   "route": [
+    "willingham",
+    "stamford",
+    "london"
+   ],
+   "label": "To London by coach"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "richmond"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "carlisle"
+  },
+  {
+   "at": "c042-p0029",
+   "kind": "route",
+   "route": [
+    "london",
+    "carlisle"
+   ],
+   "label": "North with the Duke’s servants"
+  },
+  {
+   "at": "c043-p0007",
+   "kind": "route",
+   "route": [
+    "carlisle",
+    "longtown",
+    "rutherglen"
+   ],
+   "label": "Into Scotland"
+  },
+  {
+   "at": "c043-p0033",
+   "kind": "route",
+   "route": [
+    "rutherglen",
+    "roseneath"
+   ],
+   "label": "Down the Clyde"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "roseneath"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "knocktarlitie"
+  },
+  {
+   "at": "c053-h",
+   "kind": "scene",
+   "place": "tolbooth"
+  },
+  {
+   "at": "c053-p0054",
+   "kind": "route",
+   "route": [
+    "tolbooth",
+    "mid-calder",
+    "glasgow",
+    "dumbarton",
+    "knocktarlitie"
+   ],
+   "label": "Butler’s journey home"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "knocktarlitie"
+  }
+ ]
+}

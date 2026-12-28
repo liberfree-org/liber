@@ -1,0 +1,559 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The voyage of the Pacific and the travels in Ready’s life story.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join stopping places with straight lines and do not follow real tracks. The island is invented.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "atlantic",
+ "trail": false,
+ "author": "Marryat",
+ "view": {
+  "world": true,
+  "center": [
+   50,
+   0
+  ],
+  "zoom": 1.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "atlantic",
+   "name": "Mid-Atlantic",
+   "lat": -20.0,
+   "lon": -15.0,
+   "region": "The voyage out",
+   "about": "Where the story opens, in a gale. The exact position is a guess.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c039-p0026"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "madeira",
+   "name": "Madeira",
+   "lat": 32.65,
+   "lon": -16.91,
+   "region": "The voyage out",
+   "about": "Portuguese island on the route south.",
+   "named": [
+    "c039-p0020"
+   ],
+   "first": "c039-p0020"
+  },
+  {
+   "id": "cape-town",
+   "name": "Cape Town",
+   "lat": -33.91,
+   "lon": 18.43,
+   "region": "Southern Africa",
+   "about": "Port on Table Bay, under Table Mountain.",
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0001",
+    "c033-p0046",
+    "c034-p0035",
+    "c036-p0018"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "false-bay",
+   "name": "False Bay",
+   "lat": -34.11,
+   "lon": 18.55,
+   "region": "Southern Africa",
+   "about": "The wide bay south of Cape Town.",
+   "named": [
+    "c034-p0041",
+    "c036-p0022",
+    "c037-p0029"
+   ],
+   "first": "c034-p0041"
+  },
+  {
+   "id": "black-mountains",
+   "name": "Black Mountains",
+   "lat": -33.35,
+   "lon": 22.0,
+   "region": "Southern Africa",
+   "about": "Probably the Swartberg range; the position is approximate.",
+   "approx": true,
+   "named": [
+    "c037-p0029"
+   ],
+   "first": "c037-p0029"
+  },
+  {
+   "id": "graaff-reinet",
+   "name": "Graaff Reinet",
+   "lat": -32.25,
+   "lon": 24.53,
+   "region": "Southern Africa",
+   "about": "A frontier settlement in the eastern Cape.",
+   "named": [
+    "c037-p0034",
+    "c038-p0010"
+   ],
+   "first": "c037-p0034"
+  },
+  {
+   "id": "island",
+   "name": "The island",
+   "lat": -14.0,
+   "lon": 178.5,
+   "region": "The Pacific",
+   "about": "An invented low coral island. The book gives no position, so this one is only a placeholder in the Pacific.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c007-p0035"
+   ],
+   "first": "c007-p0035"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.86,
+   "lon": 151.21,
+   "region": "Australia",
+   "about": "Capital of New South Wales.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c005-p0018",
+    "c066-p0001",
+    "c067-p0002"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "van-diemens",
+   "name": "Van Diemen’s Land",
+   "lat": -42.88,
+   "lon": 147.33,
+   "region": "Australia",
+   "about": "Now Tasmania. The marker is at Hobart.",
+   "named": [
+    "c039-p0005",
+    "c066-p0002"
+   ],
+   "first": "c039-p0005"
+  },
+  {
+   "id": "south-shields",
+   "name": "South Shields",
+   "lat": 55.0,
+   "lon": -1.43,
+   "region": "Britain",
+   "about": "Coal and shipbuilding port at the mouth of the Tyne.",
+   "major": true,
+   "named": [
+    "c001-p0020",
+    "c031-p0018"
+   ],
+   "first": "c001-p0020"
+  },
+  {
+   "id": "newcastle",
+   "name": "Newcastle",
+   "lat": 54.97,
+   "lon": -1.61,
+   "region": "Britain",
+   "about": "The great town on the Tyne.",
+   "named": [
+    "c039-p0036",
+    "c040-p0019"
+   ],
+   "first": "c039-p0036"
+  },
+  {
+   "id": "london",
+   "name": "The Nore and London",
+   "lat": 51.48,
+   "lon": 0.8,
+   "region": "Britain",
+   "about": "The anchorage at the mouth of the Thames; the marker is at the Nore.",
+   "named": [
+    "c032-p0022",
+    "c033-p0036"
+   ],
+   "first": "c032-p0022"
+  },
+  {
+   "id": "north-foreland",
+   "name": "North Foreland",
+   "lat": 51.37,
+   "lon": 1.45,
+   "region": "Britain",
+   "about": "Headland at the northeast tip of Kent.",
+   "named": [
+    "c039-p0038"
+   ],
+   "first": "c039-p0038"
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.86,
+   "lon": -4.26,
+   "region": "Britain",
+   "about": "Scottish port on the Clyde.",
+   "named": [
+    "c039-p0038",
+    "c040-p0026"
+   ],
+   "first": "c039-p0038"
+  },
+  {
+   "id": "texel",
+   "name": "Texel",
+   "lat": 53.06,
+   "lon": 4.8,
+   "region": "Europe",
+   "about": "Dutch island with dangerous shoals.",
+   "named": [
+    "c031-p0018"
+   ],
+   "first": "c031-p0018"
+  },
+  {
+   "id": "bombay",
+   "name": "Bombay",
+   "lat": 18.93,
+   "lon": 72.84,
+   "region": "Asia and the Indian Ocean",
+   "about": "Now Mumbai, on the west coast of India.",
+   "named": [
+    "c033-p0037"
+   ],
+   "first": "c033-p0037"
+  },
+  {
+   "id": "macao",
+   "name": "Macao",
+   "lat": 22.19,
+   "lon": 113.54,
+   "region": "Asia and the Indian Ocean",
+   "about": "Portuguese port on the south coast of China.",
+   "named": [
+    "c033-p0043"
+   ],
+   "first": "c033-p0043"
+  },
+  {
+   "id": "mauritius",
+   "name": "Isle of France",
+   "lat": -20.16,
+   "lon": 57.5,
+   "region": "Asia and the Indian Ocean",
+   "about": "Now Mauritius.",
+   "named": [
+    "c033-p0043"
+   ],
+   "first": "c033-p0043"
+  },
+  {
+   "id": "andaman",
+   "name": "Port Cornwallis",
+   "lat": 13.28,
+   "lon": 93.05,
+   "region": "Asia and the Indian Ocean",
+   "about": "Harbor on North Andaman Island, in the Bay of Bengal.",
+   "approx": true,
+   "named": [
+    "c039-p0008"
+   ],
+   "first": "c039-p0008"
+  },
+  {
+   "id": "st-helena",
+   "name": "St. Helena",
+   "lat": -15.93,
+   "lon": -5.72,
+   "region": "Atlantic",
+   "about": "Remote British island in the South Atlantic.",
+   "named": [
+    "c037-p0010"
+   ],
+   "first": "c037-p0010"
+  },
+  {
+   "id": "port-royal",
+   "name": "Port Royal",
+   "lat": 17.94,
+   "lon": -76.84,
+   "region": "West Indies",
+   "about": "Naval harbor at Kingston, Jamaica.",
+   "named": [
+    "c039-p0032"
+   ],
+   "first": "c039-p0032"
+  },
+  {
+   "id": "barbados",
+   "name": "Barbados",
+   "lat": 13.09,
+   "lon": -59.62,
+   "region": "West Indies",
+   "about": "Carlisle Bay, off Bridgetown.",
+   "named": [
+    "c041-p0002"
+   ],
+   "first": "c041-p0002"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "atlantic"
+  },
+  {
+   "at": "c001-p0020",
+   "kind": "mention",
+   "place": "south-shields"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "scene",
+   "place": "cape-town"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "route",
+   "route": [
+    "atlantic",
+    "cape-town"
+   ],
+   "label": "The Pacific to Table Bay"
+  },
+  {
+   "at": "c007-p0036",
+   "kind": "scene",
+   "place": "island"
+  },
+  {
+   "at": "c031-p0018",
+   "kind": "scene",
+   "place": "south-shields"
+  },
+  {
+   "at": "c031-p0018",
+   "kind": "mention",
+   "place": "texel"
+  },
+  {
+   "at": "c033-p0036",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c033-p0037",
+   "kind": "scene",
+   "place": "bombay"
+  },
+  {
+   "at": "c033-p0037",
+   "kind": "route",
+   "route": [
+    "south-shields",
+    "london"
+   ],
+   "label": "Ready: by collier to London"
+  },
+  {
+   "at": "c033-p0043",
+   "kind": "scene",
+   "place": "macao"
+  },
+  {
+   "at": "c033-p0043",
+   "kind": "scene",
+   "place": "mauritius"
+  },
+  {
+   "at": "c033-p0043",
+   "kind": "route",
+   "route": [
+    "london",
+    "cape-town",
+    "bombay",
+    "macao"
+   ],
+   "label": "Ready: to India and China"
+  },
+  {
+   "at": "c033-p0046",
+   "kind": "scene",
+   "place": "cape-town"
+  },
+  {
+   "at": "c033-p0046",
+   "kind": "route",
+   "route": [
+    "macao",
+    "mauritius",
+    "cape-town"
+   ],
+   "label": "Ready: captured on the way home"
+  },
+  {
+   "at": "c036-p0022",
+   "kind": "scene",
+   "place": "false-bay"
+  },
+  {
+   "at": "c037-p0010",
+   "kind": "mention",
+   "place": "st-helena"
+  },
+  {
+   "at": "c037-p0029",
+   "kind": "scene",
+   "place": "black-mountains"
+  },
+  {
+   "at": "c037-p0034",
+   "kind": "scene",
+   "place": "graaff-reinet"
+  },
+  {
+   "at": "c037-p0034",
+   "kind": "route",
+   "route": [
+    "cape-town",
+    "false-bay",
+    "black-mountains",
+    "graaff-reinet"
+   ],
+   "label": "Ready: the escape inland"
+  },
+  {
+   "at": "c038-p0019",
+   "kind": "scene",
+   "place": "cape-town"
+  },
+  {
+   "at": "c039-p0008",
+   "kind": "mention",
+   "place": "andaman"
+  },
+  {
+   "at": "c039-p0020",
+   "kind": "mention",
+   "place": "madeira"
+  },
+  {
+   "at": "c039-p0032",
+   "kind": "scene",
+   "place": "port-royal"
+  },
+  {
+   "at": "c039-p0038",
+   "kind": "scene",
+   "place": "glasgow"
+  },
+  {
+   "at": "c039-p0038",
+   "kind": "scene",
+   "place": "newcastle"
+  },
+  {
+   "at": "c039-p0038",
+   "kind": "route",
+   "route": [
+    "port-royal",
+    "north-foreland",
+    "glasgow"
+   ],
+   "label": "Ready: home from Jamaica"
+  },
+  {
+   "at": "c041-p0002",
+   "kind": "scene",
+   "place": "barbados"
+  },
+  {
+   "at": "c041-p0002",
+   "kind": "route",
+   "route": [
+    "glasgow",
+    "barbados"
+   ],
+   "label": "Ready: captain of his own ship"
+  },
+  {
+   "at": "c042-p0001",
+   "kind": "scene",
+   "place": "island"
+  },
+  {
+   "at": "c066-p0002",
+   "kind": "scene",
+   "place": "van-diemens"
+  },
+  {
+   "at": "c066-p0003",
+   "kind": "scene",
+   "place": "sydney"
+  },
+  {
+   "at": "c066-p0004",
+   "kind": "scene",
+   "place": "island"
+  },
+  {
+   "at": "c066-p0004",
+   "kind": "route",
+   "route": [
+    "sydney",
+    "island"
+   ],
+   "label": "The government schooner"
+  },
+  {
+   "at": "c067-p0031",
+   "kind": "scene",
+   "place": "sydney"
+  },
+  {
+   "at": "c067-p0031",
+   "kind": "route",
+   "route": [
+    "island",
+    "sydney"
+   ],
+   "label": "To Sydney"
+  }
+ ]
+}

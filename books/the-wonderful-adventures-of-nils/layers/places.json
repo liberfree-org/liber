@@ -1,0 +1,789 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Nils’s flight over Sweden, page by page.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the line between stops is not the exact flight.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "vemminghog",
+ "author": "Lagerlöf",
+ "view": {
+  "center": [
+   16.3,
+   62.0
+  ],
+  "zoom": 4,
+  "minZoom": 3,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "vemminghog",
+   "name": "West Vemminghög",
+   "lat": 55.45,
+   "lon": 13.45,
+   "region": "Skåne",
+   "about": "The home township of Nils, in the far south of Sweden. The name is now spelled Vemmenhög.",
+   "major": true,
+   "named": [
+    "c002-p0012",
+    "c003-p0049",
+    "c005-p0046",
+    "c017-p0107",
+    "c018-p0014",
+    "c022-p0026",
+    "c035-p0040",
+    "c041-p0007",
+    "c042-h",
+    "c043-p0005"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "vomb",
+   "name": "Vomb Lake",
+   "lat": 55.68,
+   "lon": 13.59,
+   "region": "Skåne",
+   "about": "A lake in Skåne where the wild geese rest.",
+   "named": [
+    "c003-p0020",
+    "c004-p0003",
+    "c005-p0013",
+    "c006-p0021",
+    "c007-p0002",
+    "c009-p0027"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "glimminge",
+   "name": "Glimminge Castle",
+   "lat": 55.5,
+   "lon": 14.23,
+   "region": "Skåne",
+   "about": "A stone fortress from about 1500 in southeastern Skåne.",
+   "named": [
+    "c004-p0041",
+    "c005-h",
+    "c006-p0014",
+    "c015-p0008"
+   ],
+   "first": "c004-p0041"
+  },
+  {
+   "id": "kullaberg",
+   "name": "Kullaberg",
+   "lat": 56.3,
+   "lon": 12.45,
+   "region": "Skåne",
+   "about": "A rocky headland in northwestern Skåne.",
+   "major": true,
+   "named": [
+    "c005-p0013",
+    "c006-h"
+   ],
+   "first": "c005-p0013"
+  },
+  {
+   "id": "ronneby",
+   "name": "Ronneby River",
+   "lat": 56.21,
+   "lon": 15.28,
+   "region": "Blekinge",
+   "about": "A river in Blekinge.",
+   "named": [
+    "c009-h"
+   ],
+   "first": "c009-h"
+  },
+  {
+   "id": "karlskrona",
+   "name": "Karlskrona",
+   "lat": 56.16,
+   "lon": 15.59,
+   "region": "Blekinge",
+   "about": "Sweden’s naval town, built on islands.",
+   "major": true,
+   "named": [
+    "c010-h",
+    "c026-p0080"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "oland",
+   "name": "Öland",
+   "lat": 56.75,
+   "lon": 16.65,
+   "region": "Öland and Gotland",
+   "about": "A long, narrow island off the southeast coast.",
+   "major": true,
+   "named": [
+    "c011-h",
+    "c012-h",
+    "c013-p0010",
+    "c014-p0002",
+    "c028-p0004"
+   ],
+   "first": "c011-h"
+  },
+  {
+   "id": "ottenby",
+   "name": "Ottenby",
+   "lat": 56.23,
+   "lon": 16.42,
+   "region": "Öland and Gotland",
+   "about": "A royal estate at the southern tip of Öland, long known for its birds.",
+   "named": [
+    "c012-p0002"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "karls-island",
+   "name": "Little Karl’s Island",
+   "lat": 57.31,
+   "lon": 18.06,
+   "region": "Öland and Gotland",
+   "about": "A small, steep island off the west coast of Gotland (Lilla Karlsö).",
+   "named": [
+    "c014-h",
+    "c015-p0062"
+   ],
+   "first": "c014-h"
+  },
+  {
+   "id": "gotland",
+   "name": "Gotland",
+   "lat": 57.45,
+   "lon": 18.55,
+   "region": "Öland and Gotland",
+   "about": "Sweden’s largest island, spelled Gottland in this book.",
+   "named": [
+    "c014-p0025",
+    "c015-p0058"
+   ],
+   "first": "c014-p0025"
+  },
+  {
+   "id": "visby",
+   "name": "Visby",
+   "lat": 57.64,
+   "lon": 18.3,
+   "region": "Öland and Gotland",
+   "about": "The old walled town of Gotland.",
+   "named": [
+    "c015-p0081"
+   ],
+   "first": "c015-p0058"
+  },
+  {
+   "id": "tjust",
+   "name": "Tjust",
+   "lat": 57.85,
+   "lon": 16.5,
+   "region": "Småland",
+   "about": "A district of inlets on the northeast coast of Småland.",
+   "named": [
+    "c016-p0002"
+   ],
+   "first": "c016-h"
+  },
+  {
+   "id": "sunnerbo",
+   "name": "Sunnerbo",
+   "lat": 56.8,
+   "lon": 13.75,
+   "region": "Småland",
+   "about": "A district in southwest Småland with wide sandy heaths, home of Osa and Mats.",
+   "approx": true,
+   "named": [
+    "c017-p0001",
+    "c018-p0021",
+    "c036-p0001"
+   ],
+   "first": "c017-h"
+  },
+  {
+   "id": "taberg",
+   "name": "Taberg",
+   "lat": 57.68,
+   "lon": 14.08,
+   "region": "Småland",
+   "about": "A steep hill in Småland, rich in iron ore.",
+   "named": [
+    "c018-p0020",
+    "c019-h"
+   ],
+   "first": "c018-p0020"
+  },
+  {
+   "id": "jonkoping",
+   "name": "Jönköping",
+   "lat": 57.78,
+   "lon": 14.16,
+   "region": "Småland",
+   "about": "A town at the southern end of Lake Vettern.",
+   "named": [
+    "c016-p0024",
+    "c019-p0006"
+   ],
+   "first": "c016-p0024"
+  },
+  {
+   "id": "takern",
+   "name": "Lake Takern",
+   "lat": 58.35,
+   "lon": 14.82,
+   "region": "Östergötland",
+   "about": "A shallow lake famous for its birds (now spelled Tåkern).",
+   "major": true,
+   "named": [
+    "c020-p0001",
+    "c021-p0002",
+    "c027-p0019"
+   ],
+   "first": "c020-h"
+  },
+  {
+   "id": "vadstena",
+   "name": "Vadstena",
+   "lat": 58.45,
+   "lon": 14.89,
+   "region": "Östergötland",
+   "about": "A town on Lake Vettern with a famous medieval convent.",
+   "named": [
+    "c021-p0030"
+   ],
+   "first": "c021-h"
+  },
+  {
+   "id": "norrkoping",
+   "name": "Norrköping",
+   "lat": 58.59,
+   "lon": 16.18,
+   "region": "Östergötland",
+   "about": "A mill town in Östergötland.",
+   "named": [
+    "c021-p0042",
+    "c022-p0010"
+   ],
+   "first": "c021-p0042"
+  },
+  {
+   "id": "kolmarden",
+   "name": "Kolmården",
+   "lat": 58.7,
+   "lon": 16.4,
+   "region": "Östergötland",
+   "about": "A great forest between Östergötland and Södermanland.",
+   "approx": true,
+   "named": [
+    "c022-p0018",
+    "c023-p0001",
+    "c035-p0035"
+   ],
+   "first": "c022-p0018"
+  },
+  {
+   "id": "narke",
+   "name": "Närke",
+   "lat": 59.2,
+   "lon": 15.1,
+   "region": "Central Sweden",
+   "about": "A small province of plains west of Lake Hjälmar.",
+   "approx": true,
+   "named": [
+    "c024-p0001",
+    "c025-p0003"
+   ],
+   "first": "c024-h"
+  },
+  {
+   "id": "westmanland",
+   "name": "Westmanland",
+   "lat": 59.85,
+   "lon": 15.9,
+   "region": "Central Sweden",
+   "about": "A province of mines and ironworks (now spelled Västmanland).",
+   "approx": true,
+   "named": [
+    "c026-p0002",
+    "c038-p0024"
+   ],
+   "first": "c026-h"
+  },
+  {
+   "id": "malaren",
+   "name": "Lake Mälar",
+   "lat": 59.45,
+   "lon": 17.1,
+   "region": "Central Sweden",
+   "about": "The great island-filled lake that reaches the sea at Stockholm (Mälaren).",
+   "named": [
+    "c027-p0002",
+    "c028-p0003",
+    "c029-p0036"
+   ],
+   "first": "c027-p0002"
+  },
+  {
+   "id": "hjalsta",
+   "name": "Hjälsta Bay",
+   "lat": 59.66,
+   "lon": 17.38,
+   "region": "Central Sweden",
+   "about": "A shallow bird bay off Lake Mälar.",
+   "approx": true,
+   "named": [
+    "c027-p0013"
+   ],
+   "first": "c027-h"
+  },
+  {
+   "id": "stockholm",
+   "name": "Stockholm",
+   "lat": 59.325,
+   "lon": 18.07,
+   "region": "Stockholm",
+   "about": "The capital of Sweden, built on islands between Lake Mälar and the sea.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c029-h",
+    "c031-p0002",
+    "c032-p0077",
+    "c033-p0043"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "skansen",
+   "name": "Skansen",
+   "lat": 59.327,
+   "lon": 18.105,
+   "region": "Stockholm",
+   "about": "An open-air museum and zoo in Stockholm, opened in 1891.",
+   "named": [
+    "c029-p0001",
+    "c030-p0049",
+    "c031-p0012",
+    "c032-p0077",
+    "c035-p0001"
+   ],
+   "first": "c029-h"
+  },
+  {
+   "id": "gastrikland",
+   "name": "Gästrikland",
+   "lat": 60.7,
+   "lon": 16.6,
+   "region": "Norrland",
+   "about": "The southernmost province of the north.",
+   "approx": true,
+   "named": [
+    "c031-h"
+   ],
+   "first": "c031-h"
+  },
+  {
+   "id": "halsingland",
+   "name": "Hälsingland",
+   "lat": 61.6,
+   "lon": 16.4,
+   "region": "Norrland",
+   "about": "A province of forests, rivers, and summer pastures.",
+   "approx": true,
+   "named": [
+    "c023-p0297",
+    "c029-p0001",
+    "c031-p0017",
+    "c032-h",
+    "c039-p0075"
+   ],
+   "first": "c023-p0297"
+  },
+  {
+   "id": "sundsvall",
+   "name": "Sundsvall",
+   "lat": 62.39,
+   "lon": 17.31,
+   "region": "Norrland",
+   "about": "A sawmill town in Medelpad.",
+   "named": [
+    "c033-p0042"
+   ],
+   "first": "c033-h"
+  },
+  {
+   "id": "angermanland",
+   "name": "Ångermanland",
+   "lat": 63.2,
+   "lon": 17.8,
+   "region": "Norrland",
+   "about": "A hilly, forested province on the northern coast.",
+   "approx": true,
+   "named": [
+    "c034-h"
+   ],
+   "first": "c034-h"
+  },
+  {
+   "id": "westbottom",
+   "name": "Westbottom",
+   "lat": 64.3,
+   "lon": 20.3,
+   "region": "Norrland",
+   "about": "A northern coastal province (Västerbotten).",
+   "approx": true,
+   "named": [
+    "c035-h"
+   ],
+   "first": "c035-h"
+  },
+  {
+   "id": "lapland",
+   "name": "Lapland",
+   "lat": 66.5,
+   "lon": 18.5,
+   "region": "Lapland",
+   "about": "The far north of Sweden, a land of mountains, lakes, and the Sami.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c003-p0016",
+    "c004-p0067",
+    "c007-p0030",
+    "c011-p0003",
+    "c012-p0035",
+    "c028-p0041",
+    "c030-p0001",
+    "c035-h",
+    "c036-p0025",
+    "c038-p0021",
+    "c039-p0096",
+    "c040-p0007",
+    "c041-p0005",
+    "c043-p0061"
+   ],
+   "first": "c003-p0016"
+  },
+  {
+   "id": "kebnekaise",
+   "name": "Kebnekaise",
+   "lat": 67.9,
+   "lon": 18.52,
+   "region": "Lapland",
+   "about": "Sweden’s highest mountain; Akka takes her name from it.",
+   "named": [
+    "c003-h",
+    "c023-p0253",
+    "c027-p0011",
+    "c030-p0005",
+    "c031-p0009",
+    "c035-p0094",
+    "c038-p0002",
+    "c041-p0057"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "luossajaure",
+   "name": "Lake Luossajaure",
+   "lat": 67.87,
+   "lon": 20.13,
+   "region": "Lapland",
+   "about": "A lake by the iron-mining town of Kiruna.",
+   "named": [
+    "c037-p0001"
+   ],
+   "first": "c037-h"
+  },
+  {
+   "id": "harjedalen",
+   "name": "Härjedalen",
+   "lat": 62.2,
+   "lon": 13.8,
+   "region": "The way home",
+   "about": "A mountain province next to Norway.",
+   "approx": true,
+   "named": [
+    "c039-h"
+   ],
+   "first": "c039-h"
+  },
+  {
+   "id": "marbacka",
+   "name": "Mårbacka",
+   "lat": 59.77,
+   "lon": 13.23,
+   "region": "The way home",
+   "about": "A homestead in Värmland, where Selma Lagerlöf herself was born.",
+   "named": [
+    "c040-p0025"
+   ],
+   "first": "c040-p0025"
+  },
+  {
+   "id": "dalsland",
+   "name": "Dalsland",
+   "lat": 58.8,
+   "lon": 12.3,
+   "region": "The way home",
+   "about": "A small province west of Lake Vänern.",
+   "approx": true,
+   "named": [
+    "c040-h",
+    "c041-p0002"
+   ],
+   "first": "c040-h"
+  },
+  {
+   "id": "bohuslan",
+   "name": "Bohuslän",
+   "lat": 58.35,
+   "lon": 11.6,
+   "region": "The way home",
+   "about": "The rocky west coast, fringed with small islands.",
+   "approx": true,
+   "named": [
+    "c041-p0002"
+   ],
+   "first": "c041-h"
+  },
+  {
+   "id": "falkoping",
+   "name": "Falköping",
+   "lat": 58.17,
+   "lon": 13.55,
+   "region": "The way home",
+   "about": "A town on the plains of Västergötland.",
+   "named": [
+    "c042-p0002"
+   ],
+   "first": "c042-h"
+  },
+  {
+   "id": "smyge",
+   "name": "Smyge",
+   "lat": 55.34,
+   "lon": 13.36,
+   "region": "Skåne",
+   "about": "A fishing village on the south coast, at Sweden’s southern tip.",
+   "named": [
+    "c044-p0002"
+   ],
+   "first": "c044-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "vemminghog"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "vomb"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "glimminge"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "kullaberg"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "ronneby"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "karlskrona"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "oland"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "ottenby"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "karls-island"
+  },
+  {
+   "at": "c015-p0058",
+   "kind": "scene",
+   "place": "visby"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "tjust"
+  },
+  {
+   "at": "c016-p0024",
+   "kind": "mention",
+   "place": "jonkoping"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "sunnerbo"
+  },
+  {
+   "at": "c018-p0020",
+   "kind": "mention",
+   "place": "taberg"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "taberg"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "takern"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "vadstena"
+  },
+  {
+   "at": "c022-p0018",
+   "kind": "scene",
+   "place": "kolmarden"
+  },
+  {
+   "at": "c022-p0018",
+   "kind": "mention",
+   "place": "norrkoping"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "narke"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "westmanland"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "hjalsta"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "stockholm"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "skansen"
+  },
+  {
+   "at": "c030-p0001",
+   "kind": "mention",
+   "place": "lapland"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "gastrikland"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "halsingland"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "sundsvall"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "angermanland"
+  },
+  {
+   "at": "c035-p0046",
+   "kind": "scene",
+   "place": "lapland"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "luossajaure"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "harjedalen"
+  },
+  {
+   "at": "c040-p0025",
+   "kind": "scene",
+   "place": "marbacka"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "bohuslan"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "falkoping"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "vemminghog"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "smyge"
+  }
+ ]
+}

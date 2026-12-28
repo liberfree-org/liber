@@ -1,0 +1,201 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From a school in Sussex to wartime New York.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; anchorages and some places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Rowson",
+ "start": "chichester",
+ "view": {
+  "world": true,
+  "center": [
+   -37,
+   40
+  ],
+  "zoom": 2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "america",
+   "America and the Caribbean",
+   [
+    "America",
+    "Caribbean"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "chichester",
+   "name": "Chichester",
+   "lat": 50.837,
+   "lon": -0.779,
+   "region": "England",
+   "names": [
+    "Chichester"
+   ],
+   "about": "A cathedral town in Sussex, where Charlotte goes to school.",
+   "major": true
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.8,
+   "lon": -1.09,
+   "region": "England",
+   "names": [
+    "Portsmouth"
+   ],
+   "about": "Naval port where the troops wait to embark."
+  },
+  {
+   "id": "spithead",
+   "name": "Spithead",
+   "lat": 50.76,
+   "lon": -1.12,
+   "region": "England",
+   "names": [
+    "Spithead"
+   ],
+   "about": "The anchorage off Portsmouth where the fleet gathers.",
+   "approx": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.514,
+   "lon": -0.105,
+   "region": "England",
+   "names": [
+    "London",
+    "Ludgate Hill",
+    "Fleet Prison"
+   ],
+   "about": "The Fleet Prison stood near the foot of Ludgate Hill."
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "region": "America",
+   "names": [
+    "New York"
+   ],
+   "about": "Held by the British army as its base in the war; most of the second half of the story happens in and near it.",
+   "major": true
+  },
+  {
+   "id": "rhode-island",
+   "name": "Rhode Island",
+   "lat": 41.49,
+   "lon": -71.31,
+   "region": "America",
+   "names": [
+    "Rhode Island"
+   ],
+   "about": "Captain Beauchamp is ordered there; Newport was held by the British for part of the war.",
+   "approx": true
+  },
+  {
+   "id": "eustatius",
+   "name": "St. Eustatius",
+   "lat": 17.49,
+   "lon": -62.98,
+   "region": "Caribbean",
+   "names": [
+    "Eustatia",
+    "St. Eustatia"
+   ],
+   "about": "A small Dutch trading island in the Caribbean."
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "chichester"
+  ],
+  [
+   5,
+   "arrived at the Fleet Prison",
+   "london"
+  ],
+  [
+   9,
+   null,
+   "chichester"
+  ],
+  [
+   18,
+   "to Portsmouth, where a boat waited",
+   "portsmouth"
+  ],
+  [
+   18,
+   "detained at Spithead",
+   "spithead"
+  ],
+  [
+   20,
+   "at anchor before the city of New York",
+   "new-york"
+  ],
+  [
+   30,
+   null,
+   "new-york"
+  ],
+  [
+   39,
+   "obliged to come to London",
+   "london"
+  ]
+ ],
+ "routes": [
+  [
+   18,
+   "to Portsmouth, where a boat waited",
+   [
+    "chichester",
+    "portsmouth"
+   ],
+   "The chaise to the port"
+  ],
+  [
+   18,
+   "weighed anchor",
+   [
+    "spithead",
+    "new-york"
+   ],
+   "The crossing to America"
+  ],
+  [
+   31,
+   "sailed for Eustatia",
+   [
+    "new-york",
+    "eustatius"
+   ],
+   "Montraville sails south"
+  ]
+ ],
+ "mentions": []
+}

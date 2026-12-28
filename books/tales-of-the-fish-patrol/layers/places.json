@@ -1,0 +1,740 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "San Francisco Bay and the lower Sacramento and San Joaquin rivers, as the fish patrol sails them.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap, and some are approximate; routes join places in order and do not follow the boats’ actual tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "benicia",
+ "trail": false,
+ "author": "London",
+ "view": {
+  "center": [
+   -122.15,
+   37.95
+  ],
+  "zoom": 7,
+  "minZoom": 4,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}",
+    "maxzoom": 16,
+    "attribution": "<a href=\"https://www.usgs.gov/programs/national-geospatial-program/national-map\">USGS The National Map</a>"
+   },
+   "satellite": {
+    "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "maxzoom": 16,
+    "attribution": "Imagery: <a href=\"https://www.usgs.gov/programs/national-geospatial-program/national-map\">USGS The National Map</a> (public domain)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "sf",
+   "name": "San Francisco",
+   "lat": 37.795,
+   "lon": -122.394,
+   "region": "Lower Bay",
+   "about": "The big city of the Bay, six miles or so across the water from Oakland.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0065",
+    "c003-p0002",
+    "c004-p0050"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "golden-gate",
+   "name": "Golden Gate",
+   "lat": 37.815,
+   "lon": -122.478,
+   "region": "Lower Bay",
+   "about": "The entrance to the Bay from the Pacific.",
+   "named": [
+    "c005-p0050"
+   ],
+   "first": "c005-p0050"
+  },
+  {
+   "id": "oakland",
+   "name": "Oakland",
+   "lat": 37.795,
+   "lon": -122.279,
+   "region": "Lower Bay",
+   "about": "Neil Partington’s home, with the wharf where the oyster fleet lies.",
+   "major": true,
+   "named": [
+    "c003-p0002",
+    "c004-p0002",
+    "c007-p0005"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "berkeley",
+   "name": "Berkeley",
+   "lat": 37.866,
+   "lon": -122.315,
+   "region": "Lower Bay",
+   "about": "The home market of an unlucky amateur fisherman.",
+   "named": [
+    "c005-p0023"
+   ],
+   "first": "c005-p0023"
+  },
+  {
+   "id": "tiburon",
+   "name": "Tiburon",
+   "lat": 37.874,
+   "lon": -122.457,
+   "region": "Lower Bay",
+   "about": "Where a very old sloop waits to be chartered.",
+   "named": [
+    "c003-p0033"
+   ],
+   "first": "c003-p0033"
+  },
+  {
+   "id": "asparagus",
+   "name": "Asparagus Island",
+   "lat": 37.61,
+   "lon": -122.27,
+   "region": "Lower Bay",
+   "about": "Anchorage of the oyster pirates. The position here is only a rough guess in the Lower Bay.",
+   "approx": true,
+   "named": [
+    "c003-p0032"
+   ],
+   "first": "c003-p0032"
+  },
+  {
+   "id": "pinole",
+   "name": "Point Pinole",
+   "lat": 38.012,
+   "lon": -122.367,
+   "region": "San Pablo Bay and Carquinez",
+   "about": "A bluff on the eastern shore where the patrol anchors overnight.",
+   "named": [
+    "c001-p0004"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "pablo",
+   "name": "Point San Pablo",
+   "lat": 37.965,
+   "lon": -122.428,
+   "region": "San Pablo Bay and Carquinez",
+   "about": "One of the two points with shrimp-catchers’ villages.",
+   "named": [
+    "c001-p0002"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "pedro",
+   "name": "Point San Pedro",
+   "lat": 37.985,
+   "lon": -122.447,
+   "region": "San Pablo Bay and Carquinez",
+   "about": "The book’s Point Pedro, home of Chinese shrimp fishermen.",
+   "named": [
+    "c001-p0004",
+    "c003-p0002",
+    "c004-p0002",
+    "c007-p0026"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "mcnear",
+   "name": "McNear’s Landing",
+   "lat": 37.997,
+   "lon": -122.455,
+   "region": "San Pablo Bay and Carquinez",
+   "about": "A landing on Point San Pedro.",
+   "named": [
+    "c007-p0011"
+   ],
+   "first": "c007-p0006"
+  },
+  {
+   "id": "marin",
+   "name": "Marin Islands",
+   "lat": 37.964,
+   "lon": -122.468,
+   "region": "San Pablo Bay and Carquinez",
+   "about": "Small rocky islands off San Rafael, ringed with mud at low tide.",
+   "named": [
+    "c001-p0042",
+    "c007-p0046"
+   ],
+   "first": "c001-p0042"
+  },
+  {
+   "id": "san-rafael",
+   "name": "San Rafael",
+   "lat": 37.971,
+   "lon": -122.52,
+   "region": "San Pablo Bay and Carquinez",
+   "about": "Reached by a winding creek that can be used only when the tide is in. Prisoners are handed over here.",
+   "major": true,
+   "named": [
+    "c001-p0021",
+    "c007-p0024"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "petaluma",
+   "name": "Petaluma shore",
+   "lat": 38.11,
+   "lon": -122.48,
+   "region": "San Pablo Bay and Carquinez",
+   "about": "The northwestern side of San Pablo Bay.",
+   "approx": true,
+   "named": [
+    "c004-p0004"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "vallejo",
+   "name": "Vallejo",
+   "lat": 38.101,
+   "lon": -122.259,
+   "region": "San Pablo Bay and Carquinez",
+   "about": "Demetrios Contos’s home town, at the mouth of the Napa River.",
+   "major": true,
+   "named": [
+    "c002-p0051",
+    "c006-p0003"
+   ],
+   "first": "c002-p0051"
+  },
+  {
+   "id": "selby",
+   "name": "Selby’s Smelter",
+   "lat": 38.057,
+   "lon": -122.243,
+   "region": "San Pablo Bay and Carquinez",
+   "about": "Smelting works with a wharf on the south shore of the strait.",
+   "named": [
+    "c002-p0064"
+   ],
+   "first": "c002-p0064"
+  },
+  {
+   "id": "benicia",
+   "name": "Benicia",
+   "lat": 38.049,
+   "lon": -122.159,
+   "region": "San Pablo Bay and Carquinez",
+   "about": "The patrol’s headquarters on the Carquinez Strait.",
+   "major": true,
+   "named": [
+    "c002-p0003",
+    "c004-p0002",
+    "c005-p0016",
+    "c006-p0004",
+    "c007-p0005"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "turners",
+   "name": "Turner’s Shipyard",
+   "lat": 38.046,
+   "lon": -122.172,
+   "region": "San Pablo Bay and Carquinez",
+   "about": "A shipyard at Benicia, beside a bight where sturgeon feed.",
+   "approx": true,
+   "named": [
+    "c002-p0016",
+    "c004-p0005",
+    "c005-p0027",
+    "c007-p0006"
+   ],
+   "first": "c002-p0016"
+  },
+  {
+   "id": "ship-island",
+   "name": "Ship Island Light",
+   "lat": 38.065,
+   "lon": -122.02,
+   "region": "Suisun Bay and the rivers",
+   "about": "A light in Suisun Bay. Its position here is approximate.",
+   "approx": true,
+   "named": [
+    "c005-p0003"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "collinsville",
+   "name": "Collinsville",
+   "lat": 38.074,
+   "lon": -121.849,
+   "region": "Suisun Bay and the rivers",
+   "about": "A fishing village where the Sacramento and San Joaquin rivers meet.",
+   "named": [
+    "c005-p0003"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "antioch",
+   "name": "Antioch",
+   "lat": 38.014,
+   "lon": -121.813,
+   "region": "Suisun Bay and the rivers",
+   "about": "A river town on the San Joaquin.",
+   "named": [
+    "c005-p0080"
+   ],
+   "first": "c005-p0044"
+  },
+  {
+   "id": "merryweather",
+   "name": "Merryweather",
+   "lat": 38.02,
+   "lon": -121.7,
+   "region": "Suisun Bay and the rivers",
+   "about": "A coal-mining town in the story, placed here six miles up the river from Antioch as the text says.",
+   "approx": true,
+   "named": [
+    "c005-p0080"
+   ],
+   "first": "c005-p0044"
+  },
+  {
+   "id": "stockton",
+   "name": "Stockton",
+   "lat": 37.952,
+   "lon": -121.295,
+   "region": "Suisun Bay and the rivers",
+   "about": "An inland port on the San Joaquin, shipping wheat.",
+   "named": [
+    "c005-p0031"
+   ],
+   "first": "c005-p0031"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "pedro"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "sf"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "mention",
+   "place": "pablo"
+  },
+  {
+   "at": "c001-p0004",
+   "kind": "scene",
+   "place": "pinole"
+  },
+  {
+   "at": "c001-p0004",
+   "kind": "route",
+   "route": [
+    "pinole",
+    "pedro",
+    "san-rafael"
+   ],
+   "label": "The shrimp raid"
+  },
+  {
+   "at": "c001-p0004",
+   "kind": "mention",
+   "place": "pinole"
+  },
+  {
+   "at": "c001-p0004",
+   "kind": "mention",
+   "place": "pedro"
+  },
+  {
+   "at": "c001-p0005",
+   "kind": "scene",
+   "place": "pedro"
+  },
+  {
+   "at": "c001-p0021",
+   "kind": "scene",
+   "place": "san-rafael"
+  },
+  {
+   "at": "c001-p0021",
+   "kind": "mention",
+   "place": "san-rafael"
+  },
+  {
+   "at": "c001-p0042",
+   "kind": "mention",
+   "place": "marin"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "benicia"
+  },
+  {
+   "at": "c002-p0003",
+   "kind": "mention",
+   "place": "benicia"
+  },
+  {
+   "at": "c002-p0016",
+   "kind": "mention",
+   "place": "turners"
+  },
+  {
+   "at": "c002-p0017",
+   "kind": "scene",
+   "place": "turners"
+  },
+  {
+   "at": "c002-p0051",
+   "kind": "mention",
+   "place": "vallejo"
+  },
+  {
+   "at": "c002-p0064",
+   "kind": "scene",
+   "place": "selby"
+  },
+  {
+   "at": "c002-p0064",
+   "kind": "mention",
+   "place": "selby"
+  },
+  {
+   "at": "c002-p0065",
+   "kind": "mention",
+   "place": "sf"
+  },
+  {
+   "at": "c002-p0071",
+   "kind": "scene",
+   "place": "turners"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "oakland"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "mention",
+   "place": "sf"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "mention",
+   "place": "oakland"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "mention",
+   "place": "pedro"
+  },
+  {
+   "at": "c003-p0032",
+   "kind": "mention",
+   "place": "asparagus"
+  },
+  {
+   "at": "c003-p0033",
+   "kind": "route",
+   "route": [
+    "oakland",
+    "tiburon",
+    "asparagus"
+   ],
+   "label": "To the oyster beds"
+  },
+  {
+   "at": "c003-p0033",
+   "kind": "mention",
+   "place": "tiburon"
+  },
+  {
+   "at": "c003-p0035",
+   "kind": "scene",
+   "place": "tiburon"
+  },
+  {
+   "at": "c003-p0036",
+   "kind": "scene",
+   "place": "asparagus"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "oakland"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "route",
+   "route": [
+    "oakland",
+    "pedro",
+    "turners"
+   ],
+   "label": "Back to Benicia"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "oakland"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "pedro"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "benicia"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "mention",
+   "place": "petaluma"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "scene",
+   "place": "turners"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "mention",
+   "place": "turners"
+  },
+  {
+   "at": "c004-p0050",
+   "kind": "mention",
+   "place": "sf"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "benicia"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "scene",
+   "place": "ship-island"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "route",
+   "route": [
+    "benicia",
+    "ship-island"
+   ],
+   "label": "Out to the salmon fleet"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "mention",
+   "place": "ship-island"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "mention",
+   "place": "collinsville"
+  },
+  {
+   "at": "c005-p0016",
+   "kind": "mention",
+   "place": "benicia"
+  },
+  {
+   "at": "c005-p0017",
+   "kind": "scene",
+   "place": "benicia"
+  },
+  {
+   "at": "c005-p0023",
+   "kind": "mention",
+   "place": "berkeley"
+  },
+  {
+   "at": "c005-p0027",
+   "kind": "mention",
+   "place": "turners"
+  },
+  {
+   "at": "c005-p0031",
+   "kind": "mention",
+   "place": "stockton"
+  },
+  {
+   "at": "c005-p0044",
+   "kind": "route",
+   "route": [
+    "ship-island",
+    "collinsville",
+    "antioch",
+    "merryweather"
+   ],
+   "label": "The tow of the Mary Rebecca"
+  },
+  {
+   "at": "c005-p0050",
+   "kind": "mention",
+   "place": "golden-gate"
+  },
+  {
+   "at": "c005-p0063",
+   "kind": "scene",
+   "place": "collinsville"
+  },
+  {
+   "at": "c005-p0080",
+   "kind": "mention",
+   "place": "antioch"
+  },
+  {
+   "at": "c005-p0080",
+   "kind": "mention",
+   "place": "merryweather"
+  },
+  {
+   "at": "c005-p0088",
+   "kind": "scene",
+   "place": "antioch"
+  },
+  {
+   "at": "c005-p0091",
+   "kind": "scene",
+   "place": "merryweather"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "benicia"
+  },
+  {
+   "at": "c006-p0003",
+   "kind": "mention",
+   "place": "vallejo"
+  },
+  {
+   "at": "c006-p0004",
+   "kind": "mention",
+   "place": "benicia"
+  },
+  {
+   "at": "c006-p0055",
+   "kind": "route",
+   "route": [
+    "benicia",
+    "vallejo"
+   ],
+   "label": "Chasing Demetrios Contos"
+  },
+  {
+   "at": "c006-p0075",
+   "kind": "scene",
+   "place": "vallejo"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "benicia"
+  },
+  {
+   "at": "c007-p0005",
+   "kind": "mention",
+   "place": "oakland"
+  },
+  {
+   "at": "c007-p0005",
+   "kind": "mention",
+   "place": "benicia"
+  },
+  {
+   "at": "c007-p0006",
+   "kind": "route",
+   "route": [
+    "benicia",
+    "mcnear",
+    "san-rafael",
+    "marin",
+    "oakland"
+   ],
+   "label": "The last run to Oakland"
+  },
+  {
+   "at": "c007-p0006",
+   "kind": "mention",
+   "place": "turners"
+  },
+  {
+   "at": "c007-p0011",
+   "kind": "mention",
+   "place": "mcnear"
+  },
+  {
+   "at": "c007-p0015",
+   "kind": "scene",
+   "place": "mcnear"
+  },
+  {
+   "at": "c007-p0024",
+   "kind": "mention",
+   "place": "san-rafael"
+  },
+  {
+   "at": "c007-p0026",
+   "kind": "mention",
+   "place": "pedro"
+  },
+  {
+   "at": "c007-p0034",
+   "kind": "scene",
+   "place": "san-rafael"
+  },
+  {
+   "at": "c007-p0046",
+   "kind": "scene",
+   "place": "marin"
+  },
+  {
+   "at": "c007-p0046",
+   "kind": "mention",
+   "place": "marin"
+  },
+  {
+   "at": "c007-p0071",
+   "kind": "scene",
+   "place": "oakland"
+  }
+ ]
+}

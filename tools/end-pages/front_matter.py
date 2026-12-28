@@ -1,7 +1,8 @@
 """Give a book its author's own dedication, motto, or short foreword, as printed before chapter one.
 
 Usage: python3 tools/end-pages/front_matter.py <slug> [...] | --all
-The words are in tools/<slug>/front-matter.json: {"title": "Epigraph", "html": "<p>...</p>"}.
+The words are in tools/<slug>/front-matter.json ({"title": "Epigraph", "html": "<p>...</p>"}) or, for
+several books at once, in tools/end-pages/front-matter.json ({"<slug>": {...}}). A book's own file wins.
 Only text printed in the source goes there; our own dedications are dedication.py's job.
 For books whose converter started at the first chapter and left these lines out. Writes front-matter.html
 between the Rights Page (or our own dedication) and the Contents, so no chapter changes its number.
@@ -48,8 +49,9 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     if not args:
         sys.exit(__doc__)
-    slugs = sorted(p.parent.name for p in Path("tools").glob(f"*/{DATA}")) if args == ["--all"] else args
-    for slug in slugs:
-        d = json.loads((Path("tools") / slug / DATA).read_text(encoding="utf-8"))
-        build(slug, d["title"], d["html"])
-        print(slug, d["title"])
+    data = json.loads((Path(__file__).parent / DATA).read_text(encoding="utf-8"))
+    data.update({p.parent.name: json.loads(p.read_text(encoding="utf-8"))
+                 for p in Path("tools").glob(f"*/{DATA}") if p.parent.name != "end-pages"})
+    for slug in sorted(data) if args == ["--all"] else args:
+        build(slug, data[slug]["title"], data[slug]["html"])
+        print(slug, data[slug]["title"])

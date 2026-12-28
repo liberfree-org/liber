@@ -1,0 +1,765 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Alastair Maclean’s road through England in the autumn and winter of 1745.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly, and routes join stopping places in order rather than following the old roads.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "otmoor",
+ "trail": false,
+ "author": "Buchan",
+ "view": {
+  "center": [
+   -2.2,
+   53.2
+  ],
+  "zoom": 5.2,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "elsfield",
+   "name": "Elsfield",
+   "lat": 51.787,
+   "lon": -1.217,
+   "region": "Oxfordshire",
+   "about": "The village near Oxford where the preface’s visit takes place.",
+   "named": [
+    "c002-p0007"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.258,
+   "region": "Oxfordshire",
+   "about": "The university city, on the main road north.",
+   "named": [
+    "c002-p0004",
+    "c003-p0001",
+    "c004-p0084",
+    "c008-p0024",
+    "c019-p0057",
+    "c022-p0006"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "banbury",
+   "name": "Banbury",
+   "lat": 52.062,
+   "lon": -1.34,
+   "region": "Oxfordshire",
+   "about": "A town Alastair takes care to skirt.",
+   "named": [
+    "c003-p0001"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "otmoor",
+   "name": "Otmoor",
+   "lat": 51.81,
+   "lon": -1.17,
+   "region": "Oxfordshire",
+   "about": "A wide marsh north of Oxford, home of the moor-men.",
+   "major": true,
+   "named": [
+    "c003-p0021",
+    "c004-p0050",
+    "c008-p0039",
+    "c010-p0050",
+    "c019-p0041",
+    "c020-p0043"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "enstone",
+   "name": "Enstone",
+   "lat": 51.925,
+   "lon": -1.45,
+   "region": "Oxfordshire",
+   "about": "On the road to Wychwood.",
+   "named": [
+    "c002-p0013",
+    "c003-p0108"
+   ],
+   "first": "c002-p0013"
+  },
+  {
+   "id": "charlbury",
+   "name": "Charlbury",
+   "lat": 51.872,
+   "lon": -1.482,
+   "region": "Oxfordshire",
+   "about": "A small town by the Evenlode.",
+   "named": [
+    "c003-p0016",
+    "c004-p0001"
+   ],
+   "first": "c003-p0016"
+  },
+  {
+   "id": "cornbury",
+   "name": "Cornbury",
+   "lat": 51.862,
+   "lon": -1.462,
+   "region": "Oxfordshire",
+   "about": "Lord Cornbury’s house, at the edge of Wychwood Forest.",
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c004-p0002",
+    "c005-p0002",
+    "c006-p0009",
+    "c007-p0076",
+    "c008-p0020",
+    "c010-p0036",
+    "c011-p0015",
+    "c013-p0047",
+    "c014-p0002",
+    "c016-p0029",
+    "c017-p0058",
+    "c021-p0002"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "badminton",
+   "name": "Badminton",
+   "lat": 51.542,
+   "lon": -2.284,
+   "region": "The West and Wales",
+   "about": "The Duke of Beaufort’s seat.",
+   "named": [
+    "c004-p0042",
+    "c006-p0046",
+    "c011-p0011"
+   ],
+   "first": "c004-p0042"
+  },
+  {
+   "id": "amesbury",
+   "name": "Amesbury",
+   "lat": 51.173,
+   "lon": -1.78,
+   "region": "The West and Wales",
+   "about": "A Queensberry house in Wiltshire.",
+   "named": [
+    "c006-p0052",
+    "c016-p0064",
+    "c018-p0010"
+   ],
+   "first": "c006-p0052"
+  },
+  {
+   "id": "llanthony",
+   "name": "Llanthony",
+   "lat": 51.944,
+   "lon": -3.037,
+   "region": "The West and Wales",
+   "about": "A valley in the Black Mountains, spelled Lanthony in the book.",
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "pembroke",
+   "name": "Pembroke coast",
+   "lat": 51.75,
+   "lon": -5.05,
+   "region": "The West and Wales",
+   "about": "Where Alastair confers with fisherfolk.",
+   "approx": true,
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "wynnstay",
+   "name": "Wynnstay",
+   "lat": 52.969,
+   "lon": -3.043,
+   "region": "The West and Wales",
+   "about": "Sir Watkin Williams Wynn’s house in north Wales.",
+   "named": [
+    "c006-p0001",
+    "c008-p0024",
+    "c011-p0011"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "ludlow",
+   "name": "Ludlow",
+   "lat": 52.368,
+   "lon": -2.718,
+   "region": "The Midlands",
+   "about": "A Shropshire market town.",
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "chifney",
+   "name": "Chifney",
+   "lat": 52.666,
+   "lon": -2.373,
+   "region": "The Midlands",
+   "about": "The alehouse where Alastair sees a face he knows. Placed near Shifnal in Shropshire.",
+   "approx": true,
+   "named": [
+    "c006-p0003"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "flambury",
+   "name": "Flambury",
+   "lat": 52.93,
+   "lon": -2.4,
+   "region": "The Midlands",
+   "about": "A village of Buchan’s story, with its Dog and Gun inn and its feast day. Placed roughly.",
+   "approx": true,
+   "named": [
+    "c006-p0079",
+    "c007-p0003",
+    "c008-p0051",
+    "c009-p0052",
+    "c010-p0010",
+    "c011-p0008",
+    "c014-p0002",
+    "c015-p0010",
+    "c017-p0086",
+    "c018-p0069",
+    "c019-p0016"
+   ],
+   "first": "c006-p0079"
+  },
+  {
+   "id": "sleeping-deer",
+   "name": "The Sleeping Deer",
+   "lat": 53.17,
+   "lon": -1.78,
+   "region": "Derbyshire",
+   "about": "A moorland inn of the story, on the road from the west. Placed roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c012-h",
+    "c013-p0001",
+    "c016-p0014",
+    "c018-p0024",
+    "c019-p0001",
+    "c021-p0055"
+   ],
+   "first": "c011-p0041"
+  },
+  {
+   "id": "brightwell",
+   "name": "Brightwell",
+   "lat": 53.23,
+   "lon": -1.83,
+   "region": "Derbyshire",
+   "about": "An old house of the story under the Peak. Placed roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c009-p0033",
+    "c010-p0020",
+    "c011-p0014",
+    "c012-p0005",
+    "c013-p0002",
+    "c014-p0004",
+    "c015-p0026",
+    "c016-p0008",
+    "c017-p0003",
+    "c019-p0002",
+    "c020-p0039",
+    "c021-p0055"
+   ],
+   "first": "c009-p0033"
+  },
+  {
+   "id": "thorp-cloud",
+   "name": "Thorp Cloud",
+   "lat": 53.055,
+   "lon": -1.775,
+   "region": "Derbyshire",
+   "about": "The sharp hill at the foot of Dovedale.",
+   "named": [
+    "c013-p0002",
+    "c014-p0012",
+    "c019-p0022"
+   ],
+   "first": "c013-p0002"
+  },
+  {
+   "id": "ashbourne",
+   "name": "Ashbourne",
+   "lat": 53.017,
+   "lon": -1.732,
+   "region": "Derbyshire",
+   "about": "The town on the road between Derby and Manchester.",
+   "named": [
+    "c020-p0018",
+    "c021-p0033"
+   ],
+   "first": "c020-p0001"
+  },
+  {
+   "id": "derby",
+   "name": "Derby",
+   "lat": 52.922,
+   "lon": -1.477,
+   "region": "Derbyshire",
+   "about": "The county town, on the road to London.",
+   "major": true,
+   "named": [
+    "c004-p0123",
+    "c011-p0021",
+    "c012-p0006",
+    "c015-p0046",
+    "c016-p0005",
+    "c017-p0014",
+    "c018-p0072",
+    "c019-p0004",
+    "c020-p0003",
+    "c021-p0055"
+   ],
+   "first": "c004-p0123"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Beyond",
+   "about": "The capital, and the goal of the rising.",
+   "major": true,
+   "named": [
+    "c004-p0096",
+    "c006-p0001",
+    "c012-p0006",
+    "c013-p0016",
+    "c014-p0003",
+    "c016-p0005",
+    "c018-p0064",
+    "c019-p0023",
+    "c020-p0038",
+    "c021-p0025"
+   ],
+   "first": "c004-p0096"
+  },
+  {
+   "id": "newcastle",
+   "name": "Newcastle",
+   "lat": 54.972,
+   "lon": -1.61,
+   "region": "The North",
+   "about": "Where Marshal Wade’s army lies.",
+   "named": [
+    "c003-p0001",
+    "c006-p0018",
+    "c016-p0005",
+    "c021-p0033"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "manchester",
+   "name": "Manchester",
+   "lat": 53.481,
+   "lon": -2.242,
+   "region": "The North",
+   "about": "On the Prince’s road through England.",
+   "named": [
+    "c012-p0006",
+    "c014-p0034",
+    "c016-p0021",
+    "c020-p0019",
+    "c021-p0033"
+   ],
+   "first": "c012-p0006"
+  },
+  {
+   "id": "preston",
+   "name": "Preston",
+   "lat": 53.759,
+   "lon": -2.699,
+   "region": "The North",
+   "about": "The crossing of the River Ribble.",
+   "named": [
+    "c006-p0024",
+    "c021-p0037"
+   ],
+   "first": "c006-p0024"
+  },
+  {
+   "id": "lancaster",
+   "name": "Lancaster",
+   "lat": 54.047,
+   "lon": -2.801,
+   "region": "The North",
+   "about": "A town on the west road to Scotland.",
+   "named": [
+    "c021-p0038"
+   ],
+   "first": "c021-p0036"
+  },
+  {
+   "id": "cross-fell",
+   "name": "Cross Fell",
+   "lat": 54.703,
+   "lon": -2.487,
+   "region": "The North",
+   "about": "The highest hill of the Pennines.",
+   "named": [
+    "c021-p0068"
+   ],
+   "first": "c021-p0068"
+  },
+  {
+   "id": "carlisle",
+   "name": "Carlisle",
+   "lat": 54.892,
+   "lon": -2.933,
+   "region": "The North",
+   "about": "The city that guards the western Border.",
+   "named": [
+    "c006-p0017",
+    "c010-p0016",
+    "c011-p0001",
+    "c021-p0068",
+    "c022-p0002"
+   ],
+   "first": "c006-p0017"
+  },
+  {
+   "id": "esk",
+   "name": "River Esk",
+   "lat": 55.008,
+   "lon": -2.972,
+   "region": "Scotland and the Border",
+   "about": "The river at the Border, placed near Longtown.",
+   "approx": true,
+   "named": [
+    "c021-p0060"
+   ],
+   "first": "c021-p0060"
+  },
+  {
+   "id": "lammermuirs",
+   "name": "Lammermuirs",
+   "lat": 55.83,
+   "lon": -2.65,
+   "region": "Scotland and the Border",
+   "about": "Hills south of Edinburgh, where Mr. Kyd’s home of Greyhouses lies. Placed roughly.",
+   "approx": true,
+   "named": [
+    "c004-p0035",
+    "c006-h",
+    "c007-p0054",
+    "c014-p0002",
+    "c017-p0058"
+   ],
+   "first": "c004-p0035"
+  },
+  {
+   "id": "morvern",
+   "name": "Morvern",
+   "lat": 56.6,
+   "lon": -5.8,
+   "region": "Scotland and the Border",
+   "about": "Alastair’s home country in the west Highlands.",
+   "named": [
+    "c006-p0005",
+    "c007-p0003",
+    "c011-p0021",
+    "c012-p0071",
+    "c015-p0041"
+   ],
+   "first": "c006-p0005"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "elsfield"
+  },
+  {
+   "at": "c002-p0007",
+   "kind": "mention",
+   "place": "oxford"
+  },
+  {
+   "at": "c002-p0007",
+   "kind": "mention",
+   "place": "elsfield"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "otmoor"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "route",
+   "route": [
+    "banbury",
+    "otmoor"
+   ],
+   "label": "From Banbury into the marshes"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "mention",
+   "place": "banbury"
+  },
+  {
+   "at": "c003-p0021",
+   "kind": "mention",
+   "place": "otmoor"
+  },
+  {
+   "at": "c003-p0108",
+   "kind": "mention",
+   "place": "enstone"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "route",
+   "route": [
+    "otmoor",
+    "enstone",
+    "charlbury",
+    "cornbury"
+   ],
+   "label": "Otmoor to Cornbury"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "mention",
+   "place": "charlbury"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "cornbury"
+  },
+  {
+   "at": "c004-p0042",
+   "kind": "mention",
+   "place": "badminton"
+  },
+  {
+   "at": "c004-p0123",
+   "kind": "mention",
+   "place": "derby"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "route",
+   "route": [
+    "cornbury",
+    "wynnstay",
+    "llanthony",
+    "pembroke"
+   ],
+   "label": "Into Wales"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "mention",
+   "place": "wynnstay"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "mention",
+   "place": "llanthony"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "mention",
+   "place": "pembroke"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "route",
+   "route": [
+    "pembroke",
+    "ludlow",
+    "chifney"
+   ],
+   "label": "Back across the Severn"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "ludlow"
+  },
+  {
+   "at": "c006-p0003",
+   "kind": "mention",
+   "place": "chifney"
+  },
+  {
+   "at": "c006-p0052",
+   "kind": "mention",
+   "place": "amesbury"
+  },
+  {
+   "at": "c007-p0053",
+   "kind": "route",
+   "route": [
+    "chifney",
+    "flambury"
+   ],
+   "label": "To Flambury"
+  },
+  {
+   "at": "c007-p0053",
+   "kind": "mention",
+   "place": "flambury"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "mention",
+   "place": "carlisle"
+  },
+  {
+   "at": "c011-p0041",
+   "kind": "route",
+   "route": [
+    "flambury",
+    "sleeping-deer"
+   ],
+   "label": "On foot with Midwinter"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "mention",
+   "place": "sleeping-deer"
+  },
+  {
+   "at": "c012-p0084",
+   "kind": "route",
+   "route": [
+    "sleeping-deer",
+    "brightwell"
+   ],
+   "label": "Up the dale to Brightwell"
+  },
+  {
+   "at": "c012-p0085",
+   "kind": "mention",
+   "place": "brightwell"
+  },
+  {
+   "at": "c019-p0023",
+   "kind": "route",
+   "route": [
+    "brightwell",
+    "thorp-cloud"
+   ],
+   "label": "A night ride south"
+  },
+  {
+   "at": "c019-p0023",
+   "kind": "mention",
+   "place": "thorp-cloud"
+  },
+  {
+   "at": "c020-p0001",
+   "kind": "route",
+   "route": [
+    "thorp-cloud",
+    "ashbourne"
+   ],
+   "label": "Toward Derby"
+  },
+  {
+   "at": "c020-p0018",
+   "kind": "mention",
+   "place": "ashbourne"
+  },
+  {
+   "at": "c021-p0036",
+   "kind": "route",
+   "route": [
+    "ashbourne",
+    "manchester",
+    "preston",
+    "lancaster"
+   ],
+   "label": "North by Manchester and Lancaster"
+  },
+  {
+   "at": "c021-p0036",
+   "kind": "mention",
+   "place": "manchester"
+  },
+  {
+   "at": "c021-p0038",
+   "kind": "mention",
+   "place": "preston"
+  },
+  {
+   "at": "c021-p0040",
+   "kind": "mention",
+   "place": "lancaster"
+  },
+  {
+   "at": "c021-p0068",
+   "kind": "route",
+   "route": [
+    "lancaster",
+    "cross-fell",
+    "esk"
+   ],
+   "label": "Over the fells to the Esk"
+  },
+  {
+   "at": "c021-p0068",
+   "kind": "mention",
+   "place": "cross-fell"
+  },
+  {
+   "at": "c021-p0068",
+   "kind": "mention",
+   "place": "esk"
+  }
+ ]
+}

@@ -57,6 +57,7 @@ INLINE = {"i": "i", "em": "em", "b": "b", "strong": "strong", "cite": "cite", "s
 BOILER_CLASSES = ("pg-boilerplate", "pgheader", "pgfooter")
 SIDENOTE = re.compile(r"^\s*\[Sidenote:\s*(.*?)\]\s*$", re.S)
 ELISION = re.compile(r"(t|tis|twas|twere|twill|twould|gan|em|neath|mid|mongst|gainst|twixt|bout)\b", re.I)
+DATED = re.compile(r"(\d(st|nd|rd|th)?,?|January|February|March|April|May|June|July|August|September|October|November|December|(Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec)\.)\s+1\d{3}\W*$")  # "Oct. 26, 1892"
 LINE_NO = re.compile(r"\s{2,}\d{1,4}\s*$")  # "Eftsoons his hand dropt he.      10"
 
 
@@ -271,6 +272,7 @@ class Book:
                 n = c.name
                 cls = " ".join(c.get("class") or [])
                 if n == "br":
+                    sm.prev = " "   # a quotation mark that opens a line of verse
                     out += "<br>"
                 elif n == "img":
                     alt = (c.get("alt") or "").strip()
@@ -278,6 +280,8 @@ class Book:
                         out += escape(sm(alt), quote=False)
                     else:
                         self.r.add("inline-image-dropped")
+                elif n in ("b", "i") and cls in ("persona", "direction"):   # a play marked up by a prepare step
+                    out += f'<{n} class="{cls}">{self.inline(c, sm, verse)}</{n}>'
                 elif n in INLINE:
                     inner = self.inline(c, sm, verse)
                     out += f"<{INLINE[n]}>{inner}</{INLINE[n]}>" if norm(re.sub(r"<[^>]+>", "", inner)) else inner
@@ -306,6 +310,18 @@ class Book:
     def words(self, u, html_):
         u.words += len(re.sub(r"<[^>]+>", " ", html_).split())
 
+    def play_html(self, u, el, sm):
+        """<p class="speech"> or "direction" from a prepare step: the speaker's name, then prose or (class "verse") lines."""
+        cls = [c for c in el.get("class") if c != "verse"]
+        if "verse" not in el["class"]:
+            s = norm(self.inline(el, sm))
+            self.words(u, s)
+            return f'<p id="{self.nid(u)}" class="{" ".join(cls)}">{s}</p>'
+        lead, rest = re.split(r"\s*<br>", self.inline(el, sm, True), maxsplit=1)
+        self.words(u, lead)
+        h = self.verse_html(u, self.split_lines(rest), " ".join(cls))
+        return h.replace(">", f">{norm(lead)} ", 1) if norm(lead) else h
+
     def verse_html(self, u, lines, extra_cls=""):
         """One stanza: <p id> with a <span id=...-lNN class="line"> per line, so a single line can be shared."""
         pid = self.nid(u)
@@ -326,7 +342,7 @@ class Book:
                 continue
             if self.e.get("line_numbers", "strip") == "strip":
                 raw = LINE_NO.sub("", raw.rstrip())
-                raw = re.sub(r"\s+\d{1,4}\s*$", "", raw) if re.search(r"[A-Za-z,;:.!?’”—-]\s+\d{1,4}\s*$", raw) else raw
+                raw = re.sub(r"\s+\d{1,4}\s*$", "", raw) if not DATED.search(raw) and re.search(r"[A-Za-z,;:.!?’”—-]\s+\d{1,4}\s*$", raw) else raw
             lead = len(raw) - len(raw.lstrip("  "))
             out.append((min(4, lead // 2) if lead > 2 else 0, raw.strip("  ")))
         return out
@@ -377,6 +393,9 @@ class Book:
                 kids = st.find_all(["span", "div", "p"], class_=re.compile(r"^(i\d+|line)"), recursive=True)
                 if st.find_all("p", recursive=False):   # one <p> per line, indented ones classed i2...
                     kids = st.find_all("p", recursive=False)
+                own = [k for k in st.find_all(["span", "div", "p"], recursive=False) if norm(k.get_text())]
+                if kids and len(own) > len(kids) and norm(" ".join(k.get_text(" ") for k in kids)) != norm(st.get_text(" ")):
+                    kids = own   # lines at the margin have no class: "<span>line</span><span class=i2>line</span>"
                 if kids:
                     for k in kids:
                         m = re.search(r"i(\d+)", " ".join(k.get("class") or []))
@@ -401,6 +420,8 @@ class Book:
                 s = escape(sm(norm(m.group(1))), quote=False)
                 self.words(u, s)
                 return f'<p id="{self.nid(u)}" class="{self.e["sidenotes"]}">{s}</p>'
+            if {"speech", "direction"} & set(el.get("class") or []):
+                return self.play_html(u, el, sm)
             if self.is_verse(el):
                 lines = self.split_lines(self.inline(el, sm, True))
                 return self.verse_html(u, lines)
@@ -450,9 +471,10 @@ class Book:
         while blocks and blocks[-1].startswith("<hr"):
             blocks.pop()
         poem = any('class="line' in b for b in blocks) and sum('class="line' in b for b in blocks) * 2 >= len(blocks)
+        shape = " drama" if any('class="speech' in b for b in blocks) else " poem" if poem else ""
         head = f'<h1 id="c{u.num:03d}-h">{escape(u.title, quote=False)}</h1>'
         body = (nav(prev_f, next_f, "top") + "\n<main>\n"
-                f'<section class="chapter{" poem" if poem else ""}" id="c{u.num:03d}">\n  {head}\n  '
+                f'<section class="chapter{shape}" id="c{u.num:03d}">\n  {head}\n  '
                 + "\n  ".join(blocks) + "\n</section>\n</main>\n" + nav(prev_f, next_f, "bottom"))
         links = f'<link rel="prev" href="{prev_f or "index.html"}">\n' + (f'<link rel="next" href="{next_f}">\n' if next_f else "")
         return page(self.e["language"], f'{u.title} · {self.e["title"]}', body, links)
