@@ -2,7 +2,7 @@
 // Wording changes need Charlie's yes. Change UPDATED with them, and keep both pages true to what the store does:
 // a new thing we store, a new service that sees reader data or a new price belongs here in the same pull request.
 const UPDATED = "December 24, 2026"; // terms
-const PRIVACY_UPDATED = "December 29, 2026";
+const PRIVACY_UPDATED = "December 28, 2026";
 const MAIL = '<a href="mailto:cs@coworkers.global">cs@coworkers.global</a>';
 const ADDRESS = "548 Market Street PMB 72296, San Francisco, CA 94104";
 
