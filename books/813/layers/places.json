@@ -1,0 +1,683 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Paris and its western outskirts, the Moselle country, and a few places farther off.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly, and lines between places are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "palace",
+ "trail": false,
+ "author": "Leblanc",
+ "view": {
+  "world": true,
+  "center": [
+   4.5,
+   48.8
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "palace",
+   "name": "The Palace Hotel",
+   "lat": 48.871,
+   "lon": 2.304,
+   "region": "Paris",
+   "about": "A great hotel where Mr. Kesselbach has a suite on the fourth floor. It is invented, and its spot here is a guess.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "fictional": true,
+   "named": [
+    "c002-h",
+    "c004-p0017",
+    "c005-p0035",
+    "c006-p0003",
+    "c008-p0328",
+    "c010-p0129",
+    "c014-p0274",
+    "c015-p0258",
+    "c017-p0013"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "lyonnais",
+   "name": "Crédit Lyonnais",
+   "lat": 48.8718,
+   "lon": 2.3359,
+   "region": "Paris",
+   "about": "The bank on the Boulevard des Italiens, with safes for hire.",
+   "zoom": 7,
+   "named": [
+    "c002-p0100",
+    "c003-p0066",
+    "c004-p0046",
+    "c010-p0008"
+   ],
+   "first": "c002-p0100"
+  },
+  {
+   "id": "beauvau",
+   "name": "Place Beauvau",
+   "lat": 48.8717,
+   "lon": 2.3166,
+   "region": "Paris",
+   "about": "The Ministry of the Interior.",
+   "zoom": 7,
+   "named": [
+    "c004-p0003",
+    "c017-p0108"
+   ],
+   "first": "c004-p0003"
+  },
+  {
+   "id": "haussmann",
+   "name": "Boulevard Haussmann",
+   "lat": 48.8751,
+   "lon": 2.3107,
+   "region": "Paris",
+   "about": "Prince Sernine’s flat, at the corner of the Rue de Courcelles.",
+   "zoom": 7,
+   "named": [
+    "c005-p0001",
+    "c006-p0057"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "cambon",
+   "name": "Rue Cambon",
+   "lat": 48.8682,
+   "lon": 2.3265,
+   "region": "Paris",
+   "about": "A club in the Rue Cambon.",
+   "zoom": 7,
+   "named": [
+    "c005-p0139",
+    "c008-p0225"
+   ],
+   "first": "c005-p0139"
+  },
+  {
+   "id": "justice",
+   "name": "Palais de Justice",
+   "lat": 48.8556,
+   "lon": 2.345,
+   "region": "Paris",
+   "about": "The law courts on the Île de la Cité, with the magistrates’ offices.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c006-p0010",
+    "c007-p0132",
+    "c010-p0014",
+    "c015-p0099",
+    "c017-p0021"
+   ],
+   "first": "c006-p0010"
+  },
+  {
+   "id": "sante",
+   "name": "Santé Prison",
+   "lat": 48.8333,
+   "lon": 2.3406,
+   "region": "Paris",
+   "about": "The great prison on the Left Bank.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c006-p0010",
+    "c009-p0185",
+    "c010-h",
+    "c011-p0002",
+    "c012-p0149",
+    "c013-p0392",
+    "c014-p0020",
+    "c016-p0164",
+    "c017-p0066"
+   ],
+   "first": "c006-p0010"
+  },
+  {
+   "id": "dupont",
+   "name": "Villa Dupont",
+   "lat": 48.8745,
+   "lon": 2.2806,
+   "region": "Paris",
+   "about": "A quiet private road off the Rue Pergolèse.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c008-p0100",
+    "c009-p0085",
+    "c014-p0122"
+   ],
+   "first": "c008-p0100"
+  },
+  {
+   "id": "madeleine",
+   "name": "The Madeleine",
+   "lat": 48.87,
+   "lon": 2.3245,
+   "region": "Paris",
+   "about": "A church built like a Greek temple, with restaurants near by.",
+   "zoom": 7,
+   "named": [
+    "c009-p0001"
+   ],
+   "first": "c009-h"
+  },
+  {
+   "id": "lazare",
+   "name": "Gare Saint-Lazare",
+   "lat": 48.8763,
+   "lon": 2.3249,
+   "region": "Paris",
+   "about": "A main railway station.",
+   "zoom": 7,
+   "named": [
+    "c009-p0041"
+   ],
+   "first": "c009-p0041"
+  },
+  {
+   "id": "rivoli",
+   "name": "Rue de Rivoli",
+   "lat": 48.856,
+   "lon": 2.357,
+   "region": "Paris",
+   "about": "A long street in the middle of Paris.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c008-p0066",
+    "c009-p0234",
+    "c015-p0135"
+   ],
+   "first": "c008-p0066"
+  },
+  {
+   "id": "vignes",
+   "name": "Rue des Vignes",
+   "lat": 48.8545,
+   "lon": 2.2745,
+   "region": "Paris",
+   "about": "A street in Passy, a quiet quarter in the west of Paris.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c014-p0006",
+    "c015-p0221",
+    "c017-p0088"
+   ],
+   "first": "c014-h"
+  },
+  {
+   "id": "revolte",
+   "name": "Route de la Révolte",
+   "lat": 48.886,
+   "lon": 2.279,
+   "region": "Around Paris",
+   "about": "A rough road at Neuilly, outside the city walls.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c014-p0150",
+    "c015-p0136"
+   ],
+   "first": "c014-p0150"
+  },
+  {
+   "id": "delaizement",
+   "name": "Rue Delaizement",
+   "lat": 48.884,
+   "lon": 2.276,
+   "region": "Around Paris",
+   "about": "A street in Neuilly near the Velodrome Buffalo.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c014-p0252",
+    "c015-p0117",
+    "c017-p0088"
+   ],
+   "first": "c014-p0252"
+  },
+  {
+   "id": "garches",
+   "name": "Garches",
+   "lat": 48.844,
+   "lon": 2.188,
+   "region": "Around Paris",
+   "about": "A village west of Paris, with a house of retreat and a free school.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0011",
+    "c006-p0098",
+    "c007-p0140",
+    "c008-p0320",
+    "c009-p0021",
+    "c012-p0159",
+    "c014-p0012",
+    "c015-p0255",
+    "c017-p0198"
+   ],
+   "first": "c005-p0011"
+  },
+  {
+   "id": "stcloud",
+   "name": "Saint-Cloud",
+   "lat": 48.844,
+   "lon": 2.219,
+   "region": "Around Paris",
+   "about": "A leafy town above the Seine.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c005-p0143",
+    "c006-p0084",
+    "c012-p0158"
+   ],
+   "first": "c005-p0143"
+  },
+  {
+   "id": "bougival",
+   "name": "Bougival",
+   "lat": 48.865,
+   "lon": 2.139,
+   "region": "Around Paris",
+   "about": "A village on the Seine.",
+   "zoom": 7,
+   "named": [
+    "c006-p0204",
+    "c009-p0012"
+   ],
+   "first": "c006-p0196"
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.8014,
+   "lon": 2.1301,
+   "region": "Around Paris",
+   "about": "The town of the old royal palace.",
+   "zoom": 7,
+   "named": [
+    "c002-p0270",
+    "c005-p0071",
+    "c008-p0044",
+    "c014-p0063"
+   ],
+   "first": "c002-p0270"
+  },
+  {
+   "id": "augsburg",
+   "name": "Augsburg",
+   "lat": 48.371,
+   "lon": 10.898,
+   "region": "Germany",
+   "about": "An old city in Bavaria, where Rudolf Kesselbach’s father was an ironmonger.",
+   "zoom": 7,
+   "named": [
+    "c002-p0029",
+    "c007-p0052",
+    "c011-p0100"
+   ],
+   "first": "c002-p0029"
+  },
+  {
+   "id": "veldenz",
+   "name": "Veldenz",
+   "lat": 49.891,
+   "lon": 7.019,
+   "region": "Germany",
+   "about": "A village and ruined castle near the Moselle. The village is real; the grand-duchy of the story is invented.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c010-p0277",
+    "c011-p0041",
+    "c012-p0115",
+    "c013-p0001",
+    "c014-p0163",
+    "c015-p0002",
+    "c016-p0015",
+    "c017-p0012",
+    "c018-p0071"
+   ],
+   "first": "c010-p0277"
+  },
+  {
+   "id": "treves",
+   "name": "Treves (Trier)",
+   "lat": 49.756,
+   "lon": 6.641,
+   "region": "Germany",
+   "about": "A very old city on the Moselle.",
+   "zoom": 7,
+   "named": [
+    "c010-p0299",
+    "c012-p0180",
+    "c015-p0220",
+    "c016-p0015"
+   ],
+   "first": "c010-p0299"
+  },
+  {
+   "id": "dresden",
+   "name": "Dresden",
+   "lat": 51.05,
+   "lon": 13.737,
+   "region": "Germany",
+   "about": "The capital of Saxony.",
+   "zoom": 7,
+   "named": [
+    "c010-p0282",
+    "c012-p0182"
+   ],
+   "first": "c010-p0282"
+  },
+  {
+   "id": "cologne",
+   "name": "Cologne",
+   "lat": 50.938,
+   "lon": 6.96,
+   "region": "Germany",
+   "about": "A great city on the Rhine.",
+   "zoom": 7,
+   "named": [
+    "c011-p0101"
+   ],
+   "first": "c011-p0101"
+  },
+  {
+   "id": "bruggen",
+   "name": "Bruggen Castle",
+   "lat": 49.93,
+   "lon": 7.05,
+   "region": "Germany",
+   "about": "A castle in the Veldenz country. It is placed here roughly.",
+   "zoom": 7,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c015-p0224",
+    "c016-p0105",
+    "c017-p0142"
+   ],
+   "first": "c015-p0224"
+  },
+  {
+   "id": "luxembourg",
+   "name": "Luxembourg",
+   "lat": 49.611,
+   "lon": 6.13,
+   "region": "Beyond",
+   "about": "The small grand duchy between France and Germany, and its capital.",
+   "zoom": 7,
+   "named": [
+    "c012-p0180",
+    "c013-p0008",
+    "c014-p0190"
+   ],
+   "first": "c012-p0180"
+  },
+  {
+   "id": "montecarlo",
+   "name": "Monte Carlo",
+   "lat": 43.739,
+   "lon": 7.427,
+   "region": "Beyond",
+   "about": "The resort on the Mediterranean, where Mrs. Kesselbach has been staying.",
+   "zoom": 7,
+   "named": [
+    "c002-p0013",
+    "c005-p0013",
+    "c017-p0013"
+   ],
+   "first": "c002-p0013"
+  },
+  {
+   "id": "capetown",
+   "name": "Cape Town",
+   "lat": -33.925,
+   "lon": 18.424,
+   "region": "Beyond",
+   "about": "The port at the southern end of Africa.",
+   "zoom": 5,
+   "named": [
+    "c006-p0075",
+    "c007-p0026"
+   ],
+   "first": "c006-p0075"
+  },
+  {
+   "id": "capri",
+   "name": "Capri",
+   "lat": 40.551,
+   "lon": 14.243,
+   "region": "Beyond",
+   "about": "An island off Naples, with the ruins of a Roman emperor’s villa.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c018-p0006"
+   ],
+   "first": "c018-p0006"
+  },
+  {
+   "id": "bel-abbes",
+   "name": "Sidi-bel-Abbès",
+   "lat": 35.19,
+   "lon": -0.63,
+   "region": "Beyond",
+   "about": "A garrison town in Algeria, the home of the French Foreign Legion.",
+   "zoom": 6,
+   "named": [
+    "c018-p0094"
+   ],
+   "first": "c018-p0094"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "palace"
+  },
+  {
+   "at": "c002-p0100",
+   "kind": "scene",
+   "place": "lyonnais"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "palace"
+  },
+  {
+   "at": "c004-p0003",
+   "kind": "scene",
+   "place": "beauvau"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "haussmann"
+  },
+  {
+   "at": "c005-p0138",
+   "kind": "scene",
+   "place": "versailles"
+  },
+  {
+   "at": "c005-p0141",
+   "kind": "scene",
+   "place": "garches"
+  },
+  {
+   "at": "c006-p0010",
+   "kind": "scene",
+   "place": "justice"
+  },
+  {
+   "at": "c006-p0084",
+   "kind": "scene",
+   "place": "stcloud"
+  },
+  {
+   "at": "c006-p0196",
+   "kind": "scene",
+   "place": "bougival"
+  },
+  {
+   "at": "c006-p0196",
+   "kind": "route",
+   "route": [
+    "stcloud",
+    "bougival"
+   ],
+   "label": "Night chase from Saint-Cloud"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "garches"
+  },
+  {
+   "at": "c008-p0114",
+   "kind": "scene",
+   "place": "dupont"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "madeleine"
+  },
+  {
+   "at": "c009-p0041",
+   "kind": "scene",
+   "place": "lazare"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "sante"
+  },
+  {
+   "at": "c010-p0088",
+   "kind": "scene",
+   "place": "justice"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "sante"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "sante"
+  },
+  {
+   "at": "c012-p0180",
+   "kind": "scene",
+   "place": "treves"
+  },
+  {
+   "at": "c012-p0180",
+   "kind": "route",
+   "route": [
+    "sante",
+    "stcloud",
+    "luxembourg",
+    "treves",
+    "veldenz"
+   ],
+   "label": "By motor from Paris to Veldenz"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "veldenz"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "vignes"
+  },
+  {
+   "at": "c014-p0193",
+   "kind": "scene",
+   "place": "revolte"
+  },
+  {
+   "at": "c014-p0252",
+   "kind": "scene",
+   "place": "delaizement"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "vignes"
+  },
+  {
+   "at": "c015-p0224",
+   "kind": "scene",
+   "place": "bruggen"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "bruggen"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "bruggen"
+  },
+  {
+   "at": "c017-p0108",
+   "kind": "scene",
+   "place": "beauvau"
+  },
+  {
+   "at": "c018-p0006",
+   "kind": "scene",
+   "place": "capri"
+  },
+  {
+   "at": "c018-p0094",
+   "kind": "scene",
+   "place": "bel-abbes"
+  }
+ ]
+}

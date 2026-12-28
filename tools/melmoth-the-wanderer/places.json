@@ -1,0 +1,417 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Maturin",
+ "today": "world",
+ "trail": false,
+ "description": "Where the frame story and the tales within it happen.",
+ "start": "wicklow",
+ "view": {
+  "center": [
+   20,
+   35
+  ],
+  "zoom": 2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "ireland",
+   "Ireland",
+   [
+    "ireland"
+   ]
+  ],
+  [
+   "britain",
+   "England",
+   [
+    "britain"
+   ]
+  ],
+  [
+   "spain",
+   "Spain",
+   [
+    "spain"
+   ]
+  ],
+  [
+   "europe",
+   "Elsewhere in Europe",
+   [
+    "europe"
+   ]
+  ],
+  [
+   "india",
+   "India",
+   [
+    "india"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "lat": 53.344,
+   "lon": -6.256,
+   "region": "ireland",
+   "names": [
+    "Dublin"
+   ],
+   "about": "The Irish capital, where John Melmoth studies at Trinity College.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "wicklow",
+   "name": "County Wicklow",
+   "lat": 52.98,
+   "lon": -6.05,
+   "region": "ireland",
+   "names": [
+    "Wicklow"
+   ],
+   "about": "The coastal county south of Dublin where the old Melmoth house stands.",
+   "zoom": 6,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "wexford",
+   "name": "Wexford",
+   "lat": 52.336,
+   "lon": -6.463,
+   "region": "ireland",
+   "names": [
+    "Wexford"
+   ],
+   "about": "A port in the southeast of Ireland.",
+   "zoom": 6
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "britain",
+   "names": [
+    "London"
+   ],
+   "about": "The English capital, with its Restoration theaters.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "shrewsbury",
+   "name": "Shrewsbury",
+   "lat": 52.708,
+   "lon": -2.754,
+   "region": "britain",
+   "names": [
+    "Shrewsbury"
+   ],
+   "about": "The county town of Shropshire, near the Mortimers’ castle.",
+   "zoom": 6
+  },
+  {
+   "id": "mortimer",
+   "name": "Mortimer Castle",
+   "lat": 52.72,
+   "lon": -2.8,
+   "region": "britain",
+   "names": [
+    "Mortimer Castle",
+    "Mortimer castle"
+   ],
+   "about": "The seat of the proud Mortimer family in Shropshire.",
+   "zoom": 6,
+   "fictional": true,
+   "approx": true
+  },
+  {
+   "id": "yorkshire",
+   "name": "Yorkshire",
+   "lat": 54.0,
+   "lon": -1.2,
+   "region": "britain",
+   "names": [
+    "Yorkshire"
+   ],
+   "about": "A large county in the north of England.",
+   "zoom": 6,
+   "approx": true
+  },
+  {
+   "id": "madrid",
+   "name": "Madrid",
+   "lat": 40.417,
+   "lon": -3.704,
+   "region": "spain",
+   "names": [
+    "Madrid"
+   ],
+   "about": "The capital of Spain, with its palaces, convents, and the prison of the Inquisition.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "toledo",
+   "name": "Toledo",
+   "lat": 39.857,
+   "lon": -4.024,
+   "region": "spain",
+   "names": [
+    "Toledo"
+   ],
+   "about": "An old city south of Madrid, seat of the richest archbishop in Spain.",
+   "zoom": 6
+  },
+  {
+   "id": "valencia",
+   "name": "Valencia",
+   "lat": 39.47,
+   "lon": -0.376,
+   "region": "spain",
+   "names": [
+    "Valencia"
+   ],
+   "about": "A city on Spain’s east coast, set in fertile plains.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "saguntum",
+   "name": "Saguntum",
+   "lat": 39.68,
+   "lon": -0.278,
+   "region": "spain",
+   "names": [
+    "Saguntum"
+   ],
+   "about": "An ancient town north of Valencia with Roman and Moorish ruins.",
+   "zoom": 6
+  },
+  {
+   "id": "seville",
+   "name": "Seville",
+   "lat": 37.389,
+   "lon": -5.984,
+   "region": "spain",
+   "names": [
+    "Seville"
+   ],
+   "about": "The great city of Andalusia, long the home of Spain’s trade with its colonies.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "germany",
+   "name": "Saxony",
+   "lat": 51.05,
+   "lon": 13.74,
+   "region": "europe",
+   "names": [
+    "Saxony",
+    "Germany"
+   ],
+   "about": "The German state whose duke (as the story has it) employs Walberg as a choirmaster.",
+   "zoom": 6,
+   "approx": true
+  },
+  {
+   "id": "holland",
+   "name": "Holland",
+   "lat": 52.09,
+   "lon": 4.9,
+   "region": "europe",
+   "names": [
+    "Holland"
+   ],
+   "about": "The Dutch provinces, a refuge for English exiles.",
+   "zoom": 6,
+   "approx": true
+  },
+  {
+   "id": "poland",
+   "name": "Poland",
+   "lat": 52.23,
+   "lon": 21.01,
+   "region": "europe",
+   "names": [
+    "Poland"
+   ],
+   "about": "A kingdom in eastern Europe.",
+   "zoom": 6,
+   "approx": true
+  },
+  {
+   "id": "goa",
+   "name": "Goa",
+   "lat": 15.49,
+   "lon": 73.91,
+   "region": "india",
+   "names": [
+    "Goa"
+   ],
+   "about": "A Portuguese colony on India’s west coast, with its own Inquisition.",
+   "zoom": 6
+  },
+  {
+   "id": "benares",
+   "name": "Benares",
+   "lat": 25.318,
+   "lon": 82.987,
+   "region": "india",
+   "names": [
+    "Benares"
+   ],
+   "about": "The holy city on the Ganges, now called Varanasi.",
+   "zoom": 6
+  },
+  {
+   "id": "juggernaut",
+   "name": "The pagoda of Juggernaut",
+   "lat": 19.805,
+   "lon": 85.818,
+   "region": "india",
+   "names": [
+    "Juggernaut"
+   ],
+   "about": "The great temple of Jagannath at Puri on India’s east coast.",
+   "zoom": 6,
+   "approx": true
+  },
+  {
+   "id": "island",
+   "name": "Immalee’s island",
+   "lat": 21.65,
+   "lon": 88.1,
+   "region": "india",
+   "names": [
+    "Hugli"
+   ],
+   "about": "A small island near the mouth of the Hugli, invented for the story.",
+   "zoom": 6,
+   "fictional": true,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "wicklow"
+  ],
+  [
+   4,
+   "deserted by a cowardly guide",
+   "valencia"
+  ],
+  [
+   4,
+   "The London theatres then presented a spectacle",
+   "london"
+  ],
+  [
+   5,
+   null,
+   "wicklow"
+  ],
+  [
+   6,
+   "suburbs of Madrid",
+   "madrid"
+  ],
+  [
+   15,
+   "not many leagues from the mouth of the Hugli",
+   "island"
+  ],
+  [
+   21,
+   null,
+   "madrid"
+  ],
+  [
+   27,
+   "In the city of Seville, where I lived",
+   "seville"
+  ],
+  [
+   30,
+   "a portion of land they call Shropshire",
+   "mortimer"
+  ],
+  [
+   33,
+   "When Elinor arrived in Yorkshire",
+   "yorkshire"
+  ],
+  [
+   35,
+   null,
+   "madrid"
+  ],
+  [
+   39,
+   null,
+   "wicklow"
+  ]
+ ],
+ "routes": [
+  [
+   27,
+   "to that part of Germany where she resided",
+   [
+    "seville",
+    "germany"
+   ],
+   "Guzman sends for his sister"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "a student in Trinity College, Dublin",
+   "dublin"
+  ],
+  [
+   4,
+   "over the ruins of Saguntum",
+   "saguntum"
+  ],
+  [
+   17,
+   "There is the black pagoda of Juggernaut",
+   "juggernaut"
+  ],
+  [
+   21,
+   "The Inquisition at Goa knows",
+   "goa"
+  ],
+  [
+   34,
+   "residing in the city of Benares",
+   "benares"
+  ],
+  [
+   33,
+   "who proposed to him a journey to Poland",
+   "poland"
+  ]
+ ]
+}

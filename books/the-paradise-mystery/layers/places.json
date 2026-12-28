@@ -1,0 +1,418 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The places the story reaches from Wrychester. Wrychester itself is invented and the book does not say where it stands, so it is not on the map.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; fictional places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "barthorpe",
+ "trail": false,
+ "author": "Fletcher",
+ "view": {
+  "center": [
+   -0.6,
+   52.0
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "threadneedle",
+   "name": "Threadneedle Street",
+   "lat": 51.5142,
+   "lon": -0.0866,
+   "region": "London",
+   "about": "A street in the City of London, the home of banks.",
+   "zoom": 13,
+   "named": [
+    "c006-p0034"
+   ],
+   "first": "c006-p0034"
+  },
+  {
+   "id": "charingx",
+   "name": "Charing Cross",
+   "lat": 51.5081,
+   "lon": -0.1248,
+   "region": "London",
+   "about": "A main London station, used by travelers from the Continent.",
+   "zoom": 13,
+   "named": [
+    "c006-p0037"
+   ],
+   "first": "c006-p0037"
+  },
+  {
+   "id": "bayswater",
+   "name": "Bayswater",
+   "lat": 51.512,
+   "lon": -0.188,
+   "region": "London",
+   "about": "A district west of central London.",
+   "zoom": 13,
+   "named": [
+    "c008-p0052",
+    "c009-p0001"
+   ],
+   "first": "c008-p0052"
+  },
+  {
+   "id": "oldbailey",
+   "name": "Central Criminal Court",
+   "lat": 51.5156,
+   "lon": -0.1019,
+   "region": "London",
+   "about": "London’s chief criminal court, the Old Bailey.",
+   "zoom": 13,
+   "named": [
+    "c009-p0033"
+   ],
+   "first": "c009-p0033"
+  },
+  {
+   "id": "tooting",
+   "name": "Upper Tooting",
+   "lat": 51.4353,
+   "lon": -0.1593,
+   "region": "London",
+   "about": "A suburb in south London.",
+   "zoom": 12,
+   "named": [
+    "c009-p0033"
+   ],
+   "first": "c009-p0033"
+  },
+  {
+   "id": "streatham",
+   "name": "Streatham",
+   "lat": 51.4279,
+   "lon": -0.1235,
+   "region": "London",
+   "about": "A suburb in south London.",
+   "zoom": 12,
+   "named": [
+    "c009-p0042"
+   ],
+   "first": "c009-p0042"
+  },
+  {
+   "id": "stpancras",
+   "name": "St. Pancras",
+   "lat": 51.5305,
+   "lon": -0.1262,
+   "region": "London",
+   "about": "A London parish north of the center.",
+   "zoom": 13,
+   "named": [
+    "c008-p0024"
+   ],
+   "first": "c008-p0024"
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Station",
+   "lat": 51.4952,
+   "lon": -0.1439,
+   "region": "London",
+   "about": "A London station for trains to the south.",
+   "zoom": 13,
+   "named": [
+    "c024-p0070"
+   ],
+   "first": "c024-p0070"
+  },
+  {
+   "id": "yard",
+   "name": "New Scotland Yard",
+   "lat": 51.5022,
+   "lon": -0.1246,
+   "region": "London",
+   "about": "Headquarters of the Metropolitan Police, by the Thames.",
+   "zoom": 13,
+   "named": [
+    "c017-p0040",
+    "c018-p0001",
+    "c020-p0001"
+   ],
+   "first": "c017-p0040"
+  },
+  {
+   "id": "leicester",
+   "name": "Leicester",
+   "lat": 52.6369,
+   "lon": -1.1398,
+   "region": "England",
+   "about": "The county town of Leicestershire.",
+   "zoom": 9,
+   "named": [
+    "c007-p0026"
+   ],
+   "first": "c007-p0026"
+  },
+  {
+   "id": "barthorpe",
+   "name": "Barthorpe",
+   "lat": 52.82,
+   "lon": -0.93,
+   "region": "England",
+   "about": "An invented market town in the north of Leicestershire. Its position here is only a guess.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c004-p0061",
+    "c006-p0004",
+    "c007-p0024",
+    "c008-p0011",
+    "c012-p0001",
+    "c013-p0083",
+    "c014-p0031",
+    "c019-p0017",
+    "c025-p0031"
+   ],
+   "first": "c004-p0061"
+  },
+  {
+   "id": "medworth",
+   "name": "Braden Medworth",
+   "lat": 52.84,
+   "lon": -0.96,
+   "region": "England",
+   "about": "An invented village by a river, two miles from Barthorpe. Its position here is only a guess.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c007-p0030",
+    "c008-p0016",
+    "c009-p0001",
+    "c014-p0038",
+    "c019-p0017",
+    "c021-p0028",
+    "c025-p0031"
+   ],
+   "first": "c007-p0030"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "about": "The French capital.",
+   "zoom": 6,
+   "named": [
+    "c004-p0059",
+    "c006-p0037"
+   ],
+   "first": "c004-p0059"
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.8136,
+   "lon": 144.9631,
+   "region": "Abroad",
+   "about": "A city in southeastern Australia.",
+   "zoom": 4,
+   "named": [
+    "c006-p0036"
+   ],
+   "first": "c006-p0036"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "region": "Abroad",
+   "about": "The oldest of Australia’s great cities.",
+   "zoom": 4,
+   "named": [
+    "c021-p0042"
+   ],
+   "first": "c021-p0042"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-p0061",
+   "kind": "mention",
+   "place": "barthorpe"
+  },
+  {
+   "at": "c006-p0004",
+   "kind": "mention",
+   "place": "barthorpe"
+  },
+  {
+   "at": "c006-p0034",
+   "kind": "mention",
+   "place": "threadneedle"
+  },
+  {
+   "at": "c006-p0036",
+   "kind": "mention",
+   "place": "melbourne"
+  },
+  {
+   "at": "c006-p0037",
+   "kind": "route",
+   "route": [
+    "paris",
+    "charingx"
+   ],
+   "label": "Braden reaches London"
+  },
+  {
+   "at": "c006-p0037",
+   "kind": "mention",
+   "place": "charingx"
+  },
+  {
+   "at": "c006-p0037",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c007-p0025",
+   "kind": "mention",
+   "place": "barthorpe"
+  },
+  {
+   "at": "c007-p0026",
+   "kind": "route",
+   "route": [
+    "charingx",
+    "leicester",
+    "barthorpe"
+   ],
+   "label": "Bryce travels to Barthorpe by way of London"
+  },
+  {
+   "at": "c007-p0026",
+   "kind": "mention",
+   "place": "leicester"
+  },
+  {
+   "at": "c007-p0027",
+   "kind": "scene",
+   "place": "barthorpe"
+  },
+  {
+   "at": "c007-p0032",
+   "kind": "mention",
+   "place": "medworth"
+  },
+  {
+   "at": "c008-p0016",
+   "kind": "scene",
+   "place": "medworth"
+  },
+  {
+   "at": "c008-p0016",
+   "kind": "mention",
+   "place": "medworth"
+  },
+  {
+   "at": "c008-p0024",
+   "kind": "mention",
+   "place": "stpancras"
+  },
+  {
+   "at": "c008-p0052",
+   "kind": "mention",
+   "place": "bayswater"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "bayswater"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "mention",
+   "place": "medworth"
+  },
+  {
+   "at": "c009-p0033",
+   "kind": "mention",
+   "place": "oldbailey"
+  },
+  {
+   "at": "c009-p0033",
+   "kind": "mention",
+   "place": "tooting"
+  },
+  {
+   "at": "c009-p0042",
+   "kind": "mention",
+   "place": "streatham"
+  },
+  {
+   "at": "c009-p0060",
+   "kind": "mention",
+   "place": "bayswater"
+  },
+  {
+   "at": "c017-p0040",
+   "kind": "mention",
+   "place": "yard"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "mention",
+   "place": "yard"
+  },
+  {
+   "at": "c020-p0001",
+   "kind": "mention",
+   "place": "yard"
+  },
+  {
+   "at": "c021-p0042",
+   "kind": "mention",
+   "place": "sydney"
+  },
+  {
+   "at": "c024-p0070",
+   "kind": "mention",
+   "place": "victoria"
+  }
+ ]
+}

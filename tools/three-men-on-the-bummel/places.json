@@ -1,0 +1,483 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the line between stops is not the exact road or railway.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "today": "world",
+ "author": "Jerome",
+ "trail": true,
+ "start": "london",
+ "description": "The tour from London through Germany and Bohemia to the Black Forest and the Vosges.",
+ "view": {
+  "center": [
+   8.0,
+   50.8
+  ],
+  "zoom": 4.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "Before leaving",
+   [
+    "England"
+   ]
+  ],
+  [
+   "north",
+   "Hamburg to Berlin",
+   [
+    "North"
+   ]
+  ],
+  [
+   "east",
+   "Saxony and Bohemia",
+   [
+    "East"
+   ]
+  ],
+  [
+   "south",
+   "Across to Stuttgart",
+   [
+    "South"
+   ]
+  ],
+  [
+   "forest",
+   "The Black Forest and the Danube",
+   [
+    "Forest"
+   ]
+  ],
+  [
+   "alsace",
+   "The Vosges and home",
+   [
+    "Alsace"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "Home, where the tour is planned.",
+   "major": true
+  },
+  {
+   "id": "harwich",
+   "name": "Harwich",
+   "lat": 51.945,
+   "lon": 1.288,
+   "region": "England",
+   "names": [
+    "Harwich"
+   ],
+   "about": "The Essex port where J. once waited for a wind."
+  },
+  {
+   "id": "tilbury",
+   "name": "Tilbury",
+   "lat": 51.462,
+   "lon": 0.36,
+   "region": "England",
+   "names": [
+    "Tilbury"
+   ],
+   "about": "Where the three board the boat for Germany."
+  },
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.551,
+   "lon": 9.993,
+   "region": "North",
+   "names": [
+    "Hamburg"
+   ],
+   "about": "The great port where they land.",
+   "major": true,
+   "via": {
+    "tilbury": [
+     [
+      1.2,
+      51.6
+     ],
+     [
+      3.2,
+      52.8
+     ],
+     [
+      6.0,
+      54.0
+     ],
+     [
+      8.6,
+      53.95
+     ]
+    ]
+   }
+  },
+  {
+   "id": "hanover",
+   "name": "Hanover",
+   "lat": 52.375,
+   "lon": 9.732,
+   "region": "North",
+   "names": [
+    "Hanover"
+   ],
+   "about": "A modern town beside an old timbered one, with a wood called the Eilenriede."
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "lat": 52.52,
+   "lon": 13.405,
+   "region": "North",
+   "names": [
+    "Berlin"
+   ],
+   "about": "The German capital, seen mostly from behind a self-willed cab horse.",
+   "major": true
+  },
+  {
+   "id": "potsdam",
+   "name": "Potsdam",
+   "lat": 52.396,
+   "lon": 13.058,
+   "region": "North",
+   "names": [
+    "Potsdam"
+   ],
+   "about": "Frederick the Great’s town of lakes, woods, and the park of Sans Souci."
+  },
+  {
+   "id": "dresden",
+   "name": "Dresden",
+   "lat": 51.05,
+   "lon": 13.737,
+   "region": "East",
+   "names": [
+    "Dresden"
+   ],
+   "about": "Capital of Saxony, known for its galleries, opera, and electric trams.",
+   "major": true
+  },
+  {
+   "id": "prague",
+   "name": "Prague",
+   "lat": 50.087,
+   "lon": 14.421,
+   "region": "East",
+   "names": [
+    "Prague"
+   ],
+   "about": "Chief city of Bohemia, then part of Austria-Hungary.",
+   "major": true
+  },
+  {
+   "id": "carlsbad",
+   "name": "Carlsbad",
+   "lat": 50.231,
+   "lon": 12.871,
+   "region": "East",
+   "names": [
+    "Carlsbad"
+   ],
+   "about": "A Bohemian spa, now Karlovy Vary."
+  },
+  {
+   "id": "nuremberg",
+   "name": "Nuremberg",
+   "lat": 49.453,
+   "lon": 11.077,
+   "region": "South",
+   "names": [
+    "Nuremberg"
+   ],
+   "about": "An old walled city with plenty of modern additions."
+  },
+  {
+   "id": "stuttgart",
+   "name": "Stuttgart",
+   "lat": 48.776,
+   "lon": 9.183,
+   "region": "South",
+   "names": [
+    "Stuttgart"
+   ],
+   "about": "Capital of Württemberg, which J. calls a smaller Dresden.",
+   "major": true
+  },
+  {
+   "id": "karlsruhe",
+   "name": "Karlsruhe",
+   "lat": 49.009,
+   "lon": 8.404,
+   "region": "South",
+   "names": [
+    "Carlsruhe"
+   ],
+   "about": "Spelled Carlsruhe in the book. J. has a friend here, an official."
+  },
+  {
+   "id": "baden",
+   "name": "Baden-Baden",
+   "lat": 48.761,
+   "lon": 8.24,
+   "region": "Forest",
+   "names": [
+    "Baden"
+   ],
+   "about": "The spa town where the serious bicycling starts."
+  },
+  {
+   "id": "sigmaringen",
+   "name": "Sigmaringen",
+   "lat": 48.087,
+   "lon": 9.217,
+   "region": "Forest",
+   "names": [
+    "Sigmaringen"
+   ],
+   "about": "A town on the upper Danube."
+  },
+  {
+   "id": "todtmoos",
+   "name": "Todtmoos",
+   "lat": 47.74,
+   "lon": 8.0,
+   "region": "Forest",
+   "names": [
+    "Todtmoos"
+   ],
+   "about": "A village in the southern Black Forest, harder to reach than it sounds.",
+   "major": true
+  },
+  {
+   "id": "waldshut",
+   "name": "Waldshut",
+   "lat": 47.623,
+   "lon": 8.214,
+   "region": "Forest",
+   "names": [
+    "Waldshut"
+   ],
+   "about": "A small old town on the Rhine."
+  },
+  {
+   "id": "breisach",
+   "name": "Alt Breisach",
+   "lat": 48.03,
+   "lon": 7.58,
+   "region": "Alsace",
+   "names": [
+    "Alt Breisach"
+   ],
+   "about": "A much-fought-over fortress town on the Rhine, now Breisach."
+  },
+  {
+   "id": "colmar",
+   "name": "Colmar",
+   "lat": 48.079,
+   "lon": 7.358,
+   "region": "Alsace",
+   "names": [
+    "Colmar"
+   ],
+   "about": "A town in Alsace, then under German rule."
+  },
+  {
+   "id": "munster",
+   "name": "Münster",
+   "lat": 48.04,
+   "lon": 7.137,
+   "region": "Alsace",
+   "names": [
+    "Münster"
+   ],
+   "about": "A valley town in the Vosges, where the friends begin exploring the hills."
+  },
+  {
+   "id": "barr",
+   "name": "Barr",
+   "lat": 48.408,
+   "lon": 7.449,
+   "region": "Alsace",
+   "names": [
+    "Barr"
+   ],
+   "about": "A pleasant little town below the Vosges."
+  },
+  {
+   "id": "odile",
+   "name": "St. Ottilienberg",
+   "lat": 48.437,
+   "lon": 7.405,
+   "region": "Alsace",
+   "names": [
+    "St. Ottilienberg"
+   ],
+   "about": "A mountain convent, known in French as Mont Sainte-Odile."
+  },
+  {
+   "id": "bonn",
+   "name": "Bonn",
+   "lat": 50.737,
+   "lon": 7.098,
+   "region": "Alsace",
+   "names": [
+    "Bonn"
+   ],
+   "about": "A university town on the Rhine, where the last evening is spent.",
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "london"
+  ],
+  [
+   4,
+   "dropped down the river",
+   "tilbury"
+  ],
+  [
+   6,
+   "We arrived in Hamburg on Friday",
+   "hamburg"
+  ],
+  [
+   6,
+   "Hanover strikes you as an uninteresting town",
+   "hanover"
+  ],
+  [
+   6,
+   "arrived at Berlin in time for supper",
+   "berlin"
+  ],
+  [
+   7,
+   "We reached Dresden on the Wednesday evening",
+   "dresden"
+  ],
+  [
+   8,
+   "Our visit to Prague we were compelled",
+   "prague"
+  ],
+  [
+   8,
+   "to Nuremberg, through Carlsbad",
+   "carlsbad"
+  ],
+  [
+   8,
+   "if one expects a town of mediaeval appearance",
+   "nuremberg"
+  ],
+  [
+   9,
+   "Harris led off at Stuttgart",
+   "stuttgart"
+  ],
+  [
+   9,
+   "I followed suit at Carlsruhe",
+   "karlsruhe"
+  ],
+  [
+   10,
+   "we started bicycling in earnest",
+   "baden"
+  ],
+  [
+   11,
+   "and reached Todtmoos four hours later",
+   "todtmoos"
+  ],
+  [
+   11,
+   "At Waldshut, one of those little",
+   "waldshut"
+  ],
+  [
+   12,
+   "through Alt Breisach and Colmar",
+   "breisach"
+  ],
+  [
+   12,
+   "We slept that night at Barr",
+   "barr"
+  ],
+  [
+   14,
+   "the Kaiser Hof at Bonn",
+   "bonn"
+  ]
+ ],
+ "routes": [
+  [
+   6,
+   "We arrived in Hamburg on Friday",
+   [
+    "tilbury",
+    "hamburg"
+   ],
+   "Across the North Sea by boat"
+  ],
+  [
+   12,
+   "through Alt Breisach and Colmar",
+   [
+    "breisach",
+    "colmar",
+    "munster"
+   ],
+   "By bicycle into the Vosges"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "the yacht was lying off Harwich",
+   "harwich"
+  ],
+  [
+   6,
+   "the Versailles to Berlin",
+   "potsdam"
+  ],
+  [
+   10,
+   "George stopped a dog in Sigmaringen",
+   "sigmaringen"
+  ],
+  [
+   12,
+   "on the way to St. Ottilienberg",
+   "odile"
+  ]
+ ]
+}

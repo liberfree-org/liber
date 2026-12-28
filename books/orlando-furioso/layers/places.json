@@ -1,0 +1,647 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The chief places of the poem, from Paris to Cathay. Enchanted places are placed roughly.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Ariosto mixes real geography with invented places; invented and doubtful ones are marked. Positions come from general reference, not from OpenStreetMap, and routes are drawn by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "paris",
+ "trail": false,
+ "author": "Ariosto",
+ "view": {
+  "center": [
+   12,
+   42
+  ],
+  "zoom": 3.4,
+  "minZoom": 1.2,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "region": "France",
+   "lat": 48.853,
+   "lon": 2.349,
+   "about": "Charlemagne’s capital, besieged by the armies of Africa and Spain.",
+   "named": [
+    "c004-p0016",
+    "c010-h",
+    "c014-p0061",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c020-p0031",
+    "c024-p0008",
+    "c025-p0073",
+    "c026-p0055",
+    "c027-p0003",
+    "c028-p0136",
+    "c029-h",
+    "c031-p0043",
+    "c032-p0046",
+    "c033-p0007",
+    "c034-p0028",
+    "c035-p0077",
+    "c037-p0032",
+    "c042-p0046",
+    "c044-p0043",
+    "c046-h",
+    "c047-p0061",
+    "c048-p0075"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "montalban",
+   "name": "Montalban (Montauban)",
+   "region": "France",
+   "lat": 44.02,
+   "lon": 1.35,
+   "about": "The castle of Rinaldo’s family, usually identified with Montauban.",
+   "approx": true,
+   "named": [
+    "c004-p0021",
+    "c006-p0055",
+    "c007-p0079",
+    "c008-p0042",
+    "c020-p0099",
+    "c025-p0014",
+    "c027-p0046",
+    "c028-p0058",
+    "c032-p0077",
+    "c033-p0018",
+    "c034-p0016",
+    "c035-h",
+    "c040-p0069",
+    "c041-p0002",
+    "c042-p0064",
+    "c044-p0034",
+    "c045-p0064",
+    "c046-p0037",
+    "c047-p0067"
+   ],
+   "first": "c004-p0021"
+  },
+  {
+   "id": "arles",
+   "name": "Arles",
+   "region": "France",
+   "lat": 43.68,
+   "lon": 4.63,
+   "about": "A city on the Rhône that serves as a base for Agramant’s forces.",
+   "named": [
+    "c014-p0071",
+    "c029-p0101",
+    "c033-p0083",
+    "c034-p0003",
+    "c035-p0019",
+    "c037-h",
+    "c039-p0121",
+    "c040-h",
+    "c041-p0016",
+    "c042-p0046"
+   ],
+   "first": "c014-p0071"
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "region": "France",
+   "lat": 43.3,
+   "lon": 5.37,
+   "about": "The southern port that Bradamant is charged to defend.",
+   "named": [
+    "c004-p0063",
+    "c015-p0045",
+    "c022-p0101",
+    "c026-p0092",
+    "c028-p0058",
+    "c041-p0040",
+    "c042-p0069",
+    "c046-h"
+   ],
+   "first": "c004-p0063"
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "region": "France",
+   "lat": 50.95,
+   "lon": 1.86,
+   "about": "Where Rinaldo takes ship for Britain.",
+   "named": [
+    "c004-p0027",
+    "c010-p0027",
+    "c024-p0008",
+    "c036-p0003"
+   ],
+   "first": "c004-p0027"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "region": "Britain and the north",
+   "lat": 51.507,
+   "lon": -0.127,
+   "about": "Where the English army gathers to help Charlemagne.",
+   "named": [
+    "c010-p0026",
+    "c012-p0073",
+    "c020-p0047",
+    "c024-p0007"
+   ],
+   "first": "c010-p0026"
+  },
+  {
+   "id": "berwick",
+   "name": "Berwick",
+   "region": "Britain and the north",
+   "lat": 55.77,
+   "lon": -2.0,
+   "about": "A port on the Scottish border, where Rinaldo sends his crew.",
+   "named": [
+    "c006-p0053",
+    "c010-p0025"
+   ],
+   "first": "c006-p0053"
+  },
+  {
+   "id": "scotland",
+   "name": "Scotland",
+   "region": "Britain and the north",
+   "lat": 56.34,
+   "lon": -3.3,
+   "about": "Rinaldo lands among its great forests; Zerbino is its prince.",
+   "approx": true,
+   "named": [
+    "c006-p0051",
+    "c007-p0016",
+    "c008-p0003",
+    "c010-p0021",
+    "c012-p0088",
+    "c013-p0079",
+    "c015-p0006",
+    "c024-p0003",
+    "c025-h",
+    "c026-p0035",
+    "c040-p0059"
+   ],
+   "first": "c004-p0027"
+  },
+  {
+   "id": "ireland",
+   "name": "Ireland",
+   "region": "Britain and the north",
+   "lat": 53.3,
+   "lon": -7.7,
+   "about": "An ally of the English, and the land nearest to Ebuda.",
+   "named": [
+    "c010-p0051",
+    "c011-p0012",
+    "c012-p0088",
+    "c013-p0030",
+    "c018-p0076"
+   ],
+   "first": "c010-p0051"
+  },
+  {
+   "id": "ebuda",
+   "name": "Ebuda",
+   "region": "Britain and the north",
+   "lat": 57.3,
+   "lon": -7.3,
+   "about": "A savage island beyond Ireland. The name recalls the Hebrides.",
+   "approx": true,
+   "named": [
+    "c010-p0051",
+    "c011-p0011",
+    "c013-p0028"
+   ],
+   "first": "c010-p0051"
+  },
+  {
+   "id": "holland",
+   "name": "Holland",
+   "region": "Britain and the north",
+   "lat": 51.81,
+   "lon": 4.67,
+   "about": "Olympia’s homeland.",
+   "approx": true,
+   "named": [
+    "c011-p0022",
+    "c012-p0016",
+    "c013-p0073",
+    "c023-p0005"
+   ],
+   "first": "c011-p0022"
+  },
+  {
+   "id": "spain",
+   "name": "Spain",
+   "region": "Spain",
+   "lat": 40.2,
+   "lon": -3.7,
+   "about": "The kingdom of Marsilius, Agramant’s ally.",
+   "approx": true,
+   "named": [
+    "c003-p0006",
+    "c005-p0055",
+    "c006-p0011",
+    "c011-p0002",
+    "c012-p0070",
+    "c014-p0004",
+    "c015-p0082",
+    "c016-p0001",
+    "c017-h",
+    "c018-p0041",
+    "c019-p0074",
+    "c020-p0041",
+    "c021-p0040",
+    "c022-p0005",
+    "c024-p0039",
+    "c027-p0027",
+    "c028-p0031",
+    "c029-p0018",
+    "c030-p0052",
+    "c031-p0038",
+    "c032-p0004",
+    "c033-p0054",
+    "c034-p0003",
+    "c035-p0035",
+    "c037-p0068",
+    "c040-p0009",
+    "c041-p0066",
+    "c044-p0090",
+    "c045-p0146"
+   ],
+   "first": "c003-p0006"
+  },
+  {
+   "id": "barcelona",
+   "name": "Barcelona",
+   "region": "Spain",
+   "lat": 41.38,
+   "lon": 2.18,
+   "about": "A port where Marsilius makes ready after his losses.",
+   "named": [
+    "c018-p0060",
+    "c021-p0041",
+    "c033-p0103",
+    "c034-p0004"
+   ],
+   "first": "c018-p0060"
+  },
+  {
+   "id": "biserta",
+   "name": "Biserta (Bizerte)",
+   "region": "Africa",
+   "lat": 37.27,
+   "lon": 9.87,
+   "about": "Agramant’s great city on the African coast.",
+   "named": [
+    "c020-p0158",
+    "c035-p0099",
+    "c040-p0025",
+    "c041-h",
+    "c042-h",
+    "c043-p0024",
+    "c045-p0153",
+    "c046-p0019"
+   ],
+   "first": "c020-p0158"
+  },
+  {
+   "id": "algiers",
+   "name": "Algiers",
+   "region": "Africa",
+   "lat": 36.75,
+   "lon": 3.06,
+   "about": "Rodomont’s city.",
+   "named": [
+    "c016-p0025",
+    "c020-h",
+    "c026-p0097",
+    "c028-p0106",
+    "c029-h",
+    "c030-p0093",
+    "c031-p0019",
+    "c033-p0065",
+    "c035-p0099",
+    "c037-h",
+    "c040-p0056",
+    "c041-p0004",
+    "c048-p0102"
+   ],
+   "first": "c016-p0025"
+  },
+  {
+   "id": "lampedusa",
+   "name": "Lampedusa (Lipadusa)",
+   "region": "Africa",
+   "lat": 35.5,
+   "lon": 12.61,
+   "about": "A small island chosen for a fight of three against three.",
+   "named": [
+    "c042-p0055",
+    "c045-p0150"
+   ],
+   "first": "c042-p0055"
+  },
+  {
+   "id": "ethiopia",
+   "name": "Ethiopia (Nubia)",
+   "region": "Africa",
+   "lat": 14.1,
+   "lon": 38.7,
+   "about": "The realm of the Christian king Senapus, whom Europe called Prester John.",
+   "approx": true,
+   "named": [
+    "c013-p0044",
+    "c015-p0082",
+    "c022-p0005",
+    "c035-h",
+    "c040-p0026",
+    "c041-p0077"
+   ],
+   "first": "c013-p0044"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo and Memphis",
+   "region": "The East",
+   "lat": 30.04,
+   "lon": 31.24,
+   "about": "Astolpho passes through on his way from the East.",
+   "named": [
+    "c017-p0061",
+    "c035-p0106"
+   ],
+   "first": "c017-p0061"
+  },
+  {
+   "id": "damascus",
+   "name": "Damascus",
+   "region": "The East",
+   "lat": 33.51,
+   "lon": 36.29,
+   "about": "Scene of King Norandino’s great tournament.",
+   "named": [
+    "c018-h",
+    "c019-p0017",
+    "c020-p0086"
+   ],
+   "first": "c018-h"
+  },
+  {
+   "id": "laiazzo",
+   "name": "Laiazzo",
+   "region": "The East",
+   "lat": 36.77,
+   "lon": 35.79,
+   "about": "Ayas, a port on the southern coast of what is now Turkey.",
+   "named": [
+    "c020-p0074",
+    "c021-p0054"
+   ],
+   "first": "c020-p0074"
+  },
+  {
+   "id": "cyprus",
+   "name": "Cyprus",
+   "region": "The East",
+   "lat": 35.1,
+   "lon": 33.3,
+   "about": "Passed on the voyage along the Levant.",
+   "named": [
+    "c019-p0026",
+    "c020-p0074",
+    "c021-p0048",
+    "c022-p0100",
+    "c045-p0058"
+   ],
+   "first": "c019-p0026"
+  },
+  {
+   "id": "cathay",
+   "name": "Cathay",
+   "region": "The East",
+   "lat": 39.9,
+   "lon": 116.4,
+   "about": "Angelica’s kingdom: China as medieval Europe imagined it.",
+   "approx": true,
+   "named": [
+    "c003-p0005",
+    "c010-p0043",
+    "c012-p0071",
+    "c020-p0101",
+    "c021-h",
+    "c025-p0102",
+    "c032-p0016",
+    "c040-p0009",
+    "c044-p0039"
+   ],
+   "first": "c003-p0005"
+  },
+  {
+   "id": "alcina",
+   "name": "Alcina’s island",
+   "region": "The East",
+   "lat": 24.0,
+   "lon": 134.0,
+   "about": "An enchanted island in the far eastern ocean. It is on no real map, and its place here is only a guess.",
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c008-h",
+    "c009-h",
+    "c010-p0012",
+    "c012-h",
+    "c014-p0021",
+    "c015-p0046",
+    "c017-p0010",
+    "c024-p0024"
+   ],
+   "first": "c008-h"
+  },
+  {
+   "id": "bulgaria",
+   "name": "Belgrade",
+   "region": "Italy and the Balkans",
+   "lat": 44.81,
+   "lon": 20.46,
+   "about": "Where the Greeks and Bulgarians are at war.",
+   "named": [
+    "c046-p0078",
+    "c047-p0014",
+    "c048-p0050"
+   ],
+   "first": "c046-p0078"
+  },
+  {
+   "id": "ravenna",
+   "name": "Ravenna",
+   "region": "Italy and the Balkans",
+   "lat": 44.42,
+   "lon": 12.2,
+   "about": "Scene of a great battle of the poet’s own time.",
+   "named": [
+    "c016-p0002",
+    "c035-p0041",
+    "c045-h"
+   ],
+   "first": "c016-p0002"
+  },
+  {
+   "id": "ferrara",
+   "name": "Ferrara",
+   "region": "Italy and the Balkans",
+   "lat": 44.84,
+   "lon": 11.62,
+   "about": "The city of the Este dukes, whom Ariosto served.",
+   "named": [
+    "c028-p0049",
+    "c035-p0038",
+    "c044-p0084",
+    "c045-p0053",
+    "c048-p0010"
+   ],
+   "first": "c028-p0049"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-p0001",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c004-p0027",
+   "kind": "scene",
+   "place": "calais"
+  },
+  {
+   "at": "c004-p0027",
+   "kind": "route",
+   "route": [
+    "paris",
+    "calais",
+    "scotland"
+   ],
+   "label": "Rinaldo crosses to Britain"
+  },
+  {
+   "at": "c006-p0053",
+   "kind": "scene",
+   "place": "scotland"
+  },
+  {
+   "at": "c008-p0033",
+   "kind": "mention",
+   "place": "alcina"
+  },
+  {
+   "at": "c011-p0028",
+   "kind": "scene",
+   "place": "holland"
+  },
+  {
+   "at": "c012-p0073",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c012-p0073",
+   "kind": "route",
+   "route": [
+    "alcina",
+    "cathay",
+    "london",
+    "ebuda"
+   ],
+   "label": "Rogero’s flight home on the hippogriff, much simplified"
+  },
+  {
+   "at": "c016-p0066",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c017-p0061",
+   "kind": "scene",
+   "place": "cairo"
+  },
+  {
+   "at": "c018-p0007",
+   "kind": "scene",
+   "place": "damascus"
+  },
+  {
+   "at": "c021-p0017",
+   "kind": "mention",
+   "place": "cathay"
+  },
+  {
+   "at": "c021-p0037",
+   "kind": "route",
+   "route": [
+    "paris",
+    "cathay"
+   ],
+   "label": "Angelica sets out for home"
+  },
+  {
+   "at": "c035-p0102",
+   "kind": "scene",
+   "place": "ethiopia"
+  },
+  {
+   "at": "c042-p0032",
+   "kind": "scene",
+   "place": "biserta"
+  },
+  {
+   "at": "c042-p0055",
+   "kind": "mention",
+   "place": "lampedusa"
+  },
+  {
+   "at": "c043-p0035",
+   "kind": "scene",
+   "place": "lampedusa"
+  },
+  {
+   "at": "c046-p0080",
+   "kind": "scene",
+   "place": "bulgaria"
+  },
+  {
+   "at": "c048-p0073",
+   "kind": "scene",
+   "place": "paris"
+  }
+ ]
+}

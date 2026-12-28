@@ -1,0 +1,409 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Oblomov’s Saint Petersburg, the country of his childhood, and the places he is meant to go.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Oblomovka is invented and its position is a guess.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "gorokhovaya",
+ "trail": false,
+ "author": "Goncharov",
+ "view": {
+  "center": [
+   31,
+   53
+  ],
+  "zoom": 3.2,
+  "minZoom": 1.5,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "gorokhovaya",
+   "name": "Gorokhovaya Street",
+   "lat": 59.927,
+   "lon": 30.321,
+   "region": "Saint Petersburg",
+   "about": "Where Oblomov has his flat, in one of the big apartment houses of the central city.",
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c001-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "nevsky",
+   "name": "Nevsky Prospect",
+   "lat": 59.934,
+   "lon": 30.335,
+   "region": "Saint Petersburg",
+   "about": "The great avenue of the capital, for shopping and strolling.",
+   "named": [
+    "c006-p0003"
+   ],
+   "first": "c006-p0003"
+  },
+  {
+   "id": "ekaterinhof",
+   "name": "Ekaterinhof",
+   "lat": 59.899,
+   "lon": 30.265,
+   "region": "Saint Petersburg",
+   "about": "A park at the edge of the city, where Petersburg drives out on the first of May.",
+   "named": [
+    "c002-p0008",
+    "c003-p0032"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "summer-garden",
+   "name": "Summer Garden",
+   "lat": 59.945,
+   "lon": 30.336,
+   "region": "Saint Petersburg",
+   "about": "A formal garden by the Neva, the place for a genteel walk.",
+   "named": [
+    "c010-p0007",
+    "c011-p0004"
+   ],
+   "first": "c010-p0007"
+  },
+  {
+   "id": "hermitage",
+   "name": "Hermitage Museum",
+   "lat": 59.941,
+   "lon": 30.314,
+   "region": "Saint Petersburg",
+   "about": "The imperial art collection beside the Winter Palace.",
+   "named": [
+    "c007-p0002"
+   ],
+   "first": "c007-p0002"
+  },
+  {
+   "id": "vyborg",
+   "name": "Vyborg Quarter",
+   "lat": 59.966,
+   "lon": 30.355,
+   "region": "Saint Petersburg",
+   "about": "A half-rural district across the Neva, with wooden houses and market gardens.",
+   "major": true,
+   "named": [
+    "c003-p0041",
+    "c006-p0011",
+    "c012-p0005",
+    "c015-p0001",
+    "c017-p0001",
+    "c018-p0001"
+   ],
+   "first": "c003-p0041"
+  },
+  {
+   "id": "oblomovka",
+   "name": "Oblomovka",
+   "lat": 54.31,
+   "lon": 48.4,
+   "region": "The Volga country",
+   "about": "The Oblomov estate. It is invented. It is placed here near Simbirsk (now Ulyanovsk), Goncharov’s home town, which is only a guess about what he had in mind.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0011",
+    "c005-p0028",
+    "c006-p0007",
+    "c009-p0035",
+    "c012-p0035",
+    "c013-p0027",
+    "c015-p0004",
+    "c016-p0011",
+    "c018-p0036"
+   ],
+   "first": "c004-p0011"
+  },
+  {
+   "id": "saratov",
+   "name": "Saratov",
+   "lat": 51.533,
+   "lon": 46.034,
+   "region": "The Volga country",
+   "about": "A city on the Volga, far off to the people of Oblomovka.",
+   "named": [
+    "c005-p0016"
+   ],
+   "first": "c005-p0016"
+  },
+  {
+   "id": "nizhny",
+   "name": "Nizhny Novgorod",
+   "lat": 56.327,
+   "lon": 44.006,
+   "region": "The Volga country",
+   "about": "A great trading city on the Volga, famous for its fair.",
+   "named": [
+    "c005-p0016"
+   ],
+   "first": "c005-p0016"
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.752,
+   "lon": 37.618,
+   "region": "Elsewhere in Russia",
+   "about": "The old capital, where a young neighbor of the Oblomovs spends shocking sums.",
+   "named": [
+    "c005-p0016"
+   ],
+   "first": "c005-p0016"
+  },
+  {
+   "id": "crimea",
+   "name": "Crimea",
+   "lat": 44.5,
+   "lon": 34.17,
+   "region": "Elsewhere in Russia",
+   "about": "The southern coast on the Black Sea, where Russians went for their health.",
+   "approx": true,
+   "named": [
+    "c013-p0096"
+   ],
+   "first": "c013-p0096"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe and beyond",
+   "about": "Where Oblomov is to join Schtoltz, and where the doctor would send him for the winter.",
+   "named": [
+    "c004-p0050",
+    "c006-p0011"
+   ],
+   "first": "c004-p0050"
+  },
+  {
+   "id": "england",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "Europe and beyond",
+   "about": "Schtoltz’s travels take him to England. The story names no town; the dot marks London.",
+   "approx": true,
+   "named": [
+    "c004-p0052",
+    "c006-p0011"
+   ],
+   "first": "c004-p0052"
+  },
+  {
+   "id": "switzerland",
+   "name": "Switzerland",
+   "lat": 46.8,
+   "lon": 8.23,
+   "region": "Europe and beyond",
+   "about": "Part of the doctor’s prescription.",
+   "approx": true,
+   "named": [
+    "c004-p0038"
+   ],
+   "first": "c004-p0038"
+  },
+  {
+   "id": "kissingen",
+   "name": "Kissingen",
+   "lat": 50.2,
+   "lon": 10.078,
+   "region": "Europe and beyond",
+   "about": "A German spa.",
+   "named": [
+    "c004-p0038"
+   ],
+   "first": "c004-p0038"
+  },
+  {
+   "id": "ems",
+   "name": "Ems",
+   "lat": 50.335,
+   "lon": 7.714,
+   "region": "Europe and beyond",
+   "about": "A German spa, now Bad Ems.",
+   "named": [
+    "c004-p0038"
+   ],
+   "first": "c004-p0038"
+  },
+  {
+   "id": "tyrol",
+   "name": "Tyrol",
+   "lat": 47.25,
+   "lon": 11.39,
+   "region": "Europe and beyond",
+   "about": "Mountain country in Austria, named by the doctor for its grape cure.",
+   "approx": true,
+   "named": [
+    "c004-p0038"
+   ],
+   "first": "c004-p0038"
+  },
+  {
+   "id": "egypt",
+   "name": "Egypt",
+   "lat": 30.05,
+   "lon": 31.24,
+   "region": "Europe and beyond",
+   "about": "The doctor’s idea of a dry climate.",
+   "approx": true,
+   "named": [
+    "c004-p0040"
+   ],
+   "first": "c004-p0040"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.372,
+   "region": "Europe and beyond",
+   "about": "It appears in the stale newspaper items read aloud at Oblomovka.",
+   "named": [
+    "c005-p0137"
+   ],
+   "first": "c005-p0137"
+  },
+  {
+   "id": "hague",
+   "name": "The Hague",
+   "lat": 52.078,
+   "lon": 4.31,
+   "region": "Europe and beyond",
+   "about": "Another item from the old newspapers at Oblomovka.",
+   "named": [
+    "c005-p0137"
+   ],
+   "first": "c005-p0137"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "gorokhovaya"
+  },
+  {
+   "at": "c003-p0042",
+   "kind": "mention",
+   "place": "vyborg"
+  },
+  {
+   "at": "c004-p0038",
+   "kind": "mention",
+   "place": "kissingen"
+  },
+  {
+   "at": "c004-p0038",
+   "kind": "mention",
+   "place": "ems"
+  },
+  {
+   "at": "c004-p0038",
+   "kind": "mention",
+   "place": "switzerland"
+  },
+  {
+   "at": "c004-p0040",
+   "kind": "mention",
+   "place": "egypt"
+  },
+  {
+   "at": "c005-p0004",
+   "kind": "scene",
+   "place": "oblomovka"
+  },
+  {
+   "at": "c005-p0016",
+   "kind": "mention",
+   "place": "nizhny"
+  },
+  {
+   "at": "c005-p0149",
+   "kind": "scene",
+   "place": "gorokhovaya"
+  },
+  {
+   "at": "c006-p0003",
+   "kind": "mention",
+   "place": "nevsky"
+  },
+  {
+   "at": "c006-p0011",
+   "kind": "mention",
+   "place": "england"
+  },
+  {
+   "at": "c006-p0011",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c007-p0002",
+   "kind": "mention",
+   "place": "hermitage"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "scene",
+   "place": "vyborg"
+  },
+  {
+   "at": "c010-p0035",
+   "kind": "scene",
+   "place": "summer-garden"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "scene",
+   "place": "vyborg"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "scene",
+   "place": "vyborg"
+  },
+  {
+   "at": "c013-p0096",
+   "kind": "mention",
+   "place": "crimea"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "scene",
+   "place": "vyborg"
+  }
+ ]
+}

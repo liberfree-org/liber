@@ -1,0 +1,711 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Paris street by street, and the journeys out of it.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap, and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "luxembourg",
+ "trail": false,
+ "author": "Gide",
+ "view": {
+  "center": [
+   2.325,
+   48.856
+  ],
+  "zoom": 12,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 12,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "luxembourg",
+   "name": "Luxembourg Gardens",
+   "lat": 48.8462,
+   "lon": 2.3372,
+   "region": "Left Bank",
+   "about": "The great public garden of the Left Bank, where the schoolboys meet by the Medici Fountain.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c003-h",
+    "c007-p0060",
+    "c008-p0006",
+    "c014-p0001",
+    "c030-p0008",
+    "c037-p0044",
+    "c038-p0008",
+    "c043-p0003"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "ndc",
+   "name": "Rue Notre-Dame-des-Champs",
+   "lat": 48.844,
+   "lon": 2.33,
+   "region": "Left Bank",
+   "about": "The Moliniers’ street, just west of the Luxembourg.",
+   "zoom": 14,
+   "named": [
+    "c006-p0003",
+    "c013-p0031"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "vavin",
+   "name": "The Vedel-Azaïs pension",
+   "lat": 48.8437,
+   "lon": 2.332,
+   "region": "Left Bank",
+   "about": "The school and boarding house, in the Rue Vavin, within sight of the trees of the Gardens.",
+   "zoom": 14,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c031-p0005",
+    "c033-p0013",
+    "c036-p0001"
+   ],
+   "first": "c014-p0032"
+  },
+  {
+   "id": "madame",
+   "name": "Chapel in the Rue Madame",
+   "lat": 48.8478,
+   "lon": 2.3318,
+   "region": "Left Bank",
+   "about": "The little Protestant chapel where Laura is married.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c014-p0013"
+   ],
+   "first": "c014-p0013"
+  },
+  {
+   "id": "stgermain",
+   "name": "Boulevard Saint-Germain",
+   "lat": 48.853,
+   "lon": 2.336,
+   "region": "Left Bank",
+   "about": "Where the two judges walk home from the law courts.",
+   "zoom": 13,
+   "named": [
+    "c004-p0004"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "sorbonne",
+   "name": "The Sorbonne",
+   "lat": 48.8486,
+   "lon": 2.3432,
+   "region": "Left Bank",
+   "about": "The seat of the University of Paris, where Bernard sits his examination.",
+   "zoom": 14,
+   "named": [
+    "c034-p0004",
+    "c037-p0124",
+    "c042-p0031",
+    "c043-p0002"
+   ],
+   "first": "c034-p0004"
+  },
+  {
+   "id": "odeon",
+   "name": "The Odéon",
+   "lat": 48.8495,
+   "lon": 2.3388,
+   "region": "Left Bank",
+   "about": "The theatre with its bookstall arcades, near Foyot’s restaurant.",
+   "zoom": 14,
+   "named": [
+    "c030-p0008"
+   ],
+   "first": "c030-p0008"
+  },
+  {
+   "id": "pantheon",
+   "name": "Taverne du Panthéon",
+   "lat": 48.8466,
+   "lon": 2.3414,
+   "region": "Left Bank",
+   "about": "The café where the Argonauts hold their dinner, near the Panthéon.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c034-p0076",
+    "c036-p0046",
+    "c037-p0009"
+   ],
+   "first": "c034-p0076"
+  },
+  {
+   "id": "babylone",
+   "name": "Rue de Babylone",
+   "lat": 48.8516,
+   "lon": 2.318,
+   "region": "Left Bank",
+   "about": "The Comte de Passavant’s mansion.",
+   "zoom": 14,
+   "named": [
+    "c006-p0003",
+    "c033-p0010",
+    "c037-p0124",
+    "c041-p0003",
+    "c046-p0015"
+   ],
+   "first": "c006-p0003"
+  },
+  {
+   "id": "beaune",
+   "name": "Rue de Beaune",
+   "lat": 48.858,
+   "lon": 2.3296,
+   "region": "Left Bank",
+   "about": "Laura’s modest hotel, near the river.",
+   "zoom": 14,
+   "named": [
+    "c016-p0005"
+   ],
+   "first": "c016-p0005"
+  },
+  {
+   "id": "halles",
+   "name": "Les Halles",
+   "lat": 48.8626,
+   "lon": 2.3446,
+   "region": "Right Bank",
+   "about": "The central food market, where Bernard breakfasts on his last coins.",
+   "zoom": 13,
+   "named": [
+    "c008-p0006"
+   ],
+   "first": "c008-p0006"
+  },
+  {
+   "id": "florentin",
+   "name": "Rue Saint-Florentin",
+   "lat": 48.8672,
+   "lon": 2.3232,
+   "region": "Right Bank",
+   "about": "The gambling rooms known as Pedro’s, off the Place de la Concorde.",
+   "zoom": 14,
+   "named": [
+    "c006-p0009"
+   ],
+   "first": "c006-p0009"
+  },
+  {
+   "id": "concorde",
+   "name": "Place de la Concorde",
+   "lat": 48.8656,
+   "lon": 2.3212,
+   "region": "Right Bank",
+   "about": "The great square by the Tuileries.",
+   "zoom": 14,
+   "named": [
+    "c012-p0008"
+   ],
+   "first": "c012-p0008"
+  },
+  {
+   "id": "lazare",
+   "name": "Gare Saint-Lazare",
+   "lat": 48.8766,
+   "lon": 2.3247,
+   "region": "Right Bank",
+   "about": "The station for trains from Normandy and the Channel ports.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c005-p0100",
+    "c012-p0001"
+   ],
+   "first": "c005-p0100"
+  },
+  {
+   "id": "honore",
+   "name": "Faubourg Saint-Honoré",
+   "lat": 48.8756,
+   "lon": 2.3035,
+   "region": "Right Bank",
+   "about": "The La Pérouses’ small apartment, near the Boulevard Haussmann.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c015-p0003",
+    "c016-p0082",
+    "c031-p0005"
+   ],
+   "first": "c015-p0003"
+  },
+  {
+   "id": "passy",
+   "name": "Passy",
+   "lat": 48.857,
+   "lon": 2.28,
+   "region": "Right Bank",
+   "about": "Edouard’s top-floor studio, in the west of Paris.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c038-p0010"
+   ],
+   "first": "c038-p0010"
+  },
+  {
+   "id": "auteuil",
+   "name": "Auteuil",
+   "lat": 48.845,
+   "lon": 2.2655,
+   "region": "Right Bank",
+   "about": "A quiet district at the western edge of Paris, with the home for the elderly called Sainte-Périne.",
+   "zoom": 13,
+   "named": [
+    "c014-p0118",
+    "c020-p0031",
+    "c031-p0005"
+   ],
+   "first": "c014-p0118"
+  },
+  {
+   "id": "rambouillet",
+   "name": "Rambouillet",
+   "lat": 48.644,
+   "lon": 1.83,
+   "region": "Around Paris",
+   "about": "A town with a château and forest southwest of Paris, a drive out for dinner.",
+   "zoom": 10,
+   "named": [
+    "c018-p0033",
+    "c019-h"
+   ],
+   "first": "c018-p0033"
+  },
+  {
+   "id": "dieppe",
+   "name": "Dieppe",
+   "lat": 49.922,
+   "lon": 1.078,
+   "region": "Around Paris",
+   "about": "Channel port where travelers from England take the Paris train.",
+   "zoom": 8,
+   "named": [
+    "c010-p0003"
+   ],
+   "first": "c010-p0003"
+  },
+  {
+   "id": "houlgate",
+   "name": "Houlgate",
+   "lat": 49.299,
+   "lon": -0.073,
+   "region": "Around Paris",
+   "about": "A seaside resort in Normandy.",
+   "zoom": 9,
+   "named": [
+    "c030-p0040",
+    "c033-p0018"
+   ],
+   "first": "c030-p0040"
+  },
+  {
+   "id": "saas",
+   "name": "Saas-Fee",
+   "lat": 46.109,
+   "lon": 7.928,
+   "region": "Alps and South",
+   "about": "A mountain village in the Swiss canton of Valais, then reached on foot or by mule.",
+   "zoom": 10,
+   "major": true,
+   "named": [
+    "c020-p0039",
+    "c021-h",
+    "c022-p0008",
+    "c023-p0034",
+    "c024-p0086",
+    "c038-p0007",
+    "c042-p0039"
+   ],
+   "first": "c020-p0039"
+  },
+  {
+   "id": "allalin",
+   "name": "The Allalinhorn",
+   "lat": 46.0461,
+   "lon": 7.8953,
+   "region": "Alps and South",
+   "about": "The snow peak above Saas-Fee that Bernard climbs.",
+   "zoom": 11,
+   "named": [
+    "c022-p0014"
+   ],
+   "first": "c022-p0014"
+  },
+  {
+   "id": "pau",
+   "name": "Pau",
+   "lat": 43.295,
+   "lon": -0.37,
+   "region": "Alps and South",
+   "about": "A town below the Pyrenees, known for its mild air and its sanatoriums.",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c007-p0054",
+    "c010-p0008",
+    "c019-p0032",
+    "c022-p0005",
+    "c025-p0055"
+   ],
+   "first": "c007-p0054"
+  },
+  {
+   "id": "vizzavona",
+   "name": "Vizzavona",
+   "lat": 42.129,
+   "lon": 9.133,
+   "region": "Alps and South",
+   "about": "A forest resort high in the mountains of Corsica.",
+   "zoom": 9,
+   "named": [
+    "c027-p0007"
+   ],
+   "first": "c027-p0007"
+  },
+  {
+   "id": "porto",
+   "name": "Porto, Corsica",
+   "lat": 42.266,
+   "lon": 8.698,
+   "region": "Alps and South",
+   "about": "A small bay on the west coast of Corsica.",
+   "zoom": 9,
+   "named": [
+    "c027-p0007"
+   ],
+   "first": "c027-p0007"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.505,
+   "lon": -0.134,
+   "region": "Farther afield",
+   "about": "Where Edouard has been staying.",
+   "zoom": 9,
+   "named": [
+    "c010-p0008",
+    "c015-p0077"
+   ],
+   "first": "c010-p0003"
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.205,
+   "lon": 0.119,
+   "region": "Farther afield",
+   "about": "English university town where Douviers lectures.",
+   "zoom": 9,
+   "named": [
+    "c010-p0008",
+    "c014-p0003"
+   ],
+   "first": "c010-p0008"
+  },
+  {
+   "id": "warsaw",
+   "name": "Warsaw",
+   "lat": 52.23,
+   "lon": 21.01,
+   "region": "Farther afield",
+   "about": "Where Boris went to school.",
+   "zoom": 9,
+   "named": [
+    "c015-p0067",
+    "c026-p0006"
+   ],
+   "first": "c015-p0067"
+  },
+  {
+   "id": "dakar",
+   "name": "Dakar",
+   "lat": 14.693,
+   "lon": -17.447,
+   "region": "Farther afield",
+   "about": "Port of Senegal, from which a letter is sent.",
+   "zoom": 7,
+   "named": [
+    "c041-p0016"
+   ],
+   "first": "c041-p0016"
+  },
+  {
+   "id": "casamance",
+   "name": "The Casamance River",
+   "lat": 12.58,
+   "lon": -15.9,
+   "region": "Farther afield",
+   "about": "A river in southern Senegal, where Armand’s brother Alexandre has settled.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c041-p0016",
+    "c046-p0086"
+   ],
+   "first": "c041-p0016"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "luxembourg"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "scene",
+   "place": "stgermain"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "scene",
+   "place": "ndc"
+  },
+  {
+   "at": "c006-p0003",
+   "kind": "scene",
+   "place": "babylone"
+  },
+  {
+   "at": "c006-p0003",
+   "kind": "route",
+   "route": [
+    "ndc",
+    "babylone"
+   ],
+   "label": "Vincent’s night walk to Passavant’s"
+  },
+  {
+   "at": "c007-p0054",
+   "kind": "mention",
+   "place": "pau"
+  },
+  {
+   "at": "c008-p0006",
+   "kind": "scene",
+   "place": "halles"
+  },
+  {
+   "at": "c008-p0006",
+   "kind": "route",
+   "route": [
+    "luxembourg",
+    "halles"
+   ],
+   "label": "Bernard’s dawn walk down to the river and across it"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "scene",
+   "place": "dieppe"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "route",
+   "route": [
+    "london",
+    "dieppe",
+    "lazare"
+   ],
+   "label": "Edouard’s journey back from England"
+  },
+  {
+   "at": "c010-p0008",
+   "kind": "mention",
+   "place": "pau"
+  },
+  {
+   "at": "c011-p0007",
+   "kind": "scene",
+   "place": "lazare"
+  },
+  {
+   "at": "c012-p0008",
+   "kind": "scene",
+   "place": "concorde"
+  },
+  {
+   "at": "c014-p0013",
+   "kind": "scene",
+   "place": "madame"
+  },
+  {
+   "at": "c014-p0032",
+   "kind": "scene",
+   "place": "vavin"
+  },
+  {
+   "at": "c015-p0003",
+   "kind": "scene",
+   "place": "honore"
+  },
+  {
+   "at": "c016-p0005",
+   "kind": "scene",
+   "place": "beaune"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "scene",
+   "place": "babylone"
+  },
+  {
+   "at": "c018-p0052",
+   "kind": "scene",
+   "place": "rambouillet"
+  },
+  {
+   "at": "c020-p0004",
+   "kind": "scene",
+   "place": "honore"
+  },
+  {
+   "at": "c022-p0008",
+   "kind": "scene",
+   "place": "saas"
+  },
+  {
+   "at": "c022-p0008",
+   "kind": "route",
+   "route": [
+    "lazare",
+    "saas"
+   ],
+   "label": "Edouard, Laura, and Bernard go to Switzerland"
+  },
+  {
+   "at": "c026-p0006",
+   "kind": "mention",
+   "place": "warsaw"
+  },
+  {
+   "at": "c027-p0007",
+   "kind": "scene",
+   "place": "vizzavona"
+  },
+  {
+   "at": "c030-p0008",
+   "kind": "scene",
+   "place": "odeon"
+  },
+  {
+   "at": "c030-p0040",
+   "kind": "mention",
+   "place": "houlgate"
+  },
+  {
+   "at": "c031-p0001",
+   "kind": "scene",
+   "place": "vavin"
+  },
+  {
+   "at": "c032-p0001",
+   "kind": "scene",
+   "place": "honore"
+  },
+  {
+   "at": "c033-p0002",
+   "kind": "scene",
+   "place": "vavin"
+  },
+  {
+   "at": "c034-p0004",
+   "kind": "scene",
+   "place": "sorbonne"
+  },
+  {
+   "at": "c036-p0001",
+   "kind": "scene",
+   "place": "vavin"
+  },
+  {
+   "at": "c037-p0009",
+   "kind": "scene",
+   "place": "pantheon"
+  },
+  {
+   "at": "c038-p0010",
+   "kind": "scene",
+   "place": "passy"
+  },
+  {
+   "at": "c041-p0003",
+   "kind": "scene",
+   "place": "babylone"
+  },
+  {
+   "at": "c041-p0016",
+   "kind": "mention",
+   "place": "dakar"
+  },
+  {
+   "at": "c042-p0001",
+   "kind": "scene",
+   "place": "passy"
+  },
+  {
+   "at": "c043-p0003",
+   "kind": "scene",
+   "place": "luxembourg"
+  },
+  {
+   "at": "c044-p0001",
+   "kind": "scene",
+   "place": "passy"
+  },
+  {
+   "at": "c045-p0001",
+   "kind": "scene",
+   "place": "vavin"
+  },
+  {
+   "at": "c046-p0086",
+   "kind": "mention",
+   "place": "casamance"
+  },
+  {
+   "at": "c048-p0001",
+   "kind": "scene",
+   "place": "vavin"
+  }
+ ]
+}

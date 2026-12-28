@@ -1,0 +1,527 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Pooters’ London, from Holloway to the Mansion House, with outings to the Kent coast.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "holloway",
+ "trail": false,
+ "author": "Grossmith",
+ "view": {
+  "center": [
+   -0.11,
+   51.52
+  ],
+  "zoom": 10,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 10
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "holloway",
+   "name": "The Laurels, Holloway",
+   "lat": 51.556,
+   "lon": -0.118,
+   "region": "North",
+   "about": "The Pooters’ new home, with its little garden running down to the railway. The street is invented; placed roughly.",
+   "zoom": 13,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0003",
+    "c002-p0002",
+    "c003-p0016",
+    "c005-p0016",
+    "c008-p0021",
+    "c009-p0001",
+    "c010-p0014",
+    "c011-p0007",
+    "c012-p0004",
+    "c019-p0008",
+    "c021-p0003",
+    "c023-p0035",
+    "c024-p0002"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "archway",
+   "name": "Highgate Archway",
+   "lat": 51.565,
+   "lon": -0.135,
+   "region": "North",
+   "about": "The landmark north of Holloway that Pooter passes on foot and by trap.",
+   "zoom": 14,
+   "named": [
+    "c012-p0014",
+    "c016-p0008"
+   ],
+   "first": "c012-p0014"
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.556,
+   "lon": -0.178,
+   "region": "North",
+   "about": "Where Pooter’s friends take him for a long Sunday walk.",
+   "zoom": 13,
+   "named": [
+    "c003-p0014"
+   ],
+   "first": "c003-p0014"
+  },
+  {
+   "id": "muswell",
+   "name": "Muswell Hill",
+   "lat": 51.59,
+   "lon": -0.143,
+   "region": "North",
+   "about": "Watney Lodge, the Finsworths’ house, is near the station. The house is invented.",
+   "zoom": 13,
+   "named": [
+    "c020-p0002"
+   ],
+   "first": "c020-p0002"
+  },
+  {
+   "id": "angel",
+   "name": "The Angel, Islington",
+   "lat": 51.5322,
+   "lon": -0.1058,
+   "region": "North",
+   "about": "A great bus interchange, named after an inn. The Tank Theatre is in Islington.",
+   "zoom": 14,
+   "named": [
+    "c004-p0009",
+    "c019-p0019"
+   ],
+   "first": "c004-p0009"
+  },
+  {
+   "id": "city",
+   "name": "The City",
+   "lat": 51.5136,
+   "lon": -0.09,
+   "region": "Town",
+   "about": "London’s business district, where Pooter works as a clerk.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c002-p0003",
+    "c003-p0007",
+    "c006-p0002",
+    "c007-p0005",
+    "c010-p0002",
+    "c012-p0024",
+    "c015-p0022",
+    "c019-p0013",
+    "c022-p0023"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "mansion",
+   "name": "The Mansion House",
+   "lat": 51.5131,
+   "lon": -0.0894,
+   "region": "Town",
+   "about": "The Lord Mayor’s official residence.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c005-p0001",
+    "c006-p0001",
+    "c010-p0007",
+    "c019-p0007"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "strand",
+   "name": "The Strand",
+   "lat": 51.5108,
+   "lon": -0.1203,
+   "region": "Town",
+   "about": "Where Smirksons’ shop is crowded with Christmas cards.",
+   "zoom": 14,
+   "named": [
+    "c013-p0015"
+   ],
+   "first": "c013-p0015"
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Hotel",
+   "lat": 51.5068,
+   "lon": -0.1253,
+   "region": "Town",
+   "about": "A large hotel, here taken to be the one on Northumberland Avenue.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c024-p0029"
+   ],
+   "first": "c024-p0029"
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington Station",
+   "lat": 51.5166,
+   "lon": -0.1769,
+   "region": "Town",
+   "about": "The railway terminus for the Christmas Day train to Carrie’s mother.",
+   "zoom": 14,
+   "named": [
+    "c014-p0003"
+   ],
+   "first": "c014-p0003"
+  },
+  {
+   "id": "bayswater",
+   "name": "Bayswater",
+   "lat": 51.512,
+   "lon": -0.188,
+   "region": "Town",
+   "about": "A smarter neighborhood than Holloway, west of the center.",
+   "zoom": 13,
+   "named": [
+    "c021-p0023",
+    "c024-p0002"
+   ],
+   "first": "c021-p0023"
+  },
+  {
+   "id": "peckham",
+   "name": "Peckham",
+   "lat": 51.474,
+   "lon": -0.069,
+   "region": "Suburbs",
+   "about": "Mr. Franching’s suburb, south of the river, a long bus journey from Holloway.",
+   "zoom": 13,
+   "named": [
+    "c005-p0015",
+    "c006-p0001",
+    "c009-p0018",
+    "c021-p0002"
+   ],
+   "first": "c005-p0015"
+  },
+  {
+   "id": "sutton",
+   "name": "Sutton",
+   "lat": 51.3618,
+   "lon": -0.1945,
+   "region": "Suburbs",
+   "about": "Where Mr. and Mrs. James live, south of London.",
+   "zoom": 12,
+   "named": [
+    "c004-p0001",
+    "c005-p0006",
+    "c006-p0021",
+    "c008-p0004",
+    "c009-p0018",
+    "c019-p0003",
+    "c023-p0001"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "acton",
+   "name": "East Acton",
+   "lat": 51.5165,
+   "lon": -0.247,
+   "region": "Suburbs",
+   "about": "Scene of the Volunteer Ball, far to the west.",
+   "zoom": 13,
+   "named": [
+    "c019-p0003"
+   ],
+   "first": "c019-p0003"
+  },
+  {
+   "id": "croydon",
+   "name": "Croydon",
+   "lat": 51.3727,
+   "lon": -0.1,
+   "region": "Suburbs",
+   "about": "A town south of London that comes up in connection with Gowing.",
+   "zoom": 12,
+   "named": [
+    "c015-p0043",
+    "c016-p0005"
+   ],
+   "first": "c015-p0043"
+  },
+  {
+   "id": "broadstairs",
+   "name": "Broadstairs",
+   "lat": 51.358,
+   "lon": 1.4394,
+   "region": "Coast",
+   "about": "The Pooters’ favorite seaside town, in Kent.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c006-p0038",
+    "c007-p0012"
+   ],
+   "first": "c006-p0038"
+  },
+  {
+   "id": "margate",
+   "name": "Margate",
+   "lat": 51.389,
+   "lon": 1.386,
+   "region": "Coast",
+   "about": "Broadstairs’s livelier neighbor.",
+   "zoom": 11,
+   "named": [
+    "c007-p0015"
+   ],
+   "first": "c007-p0015"
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.442,
+   "lon": 0.371,
+   "region": "Coast",
+   "about": "A riverside town on the Thames estuary.",
+   "zoom": 11,
+   "named": [
+    "c018-p0002"
+   ],
+   "first": "c018-p0002"
+  },
+  {
+   "id": "southend",
+   "name": "Southend",
+   "lat": 51.537,
+   "lon": 0.714,
+   "region": "Coast",
+   "about": "The Essex resort where Mrs. Lupkin lives.",
+   "zoom": 11,
+   "named": [
+    "c019-p0001"
+   ],
+   "first": "c019-p0001"
+  },
+  {
+   "id": "oldham",
+   "name": "Oldham",
+   "lat": 53.5409,
+   "lon": -2.1114,
+   "region": "North England",
+   "about": "The Lancashire cotton town where Willie works in a bank.",
+   "zoom": 9,
+   "named": [
+    "c002-p0003",
+    "c007-p0002"
+   ],
+   "first": "c002-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "holloway"
+  },
+  {
+   "at": "c002-p0003",
+   "kind": "mention",
+   "place": "oldham"
+  },
+  {
+   "at": "c003-p0015",
+   "kind": "scene",
+   "place": "hampstead"
+  },
+  {
+   "at": "c003-p0018",
+   "kind": "scene",
+   "place": "holloway"
+  },
+  {
+   "at": "c004-p0010",
+   "kind": "scene",
+   "place": "angel"
+  },
+  {
+   "at": "c004-p0014",
+   "kind": "scene",
+   "place": "holloway"
+  },
+  {
+   "at": "c005-p0013",
+   "kind": "scene",
+   "place": "mansion"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "scene",
+   "place": "holloway"
+  },
+  {
+   "at": "c006-p0031",
+   "kind": "mention",
+   "place": "peckham"
+  },
+  {
+   "at": "c006-p0036",
+   "kind": "scene",
+   "place": "city"
+  },
+  {
+   "at": "c006-p0037",
+   "kind": "scene",
+   "place": "holloway"
+  },
+  {
+   "at": "c007-p0002",
+   "kind": "route",
+   "route": [
+    "oldham",
+    "holloway"
+   ],
+   "label": "Willie comes home for the Bank Holiday"
+  },
+  {
+   "at": "c007-p0013",
+   "kind": "scene",
+   "place": "broadstairs"
+  },
+  {
+   "at": "c007-p0015",
+   "kind": "scene",
+   "place": "margate"
+  },
+  {
+   "at": "c007-p0021",
+   "kind": "scene",
+   "place": "broadstairs"
+  },
+  {
+   "at": "c007-p0022",
+   "kind": "scene",
+   "place": "margate"
+  },
+  {
+   "at": "c008-p0002",
+   "kind": "scene",
+   "place": "holloway"
+  },
+  {
+   "at": "c013-p0015",
+   "kind": "scene",
+   "place": "strand"
+  },
+  {
+   "at": "c013-p0017",
+   "kind": "scene",
+   "place": "holloway"
+  },
+  {
+   "at": "c014-p0003",
+   "kind": "scene",
+   "place": "paddington"
+  },
+  {
+   "at": "c014-p0007",
+   "kind": "scene",
+   "place": "holloway"
+  },
+  {
+   "at": "c019-p0008",
+   "kind": "scene",
+   "place": "acton"
+  },
+  {
+   "at": "c019-p0020",
+   "kind": "scene",
+   "place": "angel"
+  },
+  {
+   "at": "c019-p0022",
+   "kind": "scene",
+   "place": "holloway"
+  },
+  {
+   "at": "c020-p0004",
+   "kind": "scene",
+   "place": "muswell"
+  },
+  {
+   "at": "c020-p0012",
+   "kind": "scene",
+   "place": "holloway"
+  },
+  {
+   "at": "c021-p0003",
+   "kind": "scene",
+   "place": "peckham"
+  },
+  {
+   "at": "c021-p0025",
+   "kind": "scene",
+   "place": "holloway"
+  },
+  {
+   "at": "c023-p0002",
+   "kind": "scene",
+   "place": "sutton"
+  },
+  {
+   "at": "c023-p0014",
+   "kind": "scene",
+   "place": "holloway"
+  },
+  {
+   "at": "c024-p0030",
+   "kind": "scene",
+   "place": "victoria"
+  },
+  {
+   "at": "c024-p0032",
+   "kind": "scene",
+   "place": "holloway"
+  }
+ ]
+}

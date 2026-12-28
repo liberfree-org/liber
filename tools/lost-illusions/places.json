@@ -1,0 +1,439 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Balzac",
+ "description": "Angoulême and its suburb, then Lucien’s Paris street by street. Choose Today on the map to see the modern streets.",
+ "start": "angouleme",
+ "trail": false,
+ "view": {
+  "center": [
+   0.16,
+   45.65
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 12,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "charente",
+   "Angoulême and the Charente",
+   [
+    "Angoulême and the Charente"
+   ]
+  ],
+  [
+   "paris",
+   "Paris",
+   [
+    "Paris"
+   ]
+  ],
+  [
+   "far",
+   "Farther afield",
+   [
+    "Farther afield"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "angouleme",
+   "name": "Angoulême, the upper town",
+   "lat": 45.649,
+   "lon": 0.156,
+   "region": "Angoulême and the Charente",
+   "names": [
+    "Angoulême"
+   ],
+   "about": "The old town on its crag above the Charente, home of the Séchard printing office and the Hôtel de Bargeton.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "houmeau",
+   "name": "L’Houmeau",
+   "lat": 45.656,
+   "lon": 0.158,
+   "region": "Angoulême and the Charente",
+   "names": [
+    "L’Houmeau"
+   ],
+   "about": "The busy suburb below the town, by the river, where the Chardons live over a druggist’s shop.",
+   "zoom": 12,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "marsac",
+   "name": "Marsac",
+   "lat": 45.744,
+   "lon": 0.074,
+   "region": "Angoulême and the Charente",
+   "names": [
+    "Marsac"
+   ],
+   "about": "The village where old Séchard retires to his vines.",
+   "zoom": 11
+  },
+  {
+   "id": "mansle",
+   "name": "Mansle",
+   "lat": 45.877,
+   "lon": 0.18,
+   "region": "Angoulême and the Charente",
+   "names": [
+    "Mansle"
+   ],
+   "about": "A small town on the post road north of Angoulême.",
+   "zoom": 10
+  },
+  {
+   "id": "ruffec",
+   "name": "Ruffec",
+   "lat": 46.029,
+   "lon": 0.198,
+   "region": "Angoulême and the Charente",
+   "names": [
+    "Ruffec"
+   ],
+   "about": "A town on the road toward Poitiers and Paris.",
+   "zoom": 9
+  },
+  {
+   "id": "saintes",
+   "name": "Saintes",
+   "lat": 45.746,
+   "lon": -0.633,
+   "region": "Farther afield",
+   "names": [
+    "Saintes"
+   ],
+   "about": "The town where the potter Bernard Palissy worked.",
+   "zoom": 9
+  },
+  {
+   "id": "poitiers",
+   "name": "Poitiers",
+   "lat": 46.58,
+   "lon": 0.34,
+   "region": "Farther afield",
+   "names": [
+    "Poitiers"
+   ],
+   "about": "Seat of the higher court where the lawsuit is appealed.",
+   "zoom": 9,
+   "major": true
+  },
+  {
+   "id": "echelle",
+   "name": "Rue de l’Échelle",
+   "lat": 48.864,
+   "lon": 2.3345,
+   "region": "Paris",
+   "names": [
+    "Rue de l’Échelle",
+    "Gaillard-Bois"
+   ],
+   "about": "Where the travelers from Angoulême first put up, at the sign of the Gaillard-Bois.",
+   "zoom": 12,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "cluny",
+   "name": "Rue de Cluny",
+   "lat": 48.8487,
+   "lon": 2.3428,
+   "region": "Paris",
+   "names": [
+    "Rue de Cluny",
+    "Hôtel de Cluny"
+   ],
+   "about": "A dark little street by the Sorbonne (now Rue Victor-Cousin), where Lucien takes a cheap room.",
+   "zoom": 12,
+   "approx": true
+  },
+  {
+   "id": "flicoteaux",
+   "name": "Flicoteaux’s",
+   "lat": 48.8488,
+   "lon": 2.3418,
+   "region": "Paris",
+   "names": [
+    "Flicoteaux’s",
+    "Flicoteaux"
+   ],
+   "about": "The students’ restaurant by the Place de la Sorbonne.",
+   "zoom": 12,
+   "approx": true
+  },
+  {
+   "id": "genevieve",
+   "name": "Sainte-Geneviève library",
+   "lat": 48.847,
+   "lon": 2.346,
+   "region": "Paris",
+   "names": [
+    "Bibliothèque Sainte-Geneviève"
+   ],
+   "about": "The free library by the Panthéon where Lucien reads and writes.",
+   "zoom": 12,
+   "approx": true
+  },
+  {
+   "id": "luxembourg",
+   "name": "Luxembourg Gardens",
+   "lat": 48.8462,
+   "lon": 2.3372,
+   "region": "Paris",
+   "names": [
+    "Luxembourg"
+   ],
+   "about": "Gardens on the Left Bank, a place for walks and long talks.",
+   "zoom": 12
+  },
+  {
+   "id": "quatrevents",
+   "name": "Rue des Quatre-Vents",
+   "lat": 48.8522,
+   "lon": 2.3378,
+   "region": "Paris",
+   "names": [
+    "Rue des Quatre-Vents"
+   ],
+   "about": "D’Arthez’s garret, where his circle meets.",
+   "zoom": 12
+  },
+  {
+   "id": "augustins",
+   "name": "Quai des Augustins",
+   "lat": 48.854,
+   "lon": 2.3422,
+   "region": "Paris",
+   "names": [
+    "Quai des Augustins"
+   ],
+   "about": "A riverside quay lined with booksellers.",
+   "zoom": 12
+  },
+  {
+   "id": "galeries",
+   "name": "The Wooden Galleries",
+   "lat": 48.864,
+   "lon": 2.337,
+   "region": "Paris",
+   "names": [
+    "Wooden Galleries",
+    "Palais Royal"
+   ],
+   "about": "Timber shops at the Palais Royal: booksellers, milliners, and crowds. The site is now the Galerie d’Orléans.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "tuileries",
+   "name": "Tuileries",
+   "lat": 48.8634,
+   "lon": 2.3275,
+   "region": "Paris",
+   "names": [
+    "Tuileries"
+   ],
+   "about": "The gardens by the royal palace, a promenade for the fashionable.",
+   "zoom": 12
+  },
+  {
+   "id": "champs",
+   "name": "Champs-Élysées",
+   "lat": 48.8698,
+   "lon": 2.3078,
+   "region": "Paris",
+   "names": [
+    "Champs Élysées"
+   ],
+   "about": "The fashionable drive west of the Tuileries.",
+   "zoom": 12
+  },
+  {
+   "id": "germain",
+   "name": "Faubourg Saint-Germain",
+   "lat": 48.856,
+   "lon": 2.32,
+   "region": "Paris",
+   "names": [
+    "Faubourg Saint-Germain"
+   ],
+   "about": "The quarter of the old nobility.",
+   "zoom": 12,
+   "approx": true
+  },
+  {
+   "id": "temple",
+   "name": "Boulevard du Temple",
+   "lat": 48.8655,
+   "lon": 2.366,
+   "region": "Paris",
+   "names": [
+    "Boulevard du Temple",
+    "Panorama-Dramatique"
+   ],
+   "about": "The boulevard of popular theaters, home of the Panorama-Dramatique.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "fiacre",
+   "name": "Rue Saint-Fiacre",
+   "lat": 48.8703,
+   "lon": 2.3458,
+   "region": "Paris",
+   "names": [
+    "Rue Saint-Fiacre"
+   ],
+   "about": "Office of the little newspaper.",
+   "zoom": 12
+  },
+  {
+   "id": "vendome-st",
+   "name": "Rue de Vendôme",
+   "lat": 48.8668,
+   "lon": 2.364,
+   "region": "Paris",
+   "names": [
+    "Rue de Vendôme"
+   ],
+   "about": "Coralie’s apartment, in what is now Rue Béranger.",
+   "zoom": 12,
+   "approx": true
+  },
+  {
+   "id": "lune",
+   "name": "Rue de la Lune",
+   "lat": 48.8697,
+   "lon": 2.3493,
+   "region": "Paris",
+   "names": [
+    "Rue de la Lune"
+   ],
+   "about": "A modest street near the Boulevard Bonne-Nouvelle.",
+   "zoom": 12
+  },
+  {
+   "id": "serpente",
+   "name": "Rue Serpente",
+   "lat": 48.8522,
+   "lon": 2.3428,
+   "region": "Paris",
+   "names": [
+    "Rue Serpente"
+   ],
+   "about": "A narrow Left Bank street, office of the booksellers Fendant and Cavalier.",
+   "zoom": 12
+  },
+  {
+   "id": "vendome",
+   "name": "Place Vendôme",
+   "lat": 48.8675,
+   "lon": 2.3295,
+   "region": "Paris",
+   "names": [
+    "Place Vendôme"
+   ],
+   "about": "The square where the Keeper of the Seals has his offices.",
+   "zoom": 12
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "angouleme"
+  ],
+  [
+   2,
+   "Lucien went down to L’Houmeau along the broad Promenade",
+   "houmeau"
+  ],
+  [
+   2,
+   "Lucien went up the old staircase",
+   "angouleme"
+  ],
+  [
+   3,
+   "sign of the Gaillard-Bois",
+   "echelle"
+  ],
+  [
+   3,
+   "took up his quarters in the Rue de Cluny",
+   "cluny"
+  ],
+  [
+   3,
+   "The name of Flicoteaux is engraved",
+   "flicoteaux"
+  ],
+  [
+   3,
+   "The Galleries, parallel passages",
+   "galeries"
+  ],
+  [
+   3,
+   "At a sign from Étienne Lousteau, the doorkeeper",
+   "temple"
+  ],
+  [
+   3,
+   "to furnish a fourth-floor lodging in the Rue de la Lune",
+   "lune"
+  ],
+  [
+   4,
+   "Lucien had gone to Paris; and David",
+   "angouleme"
+  ],
+  [
+   4,
+   "Lucien set out from Marsac",
+   "marsac"
+  ],
+  [
+   4,
+   "walked up through L’Houmeau",
+   "houmeau"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "vineyard at Marsac, a hamlet some four leagues",
+   "marsac"
+  ]
+ ],
+ "routes": [
+  [
+   4,
+   "On the morrow of the loss announced",
+   [
+    "lune",
+    "mansle",
+    "angouleme"
+   ],
+   "Lucien’s road home"
+  ]
+ ]
+}

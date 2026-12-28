@@ -14,7 +14,7 @@
   ],
   "language": "en-GB",
   "published": "1914",
-  "edition": "2026-12-13",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/suetonius/the-lives-of-the-caesars/j-c-rolfe",
   "cover": "images/cover.jpg",
@@ -113,10 +113,18 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Coins of all twelve Caesars, ancient portraits, Piranesi’s views of Rome, and history paintings.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Roman offices, money, customs, places and people explained in a line or two.",
+      "about": "Roman offices, money, customs, places, and people explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -124,7 +132,7 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "The twelve Caesars, their families, advisers and enemies. Tap a name to see who they are.",
+      "about": "The twelve Caesars, their families, advisers, and enemies. Tap a name to see who they are.",
       "ai": true,
       "on": false
     },
@@ -132,16 +140,16 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Map of the Roman world",
-      "about": "From Rome and the Bay of Naples to Gaul, Britain, Egypt and Judaea. The map button lights up when the text names a place.",
+      "about": "From Rome and the Bay of Naples to Gaul, Britain, Egypt, and Judaea. The map button lights up when the text names a place.",
       "ai": true,
       "on": true
     },
     {
       "id": "glossary",
-      "kind": "wiki",
       "file": "layers/glossary.json",
       "title": "Glossary",
-      "about": "Roman offices, ranks, money, and ceremonies (praetor, lictors, sesterces, Kalends), explained where they first appear on a page.",
+      "kind": "wiki",
+      "about": "Offices, coins, army units, shows, and customs of Rome, in plain English.",
       "ai": true,
       "on": false
     }
@@ -166,6 +174,10 @@
     {
       "file": "media-text.html",
       "title": "Text"
+    },
+    {
+      "file": "media-pictures.html",
+      "title": "Pictures"
     },
     {
       "file": "media-maps.html",
@@ -196,6 +208,10 @@
       "title": "Glossary"
     },
     {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -208,5 +224,5 @@
       "title": "Bookstream"
     }
   ],
-  "fiction": false
+  "layout": "facing"
 }

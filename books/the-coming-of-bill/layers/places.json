@@ -1,0 +1,412 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "New York, the country around it, and the long way to the goldfields of Colombia.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "studio",
+ "trail": false,
+ "author": "Wodehouse",
+ "view": {
+  "center": [
+   -73.9,
+   41.0
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "studio",
+   "name": "The studio, Sixty-First Street",
+   "lat": 40.7706,
+   "lon": -73.983,
+   "region": "City",
+   "about": "Kirk’s studio at No. 90, just off Central Park West. The exact house is invented.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0014",
+    "c017-p0003",
+    "c018-p0002",
+    "c028-h"
+   ],
+   "first": "c002-p0014"
+  },
+  {
+   "id": "fifth",
+   "name": "The Bannister house, Fifth Avenue",
+   "lat": 40.776,
+   "lon": -73.964,
+   "region": "City",
+   "about": "The millionaire’s house on the upper avenue. Its spot is invented.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0003",
+    "c008-p0042",
+    "c010-p0015",
+    "c016-p0012",
+    "c017-p0002",
+    "c018-p0002",
+    "c020-p0007",
+    "c024-p0021",
+    "c025-p0001"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "wall",
+   "name": "Wall Street",
+   "lat": 40.7064,
+   "lon": -74.009,
+   "region": "City",
+   "about": "Where the firm of Bannister does business.",
+   "zoom": 7,
+   "named": [
+    "c003-p0005",
+    "c005-p0046",
+    "c006-p0064",
+    "c010-p0085",
+    "c020-p0034",
+    "c021-p0008",
+    "c026-p0002",
+    "c029-p0011"
+   ],
+   "first": "c003-p0005"
+  },
+  {
+   "id": "cherry",
+   "name": "Cherry Hill",
+   "lat": 40.7105,
+   "lon": -73.996,
+   "region": "City",
+   "about": "The poor Lower East Side district where Steve’s mother washed clothes.",
+   "zoom": 7,
+   "named": [
+    "c005-p0052"
+   ],
+   "first": "c005-p0052"
+  },
+  {
+   "id": "washsq",
+   "name": "Washington Square",
+   "lat": 40.7308,
+   "lon": -73.9973,
+   "region": "City",
+   "about": "The artists’ quarter, and the home ground of Mr. Penway.",
+   "zoom": 7,
+   "named": [
+    "c020-p0002"
+   ],
+   "first": "c020-p0002"
+  },
+  {
+   "id": "battery",
+   "name": "The Battery",
+   "lat": 40.7033,
+   "lon": -74.017,
+   "region": "City",
+   "about": "The southern tip of Manhattan, facing the harbor.",
+   "zoom": 7,
+   "named": [
+    "c016-p0105"
+   ],
+   "first": "c015-p0002"
+  },
+  {
+   "id": "tuxedo",
+   "name": "Tuxedo",
+   "lat": 41.196,
+   "lon": -74.19,
+   "region": "East",
+   "about": "A wealthy summer colony northwest of the city, where Bailey has a cottage.",
+   "zoom": 7,
+   "named": [
+    "c025-p0011",
+    "c026-p0024"
+   ],
+   "first": "c025-p0011"
+  },
+  {
+   "id": "longbeach",
+   "name": "Long Beach",
+   "lat": 40.588,
+   "lon": -73.658,
+   "region": "East",
+   "about": "A seaside resort on Long Island.",
+   "zoom": 7,
+   "named": [
+    "c024-p0036",
+    "c025-p0061"
+   ],
+   "first": "c024-p0036"
+  },
+  {
+   "id": "conn",
+   "name": "The shack in the Connecticut woods",
+   "lat": 41.45,
+   "lon": -73.3,
+   "region": "East",
+   "about": "Kirk’s summer shack. The book does not say where in the state it is.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c012-p0005",
+    "c020-p0089",
+    "c021-p0100",
+    "c022-p0036",
+    "c023-p0074",
+    "c024-p0056",
+    "c025-p0091",
+    "c026-p0111",
+    "c027-p0001",
+    "c028-p0036"
+   ],
+   "first": "c012-p0005"
+  },
+  {
+   "id": "albany",
+   "name": "Albany",
+   "lat": 42.6526,
+   "lon": -73.7562,
+   "region": "East",
+   "about": "The state capital, where John Bannister has gone on business early in the story.",
+   "zoom": 7,
+   "named": [
+    "c005-p0020"
+   ],
+   "first": "c005-p0020"
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.3601,
+   "lon": -71.0589,
+   "region": "East",
+   "about": "Where Mrs. Porter goes to see her publishers.",
+   "zoom": 7,
+   "named": [
+    "c022-p0044",
+    "c024-p0055"
+   ],
+   "first": "c022-p0044"
+  },
+  {
+   "id": "atrato",
+   "name": "The Atrato River, Chocó",
+   "lat": 5.9,
+   "lon": -76.75,
+   "region": "South",
+   "about": "Hank’s gold claims, far inland in Colombia. The exact spot is not given.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c012-p0064"
+   ],
+   "first": "c012-p0064"
+  },
+  {
+   "id": "colon",
+   "name": "Colón",
+   "lat": 9.359,
+   "lon": -79.901,
+   "region": "South",
+   "about": "A port in Panama, on the sea route from Colombia to New York.",
+   "zoom": 7,
+   "named": [
+    "c015-p0012"
+   ],
+   "first": "c015-p0002"
+  },
+  {
+   "id": "puertorico",
+   "name": "Puerto Rico",
+   "lat": 18.4655,
+   "lon": -66.105,
+   "region": "South",
+   "about": "Where the cheerful salesman joins the homeward steamer.",
+   "zoom": 7,
+   "named": [
+    "c015-p0003"
+   ],
+   "first": "c015-p0002"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0014",
+   "kind": "scene",
+   "place": "studio"
+  },
+  {
+   "at": "c003-p0011",
+   "kind": "scene",
+   "place": "fifth"
+  },
+  {
+   "at": "c004-p0020",
+   "kind": "scene",
+   "place": "studio"
+  },
+  {
+   "at": "c005-p0017",
+   "kind": "scene",
+   "place": "studio"
+  },
+  {
+   "at": "c005-p0020",
+   "kind": "mention",
+   "place": "albany"
+  },
+  {
+   "at": "c005-p0052",
+   "kind": "mention",
+   "place": "cherry"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "scene",
+   "place": "fifth"
+  },
+  {
+   "at": "c008-p0030",
+   "kind": "scene",
+   "place": "studio"
+  },
+  {
+   "at": "c010-p0041",
+   "kind": "scene",
+   "place": "fifth"
+  },
+  {
+   "at": "c012-p0064",
+   "kind": "mention",
+   "place": "atrato"
+  },
+  {
+   "at": "c013-p0032",
+   "kind": "scene",
+   "place": "studio"
+  },
+  {
+   "at": "c015-p0002",
+   "kind": "route",
+   "route": [
+    "atrato",
+    "colon",
+    "puertorico",
+    "battery"
+   ],
+   "label": "Kirk’s way home"
+  },
+  {
+   "at": "c015-p0038",
+   "kind": "scene",
+   "place": "battery"
+  },
+  {
+   "at": "c016-p0023",
+   "kind": "scene",
+   "place": "fifth"
+  },
+  {
+   "at": "c016-p0105",
+   "kind": "mention",
+   "place": "battery"
+  },
+  {
+   "at": "c020-p0002",
+   "kind": "mention",
+   "place": "washsq"
+  },
+  {
+   "at": "c020-p0010",
+   "kind": "scene",
+   "place": "studio"
+  },
+  {
+   "at": "c022-p0044",
+   "kind": "mention",
+   "place": "boston"
+  },
+  {
+   "at": "c023-p0122",
+   "kind": "route",
+   "route": [
+    "fifth",
+    "conn"
+   ],
+   "label": "Steve’s night drive"
+  },
+  {
+   "at": "c024-p0036",
+   "kind": "mention",
+   "place": "longbeach"
+  },
+  {
+   "at": "c024-p0087",
+   "kind": "route",
+   "route": [
+    "studio",
+    "conn"
+   ],
+   "label": "Kirk and Mamie follow"
+  },
+  {
+   "at": "c025-p0049",
+   "kind": "scene",
+   "place": "studio"
+  },
+  {
+   "at": "c025-p0096",
+   "kind": "mention",
+   "place": "conn"
+  },
+  {
+   "at": "c026-p0018",
+   "kind": "scene",
+   "place": "tuxedo"
+  },
+  {
+   "at": "c027-p0001",
+   "kind": "scene",
+   "place": "conn"
+  },
+  {
+   "at": "c029-p0004",
+   "kind": "scene",
+   "place": "conn"
+  }
+ ]
+}

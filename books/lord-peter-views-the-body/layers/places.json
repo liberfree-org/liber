@@ -1,0 +1,421 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Lord Peter’s twelve cases, from Piccadilly to Scotland, France, and New York.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "piccadilly",
+ "trail": false,
+ "author": "Sayers",
+ "view": {
+  "center": [
+   -1.5,
+   51.8
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "piccadilly",
+   "name": "110A Piccadilly",
+   "lat": 51.5055,
+   "lon": -0.1455,
+   "region": "London",
+   "about": "Lord Peter’s flat, facing the Green Park end of Piccadilly.",
+   "named": [
+    "c002-p0038",
+    "c004-p0056",
+    "c007-p0188",
+    "c008-p0016",
+    "c009-p0026",
+    "c011-p0087",
+    "c012-p0005"
+   ],
+   "first": "c002-p0038"
+  },
+  {
+   "id": "parklane",
+   "name": "Park Lane",
+   "lat": 51.5085,
+   "lon": -0.155,
+   "region": "London",
+   "about": "A street of great houses beside Hyde Park, where the Medway wedding is held.",
+   "named": [
+    "c002-p0077"
+   ],
+   "first": "c002-p0077"
+  },
+  {
+   "id": "bloomsbury",
+   "name": "Great James Street, Bloomsbury",
+   "lat": 51.522,
+   "lon": -0.1172,
+   "region": "London",
+   "about": "Where Dr. Hartman has his surgery.",
+   "named": [
+    "c007-p0020"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "somerset",
+   "name": "Somerset House",
+   "lat": 51.511,
+   "lon": -0.1172,
+   "region": "London",
+   "about": "Where wills could be read for a shilling.",
+   "named": [
+    "c010-p0057"
+   ],
+   "first": "c010-p0057"
+  },
+  {
+   "id": "hatton",
+   "name": "Hatton Garden",
+   "lat": 51.52,
+   "lon": -0.1085,
+   "region": "London",
+   "about": "The center of London’s diamond trade.",
+   "named": [
+    "c010-p0088"
+   ],
+   "first": "c010-p0088"
+  },
+  {
+   "id": "lambeth",
+   "name": "Lambeth",
+   "lat": 51.495,
+   "lon": -0.118,
+   "region": "London",
+   "about": "A district south of the Thames.",
+   "named": [
+    "c012-p0001"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead Heath",
+   "lat": 51.563,
+   "lon": -0.165,
+   "region": "London",
+   "about": "Open high ground in north London, with villas around it.",
+   "named": [
+    "c012-p0090"
+   ],
+   "first": "c012-p0090"
+  },
+  {
+   "id": "dorking",
+   "name": "Dorking",
+   "lat": 51.233,
+   "lon": -0.332,
+   "region": "England",
+   "about": "A Surrey town, where Uncle Meleager’s odd Roman-style house stands.",
+   "named": [
+    "c003-p0077"
+   ],
+   "first": "c003-p0077"
+  },
+  {
+   "id": "hatfield",
+   "name": "Hatfield",
+   "lat": 51.763,
+   "lon": -0.225,
+   "region": "England",
+   "about": "A Hertfordshire town on the Great North Road.",
+   "named": [
+    "c004-p0002"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "eaton",
+   "name": "Eaton Socon",
+   "lat": 52.217,
+   "lon": -0.283,
+   "region": "England",
+   "about": "A village on the Great North Road, now part of St. Neots.",
+   "named": [
+    "c004-p0005"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "doddering",
+   "name": "Little Doddering",
+   "lat": 51.85,
+   "lon": 0.55,
+   "region": "England",
+   "about": "A village in Essex, with a Norman church and a ruined priory.",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c006-p0006"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "yelsall",
+   "name": "Yelsall Manor",
+   "lat": 52.7,
+   "lon": 0.95,
+   "region": "England",
+   "about": "Dr. Conyers’s decaying country house in Norfolk.",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c009-p0007"
+   ],
+   "first": "c009-p0007"
+  },
+  {
+   "id": "gatehouse",
+   "name": "Gatehouse of Fleet",
+   "lat": 54.881,
+   "lon": -4.184,
+   "region": "Scotland",
+   "about": "A small town on the Water of Fleet in Kirkcudbrightshire.",
+   "named": [
+    "c010-p0068"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.861,
+   "lon": -4.251,
+   "region": "Scotland",
+   "about": "The city where Great-Uncle Joseph lived.",
+   "named": [
+    "c010-p0014"
+   ],
+   "first": "c010-p0014"
+  },
+  {
+   "id": "dumfries",
+   "name": "Dumfries",
+   "lat": 55.07,
+   "lon": -3.611,
+   "region": "Scotland",
+   "about": "The station where the night train sets Lord Peter down.",
+   "named": [
+    "c010-p0144"
+   ],
+   "first": "c010-p0144"
+  },
+  {
+   "id": "stlazare",
+   "name": "Gare St. Lazare, Paris",
+   "lat": 48.8765,
+   "lon": 2.325,
+   "region": "France",
+   "about": "The Paris station for trains to Normandy and the Channel boats.",
+   "named": [
+    "c002-p0003",
+    "c008-p0011"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "invalides",
+   "name": "Invalides, Paris",
+   "lat": 48.861,
+   "lon": 2.314,
+   "region": "France",
+   "about": "The station from which the Evreux express leaves.",
+   "named": [
+    "c008-p0002"
+   ],
+   "first": "c008-h"
+  },
+  {
+   "id": "dreux",
+   "name": "Dreux",
+   "lat": 48.737,
+   "lon": 1.366,
+   "region": "France",
+   "about": "A town west of Paris where the express waits a long time.",
+   "named": [
+    "c008-p0020"
+   ],
+   "first": "c008-p0020"
+  },
+  {
+   "id": "verneuil",
+   "name": "Verneuil-sur-Eure",
+   "lat": 48.739,
+   "lon": 0.927,
+   "region": "France",
+   "about": "A Normandy town near the Comte de Rueil’s château.",
+   "named": [
+    "c008-p0008"
+   ],
+   "first": "c008-p0008"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "Abroad",
+   "about": "Where the sculptor Loder lives in Varden’s story.",
+   "named": [
+    "c001-p0005",
+    "c006-p0010"
+   ],
+   "first": "c001-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c002-p0003",
+   "kind": "scene",
+   "place": "stlazare"
+  },
+  {
+   "at": "c002-p0038",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c002-p0077",
+   "kind": "scene",
+   "place": "parklane"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c003-p0082",
+   "kind": "scene",
+   "place": "dorking"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "scene",
+   "place": "hatfield"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "doddering"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "bloomsbury"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "invalides"
+  },
+  {
+   "at": "c008-p0021",
+   "kind": "scene",
+   "place": "dreux"
+  },
+  {
+   "at": "c008-p0022",
+   "kind": "scene",
+   "place": "verneuil"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c009-p0120",
+   "kind": "scene",
+   "place": "yelsall"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "gatehouse"
+  },
+  {
+   "at": "c010-p0058",
+   "kind": "scene",
+   "place": "somerset"
+  },
+  {
+   "at": "c010-p0088",
+   "kind": "scene",
+   "place": "hatton"
+  },
+  {
+   "at": "c010-p0144",
+   "kind": "scene",
+   "place": "dumfries"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "lambeth"
+  },
+  {
+   "at": "c012-p0090",
+   "kind": "scene",
+   "place": "hampstead"
+  },
+  {
+   "at": "c012-p0374",
+   "kind": "scene",
+   "place": "lambeth"
+  }
+ ]
+}

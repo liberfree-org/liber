@@ -1,0 +1,473 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Where the stories are set, and places they name.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap, and some are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "london",
+ "trail": false,
+ "author": "Wells",
+ "view": {
+  "world": true,
+  "center": [
+   10,
+   20
+  ],
+  "zoom": 0.5,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "London",
+   "about": "The home ground of many of the stories.",
+   "major": true,
+   "named": [
+    "c004-p0024",
+    "c005-p0017",
+    "c007-p0019",
+    "c008-p0053",
+    "c009-p0003",
+    "c010-p0013",
+    "c012-p0002",
+    "c013-p0015",
+    "c019-p0023",
+    "c020-p0045",
+    "c021-p0003",
+    "c024-p0033",
+    "c025-p0041",
+    "c026-p0237",
+    "c029-p0004",
+    "c031-p0124",
+    "c032-p0040"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "sevendials",
+   "name": "Seven Dials",
+   "lat": 51.514,
+   "lon": -0.127,
+   "region": "London",
+   "about": "Mr. Cave’s shop is near here in “The Crystal Egg.”",
+   "named": [
+    "c020-p0001"
+   ],
+   "first": "c020-h"
+  },
+  {
+   "id": "camberwell",
+   "name": "Camberwell",
+   "lat": 51.474,
+   "lon": -0.093,
+   "region": "London",
+   "about": "The electric railway’s dynamos run here.",
+   "named": [
+    "c009-p0001"
+   ],
+   "first": "c009-h"
+  },
+  {
+   "id": "highgate",
+   "name": "Highgate",
+   "lat": 51.571,
+   "lon": -0.146,
+   "region": "London",
+   "about": "Near the technical college where Davidson works.",
+   "named": [
+    "c008-p0002",
+    "c020-p0049"
+   ],
+   "first": "c008-h"
+  },
+  {
+   "id": "southken",
+   "name": "South Kensington",
+   "lat": 51.494,
+   "lon": -0.174,
+   "region": "London",
+   "about": "The science college of “A Slip Under the Microscope.”",
+   "named": [
+    "c002-p0037",
+    "c019-p0039"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "westken",
+   "name": "West Kensington",
+   "lat": 51.49,
+   "lon": -0.206,
+   "region": "London",
+   "about": "Where Lionel Wallace went to school.",
+   "named": [
+    "c032-p0010"
+   ],
+   "first": "c032-h"
+  },
+  {
+   "id": "regent",
+   "name": "Regent Street",
+   "lat": 51.512,
+   "lon": -0.139,
+   "region": "London",
+   "about": "The street of the Magic Shop.",
+   "named": [
+    "c012-p0026",
+    "c030-p0001"
+   ],
+   "first": "c012-p0026"
+  },
+  {
+   "id": "primrose",
+   "name": "Primrose Hill",
+   "lat": 51.54,
+   "lon": -0.161,
+   "region": "London",
+   "about": "The narrator of “Under the Knife” walks home across it.",
+   "named": [
+    "c013-p0001"
+   ],
+   "first": "c013-h"
+  },
+  {
+   "id": "hanley",
+   "name": "Hanley and Etruria",
+   "lat": 53.025,
+   "lon": -2.18,
+   "region": "Britain",
+   "about": "Pottery and iron towns of Staffordshire, the setting of “The Cone.”",
+   "major": true,
+   "named": [
+    "c003-p0044"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "sidmouth",
+   "name": "Sidmouth",
+   "lat": 50.679,
+   "lon": -3.239,
+   "region": "Britain",
+   "about": "The Devon resort of “The Sea Raiders.”",
+   "named": [
+    "c014-p0001"
+   ],
+   "first": "c014-h"
+  },
+  {
+   "id": "rugby",
+   "name": "Rugby",
+   "lat": 52.379,
+   "lon": -1.25,
+   "region": "Britain",
+   "about": "Where the man with the white face boards the train.",
+   "named": [
+    "c026-p0001"
+   ],
+   "first": "c026-h"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.408,
+   "lon": -2.991,
+   "region": "Britain",
+   "about": "Home of the dreamer in “A Dream of Armageddon.”",
+   "named": [
+    "c026-p0104"
+   ],
+   "first": "c026-p0104"
+  },
+  {
+   "id": "folkestone",
+   "name": "Folkestone",
+   "lat": 51.081,
+   "lon": 1.166,
+   "region": "Britain",
+   "about": "Professor Gibberne’s town, on the Kent coast.",
+   "named": [
+    "c028-p0002"
+   ],
+   "first": "c028-h"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.896,
+   "lon": 12.483,
+   "region": "Europe",
+   "about": "The goal of Miss Winchelsea’s tour.",
+   "major": true,
+   "named": [
+    "c025-p0001"
+   ],
+   "first": "c025-h"
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.77,
+   "lon": 11.256,
+   "region": "Europe",
+   "about": "Another stop on the Italian tour.",
+   "named": [
+    "c025-p0013"
+   ],
+   "first": "c025-p0013"
+  },
+  {
+   "id": "capri",
+   "name": "Capri",
+   "lat": 40.551,
+   "lon": 14.243,
+   "region": "Europe",
+   "about": "The island of the dream.",
+   "named": [
+    "c026-p0064"
+   ],
+   "first": "c026-p0064"
+  },
+  {
+   "id": "paestum",
+   "name": "Paestum",
+   "lat": 40.422,
+   "lon": 15.005,
+   "region": "Europe",
+   "about": "Greek temples south of Naples.",
+   "named": [
+    "c026-p0186"
+   ],
+   "first": "c026-p0186"
+  },
+  {
+   "id": "antananarivo",
+   "name": "Antananarivo",
+   "lat": -18.879,
+   "lon": 47.508,
+   "region": "Africa & Asia",
+   "about": "Capital of Madagascar; the swamp of “Aepyornis Island” lies to the north of it.",
+   "named": [
+    "c007-p0017"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "borneo",
+   "name": "Borneo",
+   "lat": 1.0,
+   "lon": 114.0,
+   "region": "Africa & Asia",
+   "about": "The island of the Avu Observatory.",
+   "approx": true,
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "andaman",
+   "name": "Andaman Islands",
+   "lat": 12.3,
+   "lon": 92.8,
+   "region": "Africa & Asia",
+   "about": "Source of some of the orchids at the sale.",
+   "named": [
+    "c005-p0031"
+   ],
+   "first": "c005-p0031"
+  },
+  {
+   "id": "papua",
+   "name": "Papua",
+   "lat": -9.0,
+   "lon": 147.0,
+   "region": "Pacific",
+   "about": "The southeast of New Guinea, scene of the dive in “Jimmy Goggles.”",
+   "approx": true,
+   "named": [],
+   "first": "c024-h"
+  },
+  {
+   "id": "antipodes",
+   "name": "Antipodes Island",
+   "lat": -49.684,
+   "lon": 178.77,
+   "region": "Pacific",
+   "about": "A lonely rock southeast of New Zealand.",
+   "named": [
+    "c008-p0061"
+   ],
+   "first": "c008-p0061"
+  },
+  {
+   "id": "amazon",
+   "name": "The Amazon",
+   "lat": -2.6,
+   "lon": -60.9,
+   "region": "South America",
+   "about": "The great river of “The Empire of the Ants.”",
+   "approx": true,
+   "named": [
+    "c031-p0011"
+   ],
+   "first": "c031-h"
+  },
+  {
+   "id": "bogota",
+   "name": "Bogotá",
+   "lat": 4.711,
+   "lon": -74.072,
+   "region": "South America",
+   "about": "The city Nunez comes from.",
+   "named": [
+    "c033-p0024"
+   ],
+   "first": "c033-p0024"
+  },
+  {
+   "id": "cotopaxi",
+   "name": "Cotopaxi",
+   "lat": -0.684,
+   "lon": -78.437,
+   "region": "South America",
+   "about": "A volcano of Ecuador, by which the story places the Country of the Blind.",
+   "major": true,
+   "named": [
+    "c021-p0030",
+    "c033-p0001"
+   ],
+   "first": "c021-p0030"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "southken"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "hanley"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "borneo"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "antananarivo"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "highgate"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "camberwell"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "primrose"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "sidmouth"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "southken"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "sevendials"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "papua"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "rugby"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "folkestone"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "regent"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "amazon"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "westken"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "cotopaxi"
+  }
+ ]
+}

@@ -1,0 +1,547 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "author": "Rhode",
+ "today": "world",
+ "trail": false,
+ "description": "The streets around Paddington, the rest of London, and a lonely corner of Dorset.",
+ "start": "praed",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "paddington",
+   "Around Praed Street",
+   [
+    "Paddington"
+   ]
+  ],
+  [
+   "london",
+   "Elsewhere in London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "country",
+   "Out of town",
+   [
+    "Country"
+   ]
+  ],
+  [
+   "purbeck",
+   "The Isle of Purbeck",
+   [
+    "Purbeck"
+   ]
+  ],
+  [
+   "france",
+   "France",
+   [
+    "France"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "praed",
+   "name": "Praed Street",
+   "lat": 51.5167,
+   "lon": -0.1745,
+   "region": "Paddington",
+   "names": [
+    "Praed Street"
+   ],
+   "about": "A narrow, shabby shopping street beside Paddington Station, where much of the story takes place.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "station",
+   "name": "Paddington Station",
+   "lat": 51.5154,
+   "lon": -0.1755,
+   "region": "Paddington",
+   "names": [
+    "Paddington station",
+    "Paddington Station"
+   ],
+   "about": "The London terminus of the Great Western Railway.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "lisson",
+   "name": "Lisson Grove",
+   "lat": 51.522,
+   "lon": -0.17,
+   "region": "Paddington",
+   "names": [
+    "Lisson Grove"
+   ],
+   "about": "The shopping street where the Toveys live over their business.",
+   "zoom": 15
+  },
+  {
+   "id": "edgware",
+   "name": "Edgware Road",
+   "lat": 51.518,
+   "lon": -0.169,
+   "region": "Paddington",
+   "names": [
+    "Edgware Road"
+   ],
+   "about": "The long main road into which Praed Street runs.",
+   "zoom": 15
+  },
+  {
+   "id": "westbourne",
+   "name": "Westbourne Terrace",
+   "lat": 51.515,
+   "lon": -0.1785,
+   "region": "Paddington",
+   "names": [
+    "Westbourne Terrace"
+   ],
+   "about": "Dr. Priestley’s dignified, rather gloomy house.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "bayswater",
+   "name": "Bayswater",
+   "lat": 51.512,
+   "lon": -0.185,
+   "region": "Paddington",
+   "names": [
+    "Bayswater"
+   ],
+   "about": "The respectable district where the Pargents live.",
+   "zoom": 14
+  },
+  {
+   "id": "covent",
+   "name": "Covent Garden",
+   "lat": 51.512,
+   "lon": -0.1228,
+   "region": "London",
+   "names": [
+    "Covent Garden"
+   ],
+   "about": "The great fruit and vegetable market.",
+   "zoom": 15
+  },
+  {
+   "id": "museum",
+   "name": "The British Museum",
+   "lat": 51.5194,
+   "lon": -0.127,
+   "region": "London",
+   "names": [
+    "British Museum"
+   ],
+   "about": "Its library holds the law reports.",
+   "zoom": 15
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5025,
+   "lon": -0.1248,
+   "region": "London",
+   "names": [
+    "Scotland Yard"
+   ],
+   "about": "Headquarters of the Metropolitan Police.",
+   "zoom": 15
+  },
+  {
+   "id": "oldbailey",
+   "name": "The Old Bailey",
+   "lat": 51.5156,
+   "lon": -0.1019,
+   "region": "London",
+   "names": [
+    "Old Bailey"
+   ],
+   "about": "The Central Criminal Court.",
+   "zoom": 15
+  },
+  {
+   "id": "barbican",
+   "name": "Barbican and Aldersgate station",
+   "lat": 51.5202,
+   "lon": -0.0978,
+   "region": "London",
+   "names": [
+    "Barbican",
+    "Aldersgate station"
+   ],
+   "about": "Where Mr. Martin has his office, on the edge of the City.",
+   "zoom": 15
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo station",
+   "lat": 51.5032,
+   "lon": -0.1123,
+   "region": "London",
+   "names": [
+    "Waterloo"
+   ],
+   "about": "The terminus for trains to the south and southwest.",
+   "zoom": 15
+  },
+  {
+   "id": "highgate",
+   "name": "Highgate",
+   "lat": 51.571,
+   "lon": -0.1465,
+   "region": "London",
+   "names": [
+    "Highgate"
+   ],
+   "about": "The north London suburb where Mr. Goodwin lives.",
+   "zoom": 13
+  },
+  {
+   "id": "streatham",
+   "name": "Streatham",
+   "lat": 51.428,
+   "lon": -0.131,
+   "region": "London",
+   "names": [
+    "Streatham"
+   ],
+   "about": "The south London suburb where Mr. Martin boards.",
+   "zoom": 13
+  },
+  {
+   "id": "wokingham",
+   "name": "Wokingham",
+   "lat": 51.4112,
+   "lon": -0.837,
+   "region": "Country",
+   "names": [
+    "Wokingham"
+   ],
+   "about": "The Berkshire station for Penderworth, a village invented for the story.",
+   "zoom": 11
+  },
+  {
+   "id": "reading",
+   "name": "Reading",
+   "lat": 51.459,
+   "lon": -0.972,
+   "region": "Country",
+   "names": [
+    "Reading"
+   ],
+   "about": "A main stop on the Great Western line to London.",
+   "zoom": 11
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.899,
+   "lon": -1.404,
+   "region": "Country",
+   "names": [
+    "Southampton"
+   ],
+   "about": "The port for liners and for the night boat to France.",
+   "zoom": 11
+  },
+  {
+   "id": "corfe",
+   "name": "Corfe Castle",
+   "lat": 50.6395,
+   "lon": -2.0566,
+   "region": "Purbeck",
+   "names": [
+    "Corfe Castle"
+   ],
+   "about": "A village below a ruined castle in Dorset.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "goathorn",
+   "name": "Goathorn and the heath",
+   "lat": 50.666,
+   "lon": -1.997,
+   "region": "Purbeck",
+   "names": [
+    "Goathorn"
+   ],
+   "about": "Lonely heath and clay pits running down to a pier on Poole Harbour.",
+   "zoom": 12
+  },
+  {
+   "id": "paris",
+   "name": "Paris, Gare St. Lazare",
+   "lat": 48.8763,
+   "lon": 2.3254,
+   "region": "France",
+   "names": [
+    "Paris",
+    "Gare St. Lazare"
+   ],
+   "about": "The station for the boat trains to England.",
+   "zoom": 11
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "lisson"
+  ],
+  [
+   2,
+   "entered Praed Street",
+   "praed"
+  ],
+  [
+   3,
+   null,
+   "praed"
+  ],
+  [
+   4,
+   null,
+   "praed"
+  ],
+  [
+   5,
+   null,
+   "praed"
+  ],
+  [
+   6,
+   null,
+   "praed"
+  ],
+  [
+   6,
+   "hired a car to drive him",
+   "wokingham"
+  ],
+  [
+   7,
+   null,
+   "bayswater"
+  ],
+  [
+   7,
+   "train arrived at Paddington punctually",
+   "station"
+  ],
+  [
+   8,
+   null,
+   "praed"
+  ],
+  [
+   9,
+   null,
+   "praed"
+  ],
+  [
+   9,
+   "the prosperous wine merchant of the Barbican",
+   "barbican"
+  ],
+  [
+   9,
+   "found himself outside Number 407",
+   "praed"
+  ],
+  [
+   10,
+   null,
+   "praed"
+  ],
+  [
+   11,
+   null,
+   "yard"
+  ],
+  [
+   11,
+   "Ludgrove read the story",
+   "praed"
+  ],
+  [
+   12,
+   null,
+   "praed"
+  ],
+  [
+   13,
+   null,
+   "praed"
+  ],
+  [
+   15,
+   null,
+   "westbourne"
+  ],
+  [
+   16,
+   null,
+   "westbourne"
+  ],
+  [
+   16,
+   "Arrived at the Museum",
+   "museum"
+  ],
+  [
+   16,
+   "After some delay the authorities at Scotland Yard",
+   "yard"
+  ],
+  [
+   17,
+   null,
+   "praed"
+  ],
+  [
+   18,
+   null,
+   "westbourne"
+  ],
+  [
+   18,
+   "trunks in the cloakroom",
+   "paris"
+  ],
+  [
+   18,
+   "It was still early when he reached Corfe Castle",
+   "corfe"
+  ],
+  [
+   19,
+   null,
+   "corfe"
+  ],
+  [
+   19,
+   "reached the clay-pit, and searched",
+   "goathorn"
+  ],
+  [
+   20,
+   null,
+   "goathorn"
+  ],
+  [
+   21,
+   null,
+   "corfe"
+  ],
+  [
+   21,
+   "party returned to London",
+   "praed"
+  ],
+  [
+   22,
+   null,
+   "westbourne"
+  ],
+  [
+   22,
+   "They walked down Praed Street",
+   "praed"
+  ],
+  [
+   23,
+   null,
+   "praed"
+  ],
+  [
+   24,
+   null,
+   "praed"
+  ],
+  [
+   25,
+   null,
+   "praed"
+  ],
+  [
+   25,
+   "was removed to Westbourne Terrace",
+   "westbourne"
+  ]
+ ],
+ "routes": [
+  [
+   18,
+   "It was still early when he reached Corfe Castle",
+   [
+    "waterloo",
+    "southampton",
+    "paris",
+    "southampton",
+    "corfe"
+   ],
+   "Dr. Priestley’s roundabout journey to Purbeck"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "drive the van to Covent Garden",
+   "covent"
+  ],
+  [
+   2,
+   "committed for trial at the Old Bailey",
+   "oldbailey"
+  ],
+  [
+   11,
+   "living in this house at Highgate",
+   "highgate"
+  ],
+  [
+   10,
+   "lived at a boarding house in Streatham",
+   "streatham"
+  ]
+ ],
+ "ai": true,
+ "licence": "CC-BY-4.0"
+}

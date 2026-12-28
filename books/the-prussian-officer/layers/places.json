@@ -1,0 +1,388 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Nottingham and the coalfield round Eastwood, with Metz and a few places farther off.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; approximate places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "eastwood",
+ "trail": false,
+ "author": "Lawrence",
+ "view": {
+  "center": [
+   -1.22,
+   53.04
+  ],
+  "zoom": 9.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 12,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "nottingham",
+   "name": "Nottingham",
+   "lat": 52.954,
+   "lon": -1.15,
+   "region": "Nottinghamshire",
+   "about": "The county town, known for lace and hosiery, and the setting of two stories.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c003-p0026",
+    "c008-p0003",
+    "c010-p0064"
+   ],
+   "first": "c003-p0026"
+  },
+  {
+   "id": "sneinton",
+   "name": "Sneinton",
+   "lat": 52.953,
+   "lon": -1.132,
+   "region": "Nottinghamshire",
+   "about": "The district, with its church, where Lois lives.",
+   "zoom": 15,
+   "named": [
+    "c008-p0005"
+   ],
+   "first": "c008-p0005"
+  },
+  {
+   "id": "lacemarket",
+   "name": "Lace Market",
+   "lat": 52.951,
+   "lon": -1.143,
+   "region": "Nottinghamshire",
+   "about": "Nottingham’s quarter of tall lace warehouses.",
+   "zoom": 16,
+   "named": [
+    "c008-p0002"
+   ],
+   "first": "c008-p0002"
+  },
+  {
+   "id": "castlerock",
+   "name": "Castle Rock",
+   "lat": 52.949,
+   "lon": -1.154,
+   "region": "Nottinghamshire",
+   "about": "The cliff below Nottingham Castle, passed on the way to the party.",
+   "zoom": 15,
+   "named": [
+    "c009-p0117"
+   ],
+   "first": "c009-p0117"
+  },
+  {
+   "id": "eastwood",
+   "name": "Eastwood",
+   "lat": 53.015,
+   "lon": -1.308,
+   "region": "Nottinghamshire",
+   "about": "The mining town where Lawrence was born. The invented places of several stories lie in the country round it.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c003-p0269"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "brinsley",
+   "name": "Brinsley",
+   "lat": 53.038,
+   "lon": -1.319,
+   "region": "Nottinghamshire",
+   "about": "A colliery village just north of Eastwood.",
+   "zoom": 14,
+   "named": [
+    "c012-p0001"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "underwood",
+   "name": "Underwood",
+   "lat": 53.056,
+   "lon": -1.296,
+   "region": "Nottinghamshire",
+   "about": "A village up the line from Brinsley.",
+   "zoom": 14,
+   "named": [
+    "c012-p0001"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "selston",
+   "name": "Selston",
+   "lat": 53.075,
+   "lon": -1.33,
+   "region": "Nottinghamshire",
+   "about": "A mining village from which the little engine comes down.",
+   "zoom": 14,
+   "named": [
+    "c012-p0001"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "beauvale",
+   "name": "Beauvale",
+   "lat": 53.035,
+   "lon": -1.256,
+   "region": "Nottinghamshire",
+   "about": "Woodland and monastic ruins east of Eastwood.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c004-p0001"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "mansfield",
+   "name": "Mansfield",
+   "lat": 53.144,
+   "lon": -1.197,
+   "region": "Nottinghamshire",
+   "about": "A market town, named on the Durants’ clock.",
+   "zoom": 12,
+   "named": [
+    "c003-p0441"
+   ],
+   "first": "c003-p0441"
+  },
+  {
+   "id": "ollerton",
+   "name": "Ollerton",
+   "lat": 53.198,
+   "lon": -1.004,
+   "region": "Nottinghamshire",
+   "about": "A village on the edge of Sherwood Forest, known here for its feast.",
+   "zoom": 13,
+   "named": [
+    "c006-p0013"
+   ],
+   "first": "c006-p0013"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.408,
+   "lon": -2.991,
+   "region": "Farther afield",
+   "about": "The port from which Frances has just come home.",
+   "zoom": 11,
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "bridlington",
+   "name": "Bridlington",
+   "lat": 54.083,
+   "lon": -0.192,
+   "region": "Farther afield",
+   "about": "A Yorkshire seaside resort.",
+   "zoom": 12,
+   "named": [
+    "c007-p0016"
+   ],
+   "first": "c007-p0016"
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.205,
+   "lon": 0.119,
+   "region": "Farther afield",
+   "about": "The university town where Mr. Lindley studied.",
+   "zoom": 12,
+   "named": [
+    "c003-p0004",
+    "c005-p0186"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.407,
+   "lon": 8.934,
+   "region": "Farther afield",
+   "about": "An Italian port where Alfred Durant went ashore as a sailor.",
+   "zoom": 10,
+   "named": [
+    "c003-p0304"
+   ],
+   "first": "c003-p0304"
+  },
+  {
+   "id": "metz",
+   "name": "Metz",
+   "lat": 49.119,
+   "lon": 6.176,
+   "region": "Farther afield",
+   "about": "A fortress city in Lorraine, then held by Germany, with its cathedral and river.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c002-p0001"
+   ],
+   "first": "c002-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "metz"
+  },
+  {
+   "at": "c002-p0052",
+   "kind": "mention",
+   "place": "metz"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "eastwood"
+  },
+  {
+   "at": "c003-p0026",
+   "kind": "mention",
+   "place": "nottingham"
+  },
+  {
+   "at": "c003-p0269",
+   "kind": "mention",
+   "place": "eastwood"
+  },
+  {
+   "at": "c003-p0304",
+   "kind": "mention",
+   "place": "genoa"
+  },
+  {
+   "at": "c003-p0441",
+   "kind": "mention",
+   "place": "mansfield"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "beauvale"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "eastwood"
+  },
+  {
+   "at": "c006-p0013",
+   "kind": "mention",
+   "place": "ollerton"
+  },
+  {
+   "at": "c006-p0075",
+   "kind": "mention",
+   "place": "liverpool"
+  },
+  {
+   "at": "c007-p0016",
+   "kind": "mention",
+   "place": "bridlington"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "nottingham"
+  },
+  {
+   "at": "c008-p0002",
+   "kind": "mention",
+   "place": "lacemarket"
+  },
+  {
+   "at": "c008-p0005",
+   "kind": "scene",
+   "place": "sneinton"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "nottingham"
+  },
+  {
+   "at": "c009-p0117",
+   "kind": "mention",
+   "place": "castlerock"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "eastwood"
+  },
+  {
+   "at": "c010-p0075",
+   "kind": "mention",
+   "place": "nottingham"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "brinsley"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "route",
+   "route": [
+    "brinsley",
+    "underwood"
+   ],
+   "label": "The line toward Underwood"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "mention",
+   "place": "selston"
+  }
+ ]
+}

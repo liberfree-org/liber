@@ -1,0 +1,428 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Manchester, Liverpool, and the places its people talk of.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "greenheys",
+ "trail": false,
+ "author": "Gaskell",
+ "view": {
+  "center": [
+   -2.45,
+   53.5
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "greenheys",
+   "name": "Green Heys Fields",
+   "lat": 53.4625,
+   "lon": -2.238,
+   "region": "Manchester",
+   "about": "Fields on the southern edge of the town, a favorite holiday walk.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0002"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "manchester",
+   "name": "Manchester",
+   "lat": 53.4808,
+   "lon": -2.2426,
+   "region": "Manchester",
+   "about": "The cotton town where most of the story happens.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0002",
+    "c003-h",
+    "c005-p0011",
+    "c006-p0002",
+    "c007-p0014",
+    "c008-p0027",
+    "c009-p0019",
+    "c010-p0002",
+    "c012-p0076",
+    "c013-p0018",
+    "c015-p0003",
+    "c016-p0020",
+    "c017-p0028",
+    "c018-p0035",
+    "c022-p0003",
+    "c027-p0003",
+    "c028-p0046",
+    "c033-p0099",
+    "c035-p0011",
+    "c036-p0012",
+    "c037-p0025",
+    "c038-p0056"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "ancoats",
+   "name": "Ancoats",
+   "lat": 53.4843,
+   "lon": -2.2255,
+   "region": "Manchester",
+   "about": "A crowded mill district.",
+   "zoom": 7,
+   "named": [
+    "c003-p0003",
+    "c008-p0007",
+    "c011-p0013",
+    "c025-p0004",
+    "c035-p0103"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "oxfordroad",
+   "name": "Oxford Road",
+   "lat": 53.47,
+   "lon": -2.239,
+   "region": "Manchester",
+   "about": "A main road running south out of the town.",
+   "zoom": 7,
+   "named": [
+    "c006-p0048",
+    "c010-p0010"
+   ],
+   "first": "c006-p0048"
+  },
+  {
+   "id": "londonroad",
+   "name": "London Road",
+   "lat": 53.4775,
+   "lon": -2.2305,
+   "region": "Manchester",
+   "about": "A busy street with lit shop fronts.",
+   "zoom": 7,
+   "named": [
+    "c007-p0014"
+   ],
+   "first": "c007-p0014"
+  },
+  {
+   "id": "newbailey",
+   "name": "New Bailey",
+   "lat": 53.483,
+   "lon": -2.252,
+   "region": "Manchester",
+   "about": "The prison and courthouse across the river in Salford.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c011-p0064",
+    "c015-p0003",
+    "c016-p0030",
+    "c017-p0003",
+    "c021-p0011",
+    "c022-p0018"
+   ],
+   "first": "c011-p0064"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.4084,
+   "lon": -2.9916,
+   "region": "Liverpool",
+   "about": "The great seaport at the other end of the railway.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0026",
+    "c006-p0002",
+    "c013-p0043",
+    "c016-p0033",
+    "c018-p0014",
+    "c023-p0052",
+    "c024-p0005",
+    "c025-p0063",
+    "c026-p0012",
+    "c027-h",
+    "c028-h",
+    "c029-p0008",
+    "c030-p0002",
+    "c031-p0053",
+    "c032-p0024",
+    "c033-p0099",
+    "c034-p0026",
+    "c035-p0082",
+    "c037-p0002"
+   ],
+   "first": "c005-p0026"
+  },
+  {
+   "id": "docks",
+   "name": "Prince’s Pier",
+   "lat": 53.405,
+   "lon": -2.999,
+   "region": "Liverpool",
+   "about": "Landing stairs on the Mersey.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c030-p0050"
+   ],
+   "first": "c030-p0050"
+  },
+  {
+   "id": "kirkdale",
+   "name": "Kirkdale",
+   "lat": 53.439,
+   "lon": -2.978,
+   "region": "Liverpool",
+   "about": "A district north of Liverpool with a county prison.",
+   "zoom": 7,
+   "named": [
+    "c023-p0066",
+    "c024-p0006"
+   ],
+   "first": "c023-p0066"
+  },
+  {
+   "id": "chatmoss",
+   "name": "Chat Moss",
+   "lat": 53.463,
+   "lon": -2.445,
+   "region": "On the line",
+   "about": "A wide peat bog crossed by the railway.",
+   "zoom": 7,
+   "named": [
+    "c027-p0005"
+   ],
+   "first": "c027-p0005"
+  },
+  {
+   "id": "halifax",
+   "name": "Halifax",
+   "lat": 53.727,
+   "lon": -1.8575,
+   "region": "Farther off",
+   "about": "A Yorkshire textile town.",
+   "zoom": 7,
+   "named": [
+    "c013-p0012",
+    "c014-p0008"
+   ],
+   "first": "c013-p0012"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "Farther off",
+   "about": "Seat of Parliament.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c006-p0075",
+    "c007-p0014",
+    "c009-p0020",
+    "c010-h",
+    "c011-p0005",
+    "c016-p0002",
+    "c017-p0034",
+    "c034-p0015",
+    "c035-p0084",
+    "c036-p0116",
+    "c039-p0004"
+   ],
+   "first": "c006-p0075"
+  },
+  {
+   "id": "burton",
+   "name": "Burton",
+   "lat": 54.188,
+   "lon": -2.719,
+   "region": "Farther off",
+   "about": "Alice’s home country, near Milnthorpe in the north.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c005-p0011",
+    "c008-p0027",
+    "c018-p0035",
+    "c020-p0018",
+    "c032-p0013"
+   ],
+   "first": "c005-p0011"
+  },
+  {
+   "id": "toronto",
+   "name": "Toronto",
+   "lat": 43.6532,
+   "lon": -79.3832,
+   "region": "Abroad",
+   "about": "A growing town in Canada.",
+   "zoom": 7,
+   "named": [
+    "c037-p0024",
+    "c039-p0002"
+   ],
+   "first": "c037-p0024"
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.3601,
+   "lon": -71.0589,
+   "region": "Abroad",
+   "about": "A port in the United States that Will’s ship is bound for.",
+   "zoom": 7,
+   "named": [
+    "c014-p0069"
+   ],
+   "first": "c014-p0069"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "greenheys"
+  },
+  {
+   "at": "c002-p0014",
+   "kind": "mention",
+   "place": "manchester"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c010-p0027",
+   "kind": "route",
+   "route": [
+    "manchester",
+    "london"
+   ],
+   "label": "John’s journey to London"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c013-p0014",
+   "kind": "mention",
+   "place": "halifax"
+  },
+  {
+   "at": "c014-p0069",
+   "kind": "mention",
+   "place": "boston"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "liverpool"
+  },
+  {
+   "at": "c027-p0005",
+   "kind": "route",
+   "route": [
+    "manchester",
+    "chatmoss",
+    "liverpool"
+   ],
+   "label": "Mary’s railway journey"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "liverpool"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "liverpool"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "liverpool"
+  },
+  {
+   "at": "c035-p0036",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c037-p0024",
+   "kind": "mention",
+   "place": "toronto"
+  },
+  {
+   "at": "c039-p0038",
+   "kind": "scene",
+   "place": "toronto"
+  }
+ ]
+}

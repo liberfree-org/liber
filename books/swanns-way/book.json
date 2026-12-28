@@ -14,7 +14,7 @@
   ],
   "language": "en-GB",
   "published": "1922",
-  "edition": "2026-12-13",
+  "edition": "2026-12-28",
   "rights": "public-domain",
   "source": "https://www.gutenberg.org/ebooks/7178",
   "cover": "images/cover.jpg",
@@ -44,10 +44,18 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Paintings the book names, at the lines that name them, with scenes by Monet, Pissarro, Whistler, Helleu, and others.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "The Paris of the 1880s, French society, and the paintings, music and plays the characters mention.",
+      "about": "The Paris of the 1880s, French society, Combray’s Catholic year, and the paintings, music, and plays the characters mention.",
       "ai": true,
       "on": false
     },
@@ -55,7 +63,24 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "Tap a name to see who they are: the Combray family and neighbours, the Swanns, the Verdurins’ circle and Paris society.",
+      "about": "Tap a name to see who they are: the Combray family and neighbors, the Swanns, the Verdurins’ circle, and Paris society.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "Combray at Illiers and Balbec at Cabourg (both approximate), Paris, and the cities the narrator and Swann dream of.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Church words, carriages, clothes, and other old or unfamiliar words, in plain English.",
       "ai": true,
       "on": false
     }
@@ -82,6 +107,14 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
+    },
+    {
       "file": "media-bookmarks.html",
       "title": "Bookmarks"
     },
@@ -98,6 +131,18 @@
       "title": "Timeline"
     },
     {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -109,5 +154,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

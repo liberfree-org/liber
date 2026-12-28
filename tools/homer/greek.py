@@ -97,7 +97,11 @@ def numbered(xml):
 
 
 def paragraphs(slug, n):
-    s = (ROOT / "books" / slug / f"ch-{n:03d}.html").read_text(encoding="utf-8")
+    """The paragraphs of Book n: chapter n, or the next one along in an edition that opens with a preface."""
+    folder = ROOT / "books" / slug
+    chs = json.loads((folder / "book.json").read_text(encoding="utf-8"))["chapters"]
+    first = next(i for i, c in enumerate(chs) if c["title"] in ("Book I", "Book 1"))
+    s = (folder / chs[first + n - 1]["file"]).read_text(encoding="utf-8")
     return [(pid, html.unescape(re.sub("<[^>]+>", "", p))) for pid, a, p in
             re.findall(r'<p id="([^"]+)"([^>]*)>(.*?)</p>', s, re.S) if "bridgehead" not in a]
 

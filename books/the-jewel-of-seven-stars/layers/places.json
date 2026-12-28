@@ -1,0 +1,413 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "London, Cornwall, and the Egypt of the explorers.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "jermyn",
+ "trail": false,
+ "author": "Stoker",
+ "view": {
+  "center": [
+   12,
+   42
+  ],
+  "zoom": 3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "jermyn",
+   "name": "Jermyn Street",
+   "lat": 51.508,
+   "lon": -0.137,
+   "region": "London",
+   "about": "A street off Piccadilly where Ross has his rooms.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c001-p0005",
+    "c003-p0004",
+    "c007-p0004",
+    "c009-p0082"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "kensington",
+   "name": "The Trelawny house",
+   "lat": 51.506,
+   "lon": -0.192,
+   "region": "London",
+   "about": "A great house on the private avenue by Kensington Gardens. The house is invented; the avenue is real.",
+   "zoom": 15,
+   "major": true,
+   "fictional": true,
+   "named": [
+    "c001-p0020",
+    "c003-p0005",
+    "c005-p0053",
+    "c014-p0025"
+   ],
+   "first": "c001-p0020"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.503,
+   "lon": -0.125,
+   "region": "London",
+   "about": "Headquarters of the Metropolitan Police.",
+   "zoom": 15,
+   "named": [
+    "c001-p0042",
+    "c002-p0047",
+    "c004-p0045",
+    "c006-p0013",
+    "c007-p0060",
+    "c008-p0011",
+    "c009-p0007",
+    "c016-p0002"
+   ],
+   "first": "c001-p0042"
+  },
+  {
+   "id": "lincolns",
+   "name": "Lincoln’s Inn",
+   "lat": 51.517,
+   "lon": -0.114,
+   "region": "London",
+   "about": "The lawyers’ quarter, with Chancery Lane beside it.",
+   "zoom": 15,
+   "named": [
+    "c002-p0055",
+    "c005-p0053",
+    "c014-p0015"
+   ],
+   "first": "c002-p0055"
+  },
+  {
+   "id": "belgrave",
+   "name": "Belgrave Square",
+   "lat": 51.499,
+   "lon": -0.153,
+   "region": "London",
+   "about": "A grand square of great houses.",
+   "zoom": 15,
+   "named": [
+    "c006-p0007",
+    "c013-p0027"
+   ],
+   "first": "c006-p0007"
+  },
+  {
+   "id": "museum",
+   "name": "British Museum",
+   "lat": 51.519,
+   "lon": -0.127,
+   "region": "London",
+   "about": "The national museum, rich in Egyptian antiquities.",
+   "zoom": 15,
+   "named": [
+    "c003-p0030",
+    "c005-p0046",
+    "c008-p0009",
+    "c009-p0005",
+    "c012-p0012"
+   ],
+   "first": "c003-p0030"
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington",
+   "lat": 51.516,
+   "lon": -0.177,
+   "region": "London",
+   "about": "The London station for trains to the west.",
+   "zoom": 15,
+   "named": [
+    "c016-p0002"
+   ],
+   "first": "c016-p0002"
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "lat": 51.486,
+   "lon": -0.608,
+   "region": "England",
+   "about": "A royal town on the Thames.",
+   "zoom": 12,
+   "named": [
+    "c013-p0027"
+   ],
+   "first": "c013-p0027"
+  },
+  {
+   "id": "cookham",
+   "name": "Cookham",
+   "lat": 51.561,
+   "lon": -0.708,
+   "region": "England",
+   "about": "A riverside village upstream of Windsor.",
+   "zoom": 13,
+   "named": [
+    "c013-p0027"
+   ],
+   "first": "c013-p0027"
+  },
+  {
+   "id": "dawlish",
+   "name": "Dawlish",
+   "lat": 50.581,
+   "lon": -3.465,
+   "region": "England",
+   "about": "A Devon resort where the railway runs beside the sea.",
+   "zoom": 12,
+   "named": [
+    "c016-p0022"
+   ],
+   "first": "c016-p0022"
+  },
+  {
+   "id": "kyllion",
+   "name": "Kyllion",
+   "lat": 50.33,
+   "lon": -4.62,
+   "region": "England",
+   "about": "Trelawny’s old stone house on a cliff in Cornwall.",
+   "zoom": 9,
+   "major": true,
+   "fictional": true,
+   "named": [
+    "c016-p0002",
+    "c017-p0025"
+   ],
+   "first": "c016-p0002"
+  },
+  {
+   "id": "aswan",
+   "name": "Aswan",
+   "lat": 24.089,
+   "lon": 32.899,
+   "region": "Egypt",
+   "about": "A town on the upper Nile.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c010-p0005",
+    "c011-p0001",
+    "c017-p0013"
+   ],
+   "first": "c010-p0005"
+  },
+  {
+   "id": "valley",
+   "name": "Valley of the Sorcerer",
+   "lat": 24.2,
+   "lon": 33.6,
+   "region": "Egypt",
+   "about": "A narrow desert valley in the mountains east of Aswan.",
+   "zoom": 7,
+   "major": true,
+   "fictional": true,
+   "named": [
+    "c010-h",
+    "c011-p0008",
+    "c016-p0013",
+    "c017-p0029",
+    "c018-p0007"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "Egypt",
+   "about": "The capital of Egypt.",
+   "zoom": 7,
+   "named": [
+    "c011-p0001",
+    "c012-p0001"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.919,
+   "region": "Egypt",
+   "about": "Egypt’s great Mediterranean port.",
+   "zoom": 7,
+   "named": [
+    "c010-p0016",
+    "c011-p0001",
+    "c012-p0003",
+    "c016-p0002",
+    "c017-p0040"
+   ],
+   "first": "c010-p0016"
+  },
+  {
+   "id": "hoorn",
+   "name": "Hoorn",
+   "lat": 52.642,
+   "lon": 5.06,
+   "region": "Elsewhere",
+   "about": "An old Dutch harbor town, once rich from trade.",
+   "zoom": 8,
+   "named": [
+    "c010-p0003"
+   ],
+   "first": "c010-p0003"
+  },
+  {
+   "id": "leyden",
+   "name": "Leyden",
+   "lat": 52.16,
+   "lon": 4.497,
+   "region": "Elsewhere",
+   "about": "A Dutch university city.",
+   "zoom": 8,
+   "named": [
+    "c009-p0007",
+    "c010-p0031"
+   ],
+   "first": "c009-p0007"
+  },
+  {
+   "id": "mosul",
+   "name": "Mosul",
+   "lat": 36.34,
+   "lon": 43.13,
+   "region": "Elsewhere",
+   "about": "A trading city on the Tigris, in what is now Iraq.",
+   "zoom": 6,
+   "named": [
+    "c012-p0052"
+   ],
+   "first": "c012-p0052"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "jermyn"
+  },
+  {
+   "at": "c001-p0020",
+   "kind": "scene",
+   "place": "kensington"
+  },
+  {
+   "at": "c006-p0007",
+   "kind": "mention",
+   "place": "belgrave"
+  },
+  {
+   "at": "c010-p0005",
+   "kind": "scene",
+   "place": "valley"
+  },
+  {
+   "at": "c010-p0031",
+   "kind": "mention",
+   "place": "hoorn"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "scene",
+   "place": "aswan"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "route",
+   "route": [
+    "aswan",
+    "valley"
+   ],
+   "label": "Across the desert to the tomb"
+  },
+  {
+   "at": "c012-p0003",
+   "kind": "scene",
+   "place": "cairo"
+  },
+  {
+   "at": "c012-p0003",
+   "kind": "route",
+   "route": [
+    "valley",
+    "cairo",
+    "alexandria"
+   ],
+   "label": "The way home with the finds"
+  },
+  {
+   "at": "c012-p0052",
+   "kind": "mention",
+   "place": "mosul"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "kensington"
+  },
+  {
+   "at": "c016-p0022",
+   "kind": "route",
+   "route": [
+    "paddington",
+    "dawlish",
+    "kyllion"
+   ],
+   "label": "By night train to Cornwall"
+  },
+  {
+   "at": "c016-p0023",
+   "kind": "scene",
+   "place": "kyllion"
+  }
+ ]
+}

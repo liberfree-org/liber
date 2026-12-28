@@ -1,0 +1,305 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "James",
+ "description": "From Boston and Cambridge to New York and the shores of Cape Cod.",
+ "start": "boston",
+ "view": {
+  "center": [
+   -72.0,
+   41.8
+  ],
+  "zoom": 5.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "boston",
+   "Boston and nearby",
+   [
+    "Boston area"
+   ]
+  ],
+  [
+   "cape",
+   "The Cape",
+   [
+    "Cape Cod"
+   ]
+  ],
+  [
+   "newyork",
+   "New York",
+   [
+    "New York"
+   ]
+  ],
+  [
+   "far",
+   "Farther off",
+   [
+    "The South and West",
+    "Europe"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.358,
+   "lon": -71.064,
+   "region": "Boston area",
+   "names": [
+    "Boston"
+   ],
+   "about": "The city of reform, where Olive Chancellor lives in Charles Street.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 42.374,
+   "lon": -71.117,
+   "region": "Boston area",
+   "names": [
+    "Cambridge"
+   ],
+   "about": "Across the Charles from Boston; home of Harvard College and of the Tarrants.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "concord",
+   "name": "Concord",
+   "lat": 42.46,
+   "lon": -71.349,
+   "region": "Boston area",
+   "names": [
+    "Concord"
+   ],
+   "about": "The town of Emerson and his circle.",
+   "zoom": 7
+  },
+  {
+   "id": "framingham",
+   "name": "Framingham",
+   "lat": 42.279,
+   "lon": -71.416,
+   "region": "Boston area",
+   "names": [
+    "Framingham"
+   ],
+   "about": "A town west of Boston where Verena has spoken.",
+   "zoom": 7
+  },
+  {
+   "id": "marmion",
+   "name": "Marmion",
+   "lat": 41.66,
+   "lon": -70.66,
+   "region": "Cape Cod",
+   "names": [
+    "Marmion"
+   ],
+   "about": "A sleepy seaside village on Buzzards Bay. It is invented and placed only roughly.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "provincetown",
+   "name": "Provincetown",
+   "lat": 42.058,
+   "lon": -70.179,
+   "region": "Cape Cod",
+   "names": [
+    "Provincetown"
+   ],
+   "about": "The old fishing port at the tip of Cape Cod.",
+   "zoom": 7
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.73,
+   "lon": -73.99,
+   "region": "New York",
+   "names": [
+    "New York"
+   ],
+   "about": "Where Ransom tries to earn his living and the Burrages have their house.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "topeka",
+   "name": "Topeka",
+   "lat": 39.048,
+   "lon": -95.678,
+   "region": "The South and West",
+   "names": [
+    "Topeka"
+   ],
+   "about": "The capital of Kansas, where Verena has lectured.",
+   "zoom": 7
+  },
+  {
+   "id": "stlouis",
+   "name": "St. Louis",
+   "lat": 38.627,
+   "lon": -90.199,
+   "region": "The South and West",
+   "names": [
+    "St. Louis"
+   ],
+   "about": "Where Verena spoke on one of her tours.",
+   "zoom": 7
+  },
+  {
+   "id": "mississippi",
+   "name": "Mississippi",
+   "lat": 32.7,
+   "lon": -89.7,
+   "region": "The South and West",
+   "names": [
+    "Mississippi"
+   ],
+   "about": "Ransom’s home state, ruined by the war.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.771,
+   "lon": 11.254,
+   "region": "Europe",
+   "names": [
+    "Florence"
+   ],
+   "about": "Where Mrs. Luna talks of going.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "boston"
+  ],
+  [
+   14,
+   null,
+   "cambridge"
+  ],
+  [
+   17,
+   null,
+   "boston"
+  ],
+  [
+   21,
+   null,
+   "newyork"
+  ],
+  [
+   23,
+   null,
+   "boston"
+  ],
+  [
+   24,
+   null,
+   "cambridge"
+  ],
+  [
+   26,
+   null,
+   "newyork"
+  ],
+  [
+   35,
+   null,
+   "marmion"
+  ],
+  [
+   40,
+   null,
+   "boston"
+  ]
+ ],
+ "routes": [
+  [
+   21,
+   null,
+   [
+    "boston",
+    "newyork"
+   ],
+   "Ransom’s home is now New York"
+  ],
+  [
+   35,
+   null,
+   [
+    "newyork",
+    "boston",
+    "marmion"
+   ],
+   "Ransom goes to the Cape"
+  ],
+  [
+   39,
+   "remained at Provincetown a week",
+   [
+    "marmion",
+    "provincetown"
+   ],
+   "A week away"
+  ],
+  [
+   40,
+   null,
+   [
+    "marmion",
+    "boston"
+   ],
+   "Back to Boston"
+  ]
+ ],
+ "mentions": [
+  [
+   7,
+   "I heard her last spring at Topeka",
+   "topeka"
+  ],
+  [
+   35,
+   "as soon as they go back to town",
+   "boston"
+  ],
+  [
+   39,
+   "remained at Provincetown a week",
+   "provincetown"
+  ],
+  [
+   40,
+   "I am going to Florence",
+   "florence"
+  ]
+ ]
+}

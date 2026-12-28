@@ -1,0 +1,335 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Flathead Reservation and the places farther off that the book names.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "ranch",
+ "trail": false,
+ "author": "Mourning Dove",
+ "view": {
+  "center": [
+   -115.5,
+   47.8
+  ],
+  "zoom": 5.0,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "ranch",
+   "name": "Horseshoe Bend ranch",
+   "lat": 47.66,
+   "lon": -114.24,
+   "region": "flat",
+   "about": "The Carters’ ranch beside the river, home for Cogewea. Its position here is only approximate.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c003-p0003",
+    "c004-h",
+    "c005-p0003",
+    "c006-p0037",
+    "c007-p0014",
+    "c008-p0043",
+    "c009-p0014",
+    "c014-p0007",
+    "c015-p0003",
+    "c019-p0003",
+    "c022-p0003",
+    "c023-p0003",
+    "c024-p0035",
+    "c025-p0042",
+    "c030-p0054",
+    "c031-p0011",
+    "c032-p0019"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "river",
+   "name": "The Pend d’Oreille River",
+   "lat": 47.61,
+   "lon": -114.33,
+   "region": "flat",
+   "about": "The river below Flathead Lake, now mapped as the Flathead River.",
+   "approx": true,
+   "named": [
+    "c003-p0003",
+    "c004-p0004",
+    "c007-p0036",
+    "c009-p0026",
+    "c010-p0010",
+    "c011-p0003",
+    "c020-p0003",
+    "c023-p0007",
+    "c031-p0012"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "polson",
+   "name": "Polson",
+   "lat": 47.693,
+   "lon": -114.163,
+   "region": "flat",
+   "about": "The town at the foot of Flathead Lake.",
+   "major": true,
+   "named": [
+    "c004-p0027",
+    "c006-p0003",
+    "c010-p0030",
+    "c011-p0042",
+    "c015-p0003",
+    "c025-p0028",
+    "c030-p0003"
+   ],
+   "first": "c004-p0027"
+  },
+  {
+   "id": "lake",
+   "name": "Flathead Lake",
+   "lat": 47.9,
+   "lon": -114.1,
+   "region": "flat",
+   "about": "A large natural lake in northwestern Montana.",
+   "named": [
+    "c002-p0014",
+    "c004-p0027",
+    "c006-p0020"
+   ],
+   "first": "c002-p0014"
+  },
+  {
+   "id": "ronan",
+   "name": "Ronan",
+   "lat": 47.529,
+   "lon": -114.101,
+   "region": "flat",
+   "about": "A reservation town south of Polson.",
+   "major": true,
+   "named": [
+    "c030-p0015",
+    "c031-p0004",
+    "c032-p0003"
+   ],
+   "first": "c030-p0015"
+  },
+  {
+   "id": "ignatius",
+   "name": "St. Ignatius",
+   "lat": 47.32,
+   "lon": -114.096,
+   "region": "flat",
+   "about": "A town grown up around a Catholic mission founded in the 1850s.",
+   "named": [
+    "c032-p0004"
+   ],
+   "first": "c032-p0003"
+  },
+  {
+   "id": "ravalli",
+   "name": "Ravalli",
+   "lat": 47.275,
+   "lon": -114.179,
+   "region": "flat",
+   "about": "A railway station south of St. Ignatius, the shipping point for freight.",
+   "major": true,
+   "named": [
+    "c030-p0019",
+    "c032-p0003"
+   ],
+   "first": "c030-p0019"
+  },
+  {
+   "id": "glacier",
+   "name": "Glacier National Park",
+   "lat": 48.7,
+   "lon": -113.8,
+   "region": "flat",
+   "about": "Created in 1910; its eastern side had been Blackfeet land.",
+   "named": [
+    "c018-p0018"
+   ],
+   "first": "c018-p0018"
+  },
+  {
+   "id": "kettle",
+   "name": "Kettle Falls",
+   "lat": 48.62,
+   "lon": -118.06,
+   "region": "columbia",
+   "about": "The great fishing falls of the Columbia, now under a reservoir.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0004",
+    "c005-p0004",
+    "c013-p0041",
+    "c016-p0006",
+    "c017-p0009",
+    "c018-p0052",
+    "c026-p0016"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "bonner",
+   "name": "Bonner’s Ferry",
+   "lat": 48.692,
+   "lon": -116.316,
+   "region": "columbia",
+   "about": "A crossing of the Kootenai River in northern Idaho, near the author’s birthplace.",
+   "named": [
+    "c002-p0002"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "okanogan",
+   "name": "Okanogan country",
+   "lat": 48.4,
+   "lon": -119.55,
+   "region": "columbia",
+   "about": "The homeland of the Okanogan (Syilx) people, in Washington and British Columbia.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0004",
+    "c011-p0026",
+    "c013-p0010",
+    "c020-p0067",
+    "c021-p0032",
+    "c026-p0027",
+    "c028-p0045",
+    "c032-p0013",
+    "c033-p0005"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "yakima",
+   "name": "Yakima",
+   "lat": 46.602,
+   "lon": -120.506,
+   "region": "columbia",
+   "about": "The city in Washington where McWhorter lived.",
+   "named": [
+    "c002-p0015"
+   ],
+   "first": "c002-p0015"
+  },
+  {
+   "id": "wallowa",
+   "name": "Wallowa",
+   "lat": 45.35,
+   "lon": -117.23,
+   "region": "columbia",
+   "about": "A mountain valley in Oregon, homeland of Chief Joseph’s band.",
+   "approx": true,
+   "named": [
+    "c018-p0019"
+   ],
+   "first": "c018-p0019"
+  },
+  {
+   "id": "calgary",
+   "name": "Calgary",
+   "lat": 51.047,
+   "lon": -114.072,
+   "region": "far",
+   "about": "Where the author took business college courses. It is in Alberta.",
+   "named": [
+    "c002-p0011"
+   ],
+   "first": "c002-p0011"
+  },
+  {
+   "id": "carlisle",
+   "name": "Carlisle",
+   "lat": 40.201,
+   "lon": -77.19,
+   "region": "far",
+   "about": "Town in Pennsylvania, site of the Indian boarding school.",
+   "major": true,
+   "named": [
+    "c003-p0008",
+    "c033-p0040"
+   ],
+   "first": "c003-p0008"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-p0003",
+   "kind": "scene",
+   "place": "ranch"
+  },
+  {
+   "at": "c004-p0027",
+   "kind": "scene",
+   "place": "polson"
+  },
+  {
+   "at": "c014-p0015",
+   "kind": "scene",
+   "place": "ranch"
+  },
+  {
+   "at": "c030-p0015",
+   "kind": "scene",
+   "place": "ronan"
+  },
+  {
+   "at": "c032-p0003",
+   "kind": "scene",
+   "place": "ronan"
+  },
+  {
+   "at": "c032-p0003",
+   "kind": "route",
+   "route": [
+    "ronan",
+    "ignatius",
+    "ravalli"
+   ],
+   "label": "Jim’s ride south"
+  },
+  {
+   "at": "c032-p0004",
+   "kind": "scene",
+   "place": "ravalli"
+  },
+  {
+   "at": "c033-p0004",
+   "kind": "scene",
+   "place": "ranch"
+  }
+ ]
+}

@@ -1,0 +1,464 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Eugene’s mountain town and the places he travels to.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference; invented towns are placed roughly where their models are.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "altamont",
+ "author": "Wolfe",
+ "view": {
+  "world": false,
+  "center": [
+   -81.5,
+   35.2
+  ],
+  "zoom": 4.5,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "altamont",
+   "name": "Altamont",
+   "lat": 35.595,
+   "lon": -82.551,
+   "region": "Mountains",
+   "about": "The mountain town where the Gants live. It is invented, and closely modeled on Wolfe’s hometown of Asheville, North Carolina.",
+   "approx": true,
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c006-p0001",
+    "c010-p0042",
+    "c012-p0003",
+    "c014-p0111",
+    "c016-p0001",
+    "c017-p0022",
+    "c018-p0002",
+    "c020-p0207",
+    "c021-p0017",
+    "c022-p0069",
+    "c023-p0126",
+    "c024-p0095",
+    "c027-p0086",
+    "c028-p0086",
+    "c030-p0024",
+    "c033-p0010",
+    "c036-p0002",
+    "c038-p0110",
+    "c039-p0002",
+    "c040-p0002",
+    "c041-p0001",
+    "c042-p0005"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "baltimore",
+   "name": "Baltimore",
+   "lat": 39.29,
+   "lon": -76.612,
+   "region": "North",
+   "about": "Where Oliver learned his trade as a young man, and where the Gants later go for the doctors at Johns Hopkins.",
+   "named": [
+    "c006-p0005",
+    "c008-p0010",
+    "c012-p0011",
+    "c027-p0031",
+    "c029-p0080",
+    "c032-p0171",
+    "c036-p0219",
+    "c038-p0206",
+    "c039-p0024",
+    "c046-p0059"
+   ],
+   "first": "c006-p0005"
+  },
+  {
+   "id": "gettysburg",
+   "name": "Gettysburg",
+   "lat": 39.831,
+   "lon": -77.231,
+   "region": "North",
+   "about": "The Pennsylvania town near Oliver’s boyhood home, and the site of the 1863 battle.",
+   "named": [
+    "c006-p0007",
+    "c012-p0026",
+    "c026-p0005"
+   ],
+   "first": "c006-p0007"
+  },
+  {
+   "id": "stlouis",
+   "name": "St. Louis",
+   "lat": 38.627,
+   "lon": -90.199,
+   "region": "West",
+   "about": "Site of the 1904 World’s Fair, where Eliza runs a boardinghouse for visitors.",
+   "named": [
+    "c010-p0042",
+    "c012-p0003",
+    "c016-p0019",
+    "c017-p0068",
+    "c021-p0003",
+    "c047-p0096"
+   ],
+   "first": "c010-p0042"
+  },
+  {
+   "id": "augusta",
+   "name": "Augusta",
+   "lat": 33.47,
+   "lon": -81.975,
+   "region": "South",
+   "about": "Where Daisy goes to live after her marriage, and Eugene visits.",
+   "named": [
+    "c012-p0020",
+    "c017-p0064",
+    "c018-p0007"
+   ],
+   "first": "c012-p0020"
+  },
+  {
+   "id": "neworleans",
+   "name": "New Orleans",
+   "lat": 29.951,
+   "lon": -90.072,
+   "region": "South",
+   "about": "Eliza takes Eugene there for Mardi Gras.",
+   "named": [
+    "c011-p0047",
+    "c012-p0029",
+    "c016-p0025",
+    "c017-p0007",
+    "c018-p0008",
+    "c026-p0006",
+    "c028-p0020"
+   ],
+   "first": "c011-p0047"
+  },
+  {
+   "id": "hotsprings",
+   "name": "Hot Springs",
+   "lat": 34.504,
+   "lon": -93.055,
+   "region": "West",
+   "about": "An Arkansas spa town where Eliza takes the baths and Eugene goes to school for a winter.",
+   "named": [
+    "c018-p0012"
+   ],
+   "first": "c018-p0012"
+  },
+  {
+   "id": "florida",
+   "name": "St. Augustine",
+   "lat": 29.894,
+   "lon": -81.314,
+   "region": "South",
+   "about": "One of the Florida towns of Eugene’s winter travels with his mother.",
+   "named": [
+    "c018-p0033"
+   ],
+   "first": "c018-p0033"
+  },
+  {
+   "id": "charleston",
+   "name": "Charleston",
+   "lat": 32.776,
+   "lon": -79.931,
+   "region": "South",
+   "about": "The old port where Eugene goes on a school-age excursion and first swims in the sea.",
+   "named": [
+    "c006-p0026",
+    "c009-p0057",
+    "c032-p0001",
+    "c038-p0058"
+   ],
+   "first": "c006-p0026"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": 35.78,
+   "lon": -78.638,
+   "region": "State",
+   "about": "The state capital in the novel, an invented name that stands close to Raleigh, North Carolina.",
+   "approx": true,
+   "named": [
+    "c006-p0011",
+    "c008-p0007",
+    "c012-p0011",
+    "c036-p0217",
+    "c045-p0005"
+   ],
+   "first": "c006-p0011"
+  },
+  {
+   "id": "pulpit",
+   "name": "Pulpit Hill",
+   "lat": 35.913,
+   "lon": -79.056,
+   "region": "State",
+   "about": "The village of the state university, invented after Chapel Hill, North Carolina.",
+   "approx": true,
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c035-p0038",
+    "c036-p0001",
+    "c037-p0005",
+    "c040-p0120",
+    "c041-p0001",
+    "c045-p0086",
+    "c046-p0022"
+   ],
+   "first": "c035-h"
+  },
+  {
+   "id": "exeter",
+   "name": "Exeter",
+   "lat": 35.994,
+   "lon": -78.899,
+   "region": "State",
+   "about": "The tobacco town near the university, an invented name that stands close to Durham, North Carolina.",
+   "approx": true,
+   "named": [
+    "c035-p0038",
+    "c036-p0002",
+    "c041-p0049",
+    "c042-p0004",
+    "c045-p0005",
+    "c046-p0014"
+   ],
+   "first": "c035-h"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 37.541,
+   "lon": -77.436,
+   "region": "Virginia",
+   "about": "The capital of Virginia, a stop on Eugene’s way to the coast.",
+   "named": [
+    "c007-p0008",
+    "c037-p0007",
+    "c038-p0015",
+    "c040-p0028"
+   ],
+   "first": "c007-p0008"
+  },
+  {
+   "id": "newportnews",
+   "name": "Newport News",
+   "lat": 36.979,
+   "lon": -76.428,
+   "region": "Virginia",
+   "about": "A wartime port on Hampton Roads where Eugene looks for work.",
+   "named": [
+    "c040-p0032"
+   ],
+   "first": "c040-p0031"
+  },
+  {
+   "id": "norfolk",
+   "name": "Norfolk",
+   "lat": 36.851,
+   "lon": -76.286,
+   "region": "Virginia",
+   "about": "A navy and shipping city across the water, crowded and booming with the war.",
+   "named": [
+    "c028-p0020",
+    "c030-p0288",
+    "c038-p0030",
+    "c040-p0024",
+    "c043-p0097",
+    "c047-p0096"
+   ],
+   "first": "c028-p0020"
+  },
+  {
+   "id": "pittsburgh",
+   "name": "Pittsburgh",
+   "lat": 40.441,
+   "lon": -79.996,
+   "region": "North",
+   "about": "Where Luke works for the Westinghouse Company.",
+   "named": [
+    "c016-p0068",
+    "c024-p0188",
+    "c035-p0018"
+   ],
+   "first": "c016-p0068"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "altamont"
+  },
+  {
+   "at": "c006-p0005",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c006-p0032",
+   "kind": "mention",
+   "place": "gettysburg"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "scene",
+   "place": "altamont"
+  },
+  {
+   "at": "c010-p0090",
+   "kind": "scene",
+   "place": "stlouis"
+  },
+  {
+   "at": "c010-p0118",
+   "kind": "scene",
+   "place": "altamont"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "altamont"
+  },
+  {
+   "at": "c018-p0017",
+   "kind": "route",
+   "route": [
+    "altamont",
+    "hotsprings"
+   ],
+   "label": "A winter at the baths"
+  },
+  {
+   "at": "c024-p0188",
+   "kind": "mention",
+   "place": "pittsburgh"
+  },
+  {
+   "at": "c032-p0001",
+   "kind": "route",
+   "route": [
+    "altamont",
+    "charleston"
+   ],
+   "label": "An excursion to the sea"
+  },
+  {
+   "at": "c032-p0001",
+   "kind": "mention",
+   "place": "charleston"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "pulpit"
+  },
+  {
+   "at": "c035-h",
+   "kind": "route",
+   "route": [
+    "altamont",
+    "exeter",
+    "pulpit"
+   ],
+   "label": "Off to the university"
+  },
+  {
+   "at": "c036-p0219",
+   "kind": "mention",
+   "place": "sydney"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "altamont"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "pulpit"
+  },
+  {
+   "at": "c040-p0020",
+   "kind": "scene",
+   "place": "norfolk"
+  },
+  {
+   "at": "c040-p0031",
+   "kind": "route",
+   "route": [
+    "altamont",
+    "richmond",
+    "newportnews",
+    "norfolk"
+   ],
+   "label": "To Virginia by night train and boat"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "altamont"
+  },
+  {
+   "at": "c041-p0036",
+   "kind": "scene",
+   "place": "pulpit"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "altamont"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "pulpit"
+  },
+  {
+   "at": "c046-p0014",
+   "kind": "scene",
+   "place": "exeter"
+  },
+  {
+   "at": "c046-p0040",
+   "kind": "scene",
+   "place": "altamont"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "altamont"
+  }
+ ]
+}

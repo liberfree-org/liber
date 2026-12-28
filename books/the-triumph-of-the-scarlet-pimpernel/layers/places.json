@@ -1,0 +1,526 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Paris, Dover, Richmond, and the road between.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "paris",
+ "author": "Orczy",
+ "view": {
+  "center": [
+   1.0,
+   49.9
+  ],
+  "zoom": 6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "Capital of the Republic, under the Terror.",
+   "major": true,
+   "named": [
+    "c001-p0006",
+    "c002-p0001",
+    "c003-p0023",
+    "c005-p0002",
+    "c006-p0043",
+    "c007-p0002",
+    "c008-p0001",
+    "c010-p0023",
+    "c013-p0008",
+    "c015-p0074",
+    "c016-p0034",
+    "c017-p0010",
+    "c018-p0025",
+    "c019-p0027",
+    "c020-p0038",
+    "c021-p0018",
+    "c022-p0001",
+    "c023-p0005",
+    "c024-p0070",
+    "c025-p0010",
+    "c030-p0001",
+    "c033-p0022",
+    "c034-p0155"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "planchette",
+   "name": "Rue de la Planchette",
+   "lat": 48.85,
+   "lon": 2.372,
+   "region": "France",
+   "about": "A lonely street beyond the Porte St. Antoine, near the Arsenal, where Mother Théot lives.",
+   "approx": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0023",
+    "c004-p0084",
+    "c023-p0001",
+    "c024-p0039",
+    "c029-p0002",
+    "c034-p0007"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "honore",
+   "name": "Rue St. Honoré",
+   "lat": 48.865,
+   "lon": 2.332,
+   "region": "France",
+   "about": "The street where Robespierre lodges with the Duplay family.",
+   "named": [
+    "c004-p0065",
+    "c005-p0004",
+    "c006-p0038",
+    "c007-p0001",
+    "c008-p0048",
+    "c009-p0035",
+    "c010-p0013",
+    "c015-p0011",
+    "c024-p0064"
+   ],
+   "first": "c004-p0065"
+  },
+  {
+   "id": "villedot",
+   "name": "Rue Villedot",
+   "lat": 48.866,
+   "lon": 2.336,
+   "region": "France",
+   "about": "Theresia Cabarrus’s lodgings, in the Louvre quarter.",
+   "named": [
+    "c008-p0001",
+    "c010-p0004",
+    "c011-p0001",
+    "c027-p0030",
+    "c029-p0075",
+    "c030-p0039",
+    "c031-p0064",
+    "c032-p0001"
+   ],
+   "first": "c008-h"
+  },
+  {
+   "id": "conciergerie",
+   "name": "The Conciergerie",
+   "lat": 48.856,
+   "lon": 2.346,
+   "region": "France",
+   "about": "The prison beside the law courts.",
+   "named": [
+    "c031-p0011",
+    "c032-p0029",
+    "c034-p0002"
+   ],
+   "first": "c031-p0011"
+  },
+  {
+   "id": "hoteldeville",
+   "name": "Hôtel de Ville",
+   "lat": 48.856,
+   "lon": 2.352,
+   "region": "France",
+   "about": "The Town Hall of Paris.",
+   "named": [
+    "c034-p0016"
+   ],
+   "first": "c034-p0016"
+  },
+  {
+   "id": "bordeaux",
+   "name": "Bordeaux",
+   "lat": 44.838,
+   "lon": -0.579,
+   "region": "France",
+   "about": "The southwestern port where Tallien met Theresia.",
+   "named": [
+    "c002-p0097",
+    "c004-p0044",
+    "c008-p0007",
+    "c009-p0056",
+    "c010-p0061",
+    "c017-p0010",
+    "c031-p0023"
+   ],
+   "first": "c002-p0097"
+  },
+  {
+   "id": "nantes",
+   "name": "Nantes",
+   "lat": 47.218,
+   "lon": -1.554,
+   "region": "France",
+   "about": "A port on the Loire, where Sir Percy and Chauvelin last met.",
+   "named": [
+    "c025-p0012"
+   ],
+   "first": "c025-p0012"
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.614,
+   "region": "France",
+   "about": "A Channel port, scene of an earlier adventure.",
+   "major": true,
+   "named": [
+    "c015-p0074",
+    "c021-p0004",
+    "c034-p0089"
+   ],
+   "first": "c015-p0074"
+  },
+  {
+   "id": "wimereux",
+   "name": "Wimereux",
+   "lat": 50.769,
+   "lon": 1.611,
+   "region": "France",
+   "about": "A coastal hamlet just north of Boulogne.",
+   "named": [
+    "c021-p0015"
+   ],
+   "first": "c021-p0014"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.128,
+   "lon": 1.313,
+   "region": "England",
+   "about": "The Channel port, home of The Fisherman’s Rest.",
+   "major": true,
+   "named": [
+    "c014-p0001",
+    "c015-p0001",
+    "c016-p0033",
+    "c019-p0012",
+    "c020-p0016",
+    "c021-p0007",
+    "c026-p0058"
+   ],
+   "first": "c013-h"
+  },
+  {
+   "id": "birchington",
+   "name": "Birchington",
+   "lat": 51.376,
+   "lon": 1.305,
+   "region": "England",
+   "about": "A village on the Kent coast, known for smugglers’ caves.",
+   "named": [
+    "c021-p0006"
+   ],
+   "first": "c021-h"
+  },
+  {
+   "id": "minster",
+   "name": "Minster",
+   "lat": 51.331,
+   "lon": 1.316,
+   "region": "England",
+   "about": "A village on the Isle of Thanet with an old square church tower.",
+   "named": [
+    "c021-p0008"
+   ],
+   "first": "c021-p0006"
+  },
+  {
+   "id": "ashford",
+   "name": "Ashford",
+   "lat": 51.146,
+   "lon": 0.875,
+   "region": "England",
+   "about": "A posting town on the Dover road.",
+   "named": [
+    "c017-p0002",
+    "c020-p0048"
+   ],
+   "first": "c017-p0002"
+  },
+  {
+   "id": "maidstone",
+   "name": "Maidstone",
+   "lat": 51.272,
+   "lon": 0.529,
+   "region": "England",
+   "about": "The county town of Kent, a stop on the road.",
+   "named": [
+    "c017-p0002",
+    "c020-p0048"
+   ],
+   "first": "c017-p0002"
+  },
+  {
+   "id": "farningham",
+   "name": "Farningham",
+   "lat": 51.382,
+   "lon": 0.225,
+   "region": "England",
+   "about": "A village where travelers from London stopped for a meal.",
+   "named": [
+    "c020-p0055"
+   ],
+   "first": "c020-p0052"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "about": "Where the refugees settle and society gathers.",
+   "major": true,
+   "named": [
+    "c013-p0023",
+    "c015-p0001",
+    "c016-p0069",
+    "c017-p0015",
+    "c018-p0023",
+    "c019-p0008",
+    "c020-p0002"
+   ],
+   "first": "c013-p0023"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.457,
+   "lon": -0.303,
+   "region": "England",
+   "about": "The Blakeneys’ home on the Thames.",
+   "major": true,
+   "named": [
+    "c015-p0001",
+    "c019-p0007",
+    "c021-p0020",
+    "c028-p0018"
+   ],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "twickenham",
+   "name": "Twickenham",
+   "lat": 51.447,
+   "lon": -0.337,
+   "region": "England",
+   "about": "A riverside village next to Richmond.",
+   "named": [
+    "c019-p0024"
+   ],
+   "first": "c019-p0024"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.822,
+   "lon": -0.137,
+   "region": "England",
+   "about": "The Prince of Wales’s seaside resort.",
+   "named": [
+    "c019-p0015"
+   ],
+   "first": "c019-p0015"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "planchette"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "mention",
+   "place": "planchette"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "honore"
+  },
+  {
+   "at": "c005-p0004",
+   "kind": "mention",
+   "place": "honore"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "villedot"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "mention",
+   "place": "villedot"
+  },
+  {
+   "at": "c009-p0056",
+   "kind": "mention",
+   "place": "bordeaux"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "dover"
+  },
+  {
+   "at": "c013-p0026",
+   "kind": "mention",
+   "place": "dover"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "richmond"
+  },
+  {
+   "at": "c019-p0024",
+   "kind": "mention",
+   "place": "twickenham"
+  },
+  {
+   "at": "c020-p0052",
+   "kind": "scene",
+   "place": "farningham"
+  },
+  {
+   "at": "c020-p0052",
+   "kind": "route",
+   "route": [
+    "richmond",
+    "farningham",
+    "maidstone",
+    "ashford"
+   ],
+   "label": "The road toward Dover"
+  },
+  {
+   "at": "c020-p0055",
+   "kind": "mention",
+   "place": "farningham"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "birchington"
+  },
+  {
+   "at": "c021-p0006",
+   "kind": "route",
+   "route": [
+    "ashford",
+    "minster",
+    "birchington"
+   ],
+   "label": "To the coast by night"
+  },
+  {
+   "at": "c021-p0006",
+   "kind": "mention",
+   "place": "birchington"
+  },
+  {
+   "at": "c021-p0014",
+   "kind": "scene",
+   "place": "wimereux"
+  },
+  {
+   "at": "c021-p0014",
+   "kind": "route",
+   "route": [
+    "birchington",
+    "wimereux"
+   ],
+   "label": "Across the Channel"
+  },
+  {
+   "at": "c021-p0015",
+   "kind": "mention",
+   "place": "wimereux"
+  },
+  {
+   "at": "c021-p0020",
+   "kind": "route",
+   "route": [
+    "wimereux",
+    "paris"
+   ],
+   "label": "To Paris"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c025-p0012",
+   "kind": "mention",
+   "place": "nantes"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "villedot"
+  },
+  {
+   "at": "c031-p0011",
+   "kind": "mention",
+   "place": "conciergerie"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c034-p0007",
+   "kind": "scene",
+   "place": "planchette"
+  }
+ ]
+}

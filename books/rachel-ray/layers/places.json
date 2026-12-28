@@ -1,0 +1,521 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The invented town of Baslehurst and its neighborhood in Devon, with the real towns the story mentions.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bragg",
+ "trail": false,
+ "author": "Trollope",
+ "view": {
+  "center": [
+   -3.6,
+   50.55
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "bragg",
+   "name": "Bragg’s End",
+   "lat": 50.495,
+   "lon": -3.735,
+   "region": "Baslehurst",
+   "about": "The green where the Rays’ cottage faces the Sturts’ farm. Invented.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0009",
+    "c003-p0070",
+    "c005-p0003",
+    "c006-p0040",
+    "c007-p0002",
+    "c008-p0097",
+    "c009-p0002",
+    "c010-p0063",
+    "c011-p0028",
+    "c012-p0001",
+    "c013-p0001",
+    "c014-h",
+    "c015-p0001",
+    "c016-p0029",
+    "c017-p0005",
+    "c019-p0001",
+    "c020-p0061",
+    "c021-p0001",
+    "c023-p0001",
+    "c025-p0002",
+    "c026-p0063",
+    "c028-h",
+    "c030-p0018"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "cawston",
+   "name": "Cawston",
+   "lat": 50.51,
+   "lon": -3.73,
+   "region": "Baslehurst",
+   "about": "The Rays’ parish village, with Mr. Comfort’s church and rectory. Invented.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c001-p0009",
+    "c003-p0016",
+    "c004-p0048",
+    "c005-p0005",
+    "c006-p0033",
+    "c009-p0006",
+    "c011-p0089",
+    "c018-p0080",
+    "c026-p0013",
+    "c028-p0001",
+    "c030-p0038"
+   ],
+   "first": "c001-p0009"
+  },
+  {
+   "id": "baslehurst",
+   "name": "Baslehurst",
+   "lat": 50.48,
+   "lon": -3.75,
+   "region": "Baslehurst",
+   "about": "A small market town in Devon, with its brewery, inns, and churches. Invented.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0004",
+    "c002-p0001",
+    "c003-p0005",
+    "c004-p0047",
+    "c005-p0001",
+    "c006-p0003",
+    "c007-p0015",
+    "c008-p0091",
+    "c009-p0002",
+    "c010-p0003",
+    "c011-p0089",
+    "c012-p0021",
+    "c013-p0001",
+    "c014-p0001",
+    "c015-p0015",
+    "c016-p0001",
+    "c017-p0001",
+    "c018-p0018",
+    "c019-p0008",
+    "c020-p0010",
+    "c021-p0004",
+    "c022-p0002",
+    "c023-p0001",
+    "c024-h",
+    "c025-h",
+    "c026-p0006",
+    "c027-p0011",
+    "c028-p0018",
+    "c029-p0002",
+    "c030-p0001"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "brewery",
+   "name": "Bungall and Tappitt’s brewery",
+   "lat": 50.478,
+   "lon": -3.753,
+   "region": "Baslehurst",
+   "about": "The brewery and the house beside it, where the Tappitts live. Invented.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c020-p0026",
+    "c021-p0031",
+    "c027-p0082"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "dragon",
+   "name": "The Dragon",
+   "lat": 50.481,
+   "lon": -3.749,
+   "region": "Baslehurst",
+   "about": "A Baslehurst inn. Invented.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c011-p0026",
+    "c015-p0008",
+    "c017-p0001",
+    "c022-p0058",
+    "c024-p0001",
+    "c027-p0004"
+   ],
+   "first": "c011-p0026"
+  },
+  {
+   "id": "grange",
+   "name": "Cornbury Grange",
+   "lat": 50.42,
+   "lon": -3.78,
+   "region": "Baslehurst",
+   "about": "The Cornburys’ house, some miles out of town, near the river ravine called Cornbury Cleeves. Invented.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c005-p0040",
+    "c007-p0001",
+    "c017-p0027",
+    "c024-p0004",
+    "c026-h"
+   ],
+   "first": "c005-p0040"
+  },
+  {
+   "id": "exeter",
+   "name": "Exeter",
+   "lat": 50.7225,
+   "lon": -3.5297,
+   "region": "Devon",
+   "about": "The cathedral city where Mrs. Ray lived with her husband.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0003",
+    "c002-p0047",
+    "c003-p0003",
+    "c004-p0004",
+    "c006-p0027",
+    "c009-p0050",
+    "c016-p0039",
+    "c021-h",
+    "c022-p0005",
+    "c026-p0012",
+    "c028-p0094"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "torquay",
+   "name": "Torquay",
+   "lat": 50.4619,
+   "lon": -3.5253,
+   "region": "Devon",
+   "about": "A fashionable seaside town.",
+   "zoom": 7,
+   "named": [
+    "c001-p0018",
+    "c008-p0021",
+    "c022-p0051",
+    "c027-p0049",
+    "c029-p0076",
+    "c030-p0001"
+   ],
+   "first": "c001-p0018"
+  },
+  {
+   "id": "dawlish",
+   "name": "Dawlish",
+   "lat": 50.5808,
+   "lon": -3.465,
+   "region": "Devon",
+   "about": "A seaside town south of Exeter.",
+   "zoom": 7,
+   "named": [
+    "c003-p0008"
+   ],
+   "first": "c003-p0008"
+  },
+  {
+   "id": "totnes",
+   "name": "Totnes",
+   "lat": 50.432,
+   "lon": -3.684,
+   "region": "Devon",
+   "about": "A town on the River Dart.",
+   "zoom": 7,
+   "named": [
+    "c016-p0039",
+    "c022-p0017"
+   ],
+   "first": "c016-p0039"
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.371,
+   "lon": -4.143,
+   "region": "Devon",
+   "about": "The great naval port of the county.",
+   "zoom": 7,
+   "named": [
+    "c027-p0034"
+   ],
+   "first": "c027-p0034"
+  },
+  {
+   "id": "penzance",
+   "name": "Penzance",
+   "lat": 50.119,
+   "lon": -5.537,
+   "region": "Beyond",
+   "about": "A town near the far western tip of Cornwall.",
+   "zoom": 7,
+   "named": [
+    "c030-p0039"
+   ],
+   "first": "c030-p0039"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.515,
+   "lon": -0.116,
+   "region": "Beyond",
+   "about": "The capital, reached by train.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0008",
+    "c006-p0028",
+    "c008-p0128",
+    "c010-p0014",
+    "c013-p0002",
+    "c014-p0051",
+    "c015-p0001",
+    "c016-p0001",
+    "c017-p0023",
+    "c019-p0027",
+    "c020-p0033",
+    "c021-p0056",
+    "c023-p0019",
+    "c024-p0001",
+    "c025-p0009",
+    "c026-p0029",
+    "c027-p0075"
+   ],
+   "first": "c003-p0008"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "bragg"
+  },
+  {
+   "at": "c001-p0003",
+   "kind": "mention",
+   "place": "exeter"
+  },
+  {
+   "at": "c001-p0018",
+   "kind": "mention",
+   "place": "torquay"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "bragg"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "cawston"
+  },
+  {
+   "at": "c003-p0008",
+   "kind": "mention",
+   "place": "dawlish"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "bragg"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "bragg"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "brewery"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "brewery"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "brewery"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "baslehurst"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "brewery"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "bragg"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "bragg"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "brewery"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "bragg"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "bragg"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "bragg"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "brewery"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "baslehurst"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "bragg"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "bragg"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "exeter"
+  },
+  {
+   "at": "c021-p0001",
+   "kind": "route",
+   "route": [
+    "bragg",
+    "exeter"
+   ],
+   "label": "Mrs. Ray’s journey to Exeter"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "brewery"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "bragg"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "baslehurst"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "baslehurst"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "grange"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "brewery"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "bragg"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "bragg"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "cawston"
+  },
+  {
+   "at": "c030-p0039",
+   "kind": "mention",
+   "place": "penzance"
+  }
+ ]
+}

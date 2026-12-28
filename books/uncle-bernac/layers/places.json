@@ -1,0 +1,475 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Louis’s crossing and the stretch of French coast where the story happens.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; route lines are straight and do not follow the roads or the lugger’s track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "ashford",
+ "author": "Doyle",
+ "view": {
+  "center": [
+   1.35,
+   50.85
+  ],
+  "zoom": 6.3,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "ashford",
+   "name": "Ashford",
+   "lat": 51.146,
+   "lon": 0.872,
+   "region": "england",
+   "about": "The Kentish town where Louis lived in exile.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c006-p0038",
+    "c008-p0082",
+    "c009-p0003",
+    "c014-p0035",
+    "c016-p0022"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.127,
+   "lon": 1.313,
+   "region": "england",
+   "about": "The port from which the lugger sails.",
+   "named": [
+    "c001-p0017",
+    "c002-p0005",
+    "c004-p0055"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "england",
+   "about": "Where many French royalists live in exile, and the goal of the invasion.",
+   "named": [
+    "c004-p0060",
+    "c009-p0015",
+    "c010-p0083",
+    "c011-p0024",
+    "c012-p0041",
+    "c013-p0033"
+   ],
+   "first": "c004-p0060"
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.614,
+   "region": "coast",
+   "about": "The port above which Napoleon’s great camp is pitched. Louis later takes lodgings in the town.",
+   "major": true,
+   "named": [
+    "c001-p0003",
+    "c002-p0003",
+    "c008-p0064",
+    "c009-h",
+    "c010-p0001",
+    "c013-p0026",
+    "c015-p0001",
+    "c016-p0002",
+    "c017-p0056"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "etaples",
+   "name": "Étaples",
+   "lat": 50.516,
+   "lon": 1.639,
+   "region": "coast",
+   "about": "The harbor from which the de Lavals fled.",
+   "named": [
+    "c001-p0022",
+    "c002-p0003",
+    "c009-p0002"
+   ],
+   "first": "c001-p0017"
+  },
+  {
+   "id": "ambleteuse",
+   "name": "Ambleteuse",
+   "lat": 50.809,
+   "lon": 1.605,
+   "region": "coast",
+   "about": "A village north of Boulogne that gives its name to part of the camp.",
+   "named": [
+    "c001-p0018",
+    "c009-p0002",
+    "c010-p0001",
+    "c013-p0059"
+   ],
+   "first": "c001-p0018"
+  },
+  {
+   "id": "wimereux",
+   "name": "Wimereux",
+   "lat": 50.768,
+   "lon": 1.612,
+   "region": "coast",
+   "about": "Another section of the camp, just north of Boulogne.",
+   "named": [
+    "c010-p0001"
+   ],
+   "first": "c010-p0001"
+  },
+  {
+   "id": "marsh",
+   "name": "The salt-marsh",
+   "lat": 50.6,
+   "lon": 1.6,
+   "region": "coast",
+   "about": "A tidal marsh between Étaples and Boulogne, where Louis loses his way.",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c002-p0006",
+    "c003-p0015",
+    "c004-p0013",
+    "c006-p0001",
+    "c009-p0002",
+    "c015-p0017",
+    "c016-p0058"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "grosbois",
+   "name": "Castle Grosbois",
+   "lat": 50.63,
+   "lon": 1.67,
+   "region": "coast",
+   "about": "The ancestral home of the de Lavals, now held by Bernac. Its place on the map is a guess from the story.",
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c007-h",
+    "c008-p0028",
+    "c009-p0001",
+    "c010-p0023",
+    "c012-p0121",
+    "c013-p0016",
+    "c015-p0012",
+    "c016-h",
+    "c017-p0055"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "pont",
+   "name": "Pont de Briques",
+   "lat": 50.682,
+   "lon": 1.629,
+   "region": "coast",
+   "about": "A village inland from Boulogne where the Emperor sleeps and the Empress holds court.",
+   "named": [
+    "c009-p0040",
+    "c010-p0003",
+    "c012-p0117",
+    "c013-p0028",
+    "c014-p0002",
+    "c015-p0001",
+    "c017-p0001"
+   ],
+   "first": "c009-p0040"
+  },
+  {
+   "id": "dunkirk",
+   "name": "Dunkirk",
+   "lat": 51.035,
+   "lon": 2.377,
+   "region": "coast",
+   "about": "The northern end of the line of invasion armies.",
+   "named": [
+    "c009-p0040"
+   ],
+   "first": "c009-p0040"
+  },
+  {
+   "id": "ostend",
+   "name": "Ostend",
+   "lat": 51.23,
+   "lon": 2.92,
+   "region": "coast",
+   "about": "Another point on the guarded coast.",
+   "named": [
+    "c001-p0044",
+    "c012-p0022"
+   ],
+   "first": "c001-p0044"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "france",
+   "about": "The capital, seat of the government and the Tuileries palace.",
+   "named": [
+    "c008-p0040",
+    "c010-p0001",
+    "c012-p0035",
+    "c013-p0033",
+    "c015-p0008"
+   ],
+   "first": "c008-p0040"
+  },
+  {
+   "id": "amiens",
+   "name": "Amiens",
+   "lat": 49.894,
+   "lon": 2.296,
+   "region": "france",
+   "about": "A city inland from the coast, also remembered for the peace treaty of 1802.",
+   "named": [
+    "c015-p0057",
+    "c016-p0091"
+   ],
+   "first": "c015-p0057"
+  },
+  {
+   "id": "quiberon",
+   "name": "Quiberon",
+   "lat": 47.484,
+   "lon": -3.119,
+   "region": "france",
+   "about": "Scene of the failed royalist landing of 1795, where Louis’s father fought.",
+   "named": [
+    "c001-p0010",
+    "c008-p0014"
+   ],
+   "first": "c001-p0010"
+  },
+  {
+   "id": "brest",
+   "name": "Brest",
+   "lat": 48.39,
+   "lon": -4.486,
+   "region": "france",
+   "about": "A great naval base in Brittany.",
+   "named": [
+    "c012-p0019",
+    "c013-p0052"
+   ],
+   "first": "c012-p0019"
+  },
+  {
+   "id": "toulon",
+   "name": "Toulon",
+   "lat": 43.125,
+   "lon": 5.93,
+   "region": "france",
+   "about": "The southern port where Napoleon first made his name in 1793.",
+   "named": [
+    "c015-p0111"
+   ],
+   "first": "c015-p0111"
+  },
+  {
+   "id": "brienne",
+   "name": "Brienne",
+   "lat": 48.393,
+   "lon": 4.527,
+   "region": "france",
+   "about": "Site of the military school Napoleon attended as a boy.",
+   "named": [
+    "c011-p0035"
+   ],
+   "first": "c011-p0035"
+  },
+  {
+   "id": "marengo",
+   "name": "Marengo",
+   "lat": 44.888,
+   "lon": 8.678,
+   "region": "abroad",
+   "about": "The Italian battlefield of June 1800, often recalled by the soldiers.",
+   "named": [
+    "c009-p0032",
+    "c011-p0011",
+    "c012-p0017",
+    "c015-p0052"
+   ],
+   "first": "c009-p0032"
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.464,
+   "lon": 9.19,
+   "region": "abroad",
+   "about": "Named in the Emperor’s memory of his first Italian campaign.",
+   "named": [
+    "c012-p0108"
+   ],
+   "first": "c012-p0108"
+  },
+  {
+   "id": "acre",
+   "name": "Acre",
+   "lat": 32.927,
+   "lon": 35.076,
+   "region": "abroad",
+   "about": "Besieged by Bonaparte without success in 1799.",
+   "named": [
+    "c010-p0037",
+    "c013-p0037"
+   ],
+   "first": "c010-p0037"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "abroad",
+   "about": "Bonaparte’s headquarters during the Egyptian expedition.",
+   "named": [
+    "c011-p0027"
+   ],
+   "first": "c011-p0027"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0001",
+   "kind": "scene",
+   "place": "dover"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "ashford"
+  },
+  {
+   "at": "c001-p0017",
+   "kind": "route",
+   "route": [
+    "dover",
+    "etaples"
+   ],
+   "label": "Across the Channel by lugger"
+  },
+  {
+   "at": "c001-p0056",
+   "kind": "scene",
+   "place": "etaples"
+  },
+  {
+   "at": "c002-p0006",
+   "kind": "scene",
+   "place": "marsh"
+  },
+  {
+   "at": "c006-p0018",
+   "kind": "route",
+   "route": [
+    "marsh",
+    "grosbois"
+   ],
+   "label": "Over the downs by night"
+  },
+  {
+   "at": "c007-p0014",
+   "kind": "scene",
+   "place": "grosbois"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "route",
+   "route": [
+    "grosbois",
+    "boulogne"
+   ],
+   "label": "Under hussar escort to the camp"
+  },
+  {
+   "at": "c009-p0048",
+   "kind": "scene",
+   "place": "boulogne"
+  },
+  {
+   "at": "c013-p0026",
+   "kind": "scene",
+   "place": "boulogne"
+  },
+  {
+   "at": "c014-p0054",
+   "kind": "route",
+   "route": [
+    "boulogne",
+    "pont"
+   ],
+   "label": "In the Empress’s carriage"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "scene",
+   "place": "pont"
+  },
+  {
+   "at": "c016-p0002",
+   "kind": "scene",
+   "place": "boulogne"
+  },
+  {
+   "at": "c016-p0023",
+   "kind": "scene",
+   "place": "grosbois"
+  },
+  {
+   "at": "c016-p0023",
+   "kind": "route",
+   "route": [
+    "boulogne",
+    "grosbois"
+   ],
+   "label": "The ride to the Red Mill and Grosbois"
+  },
+  {
+   "at": "c017-p0006",
+   "kind": "scene",
+   "place": "pont"
+  }
+ ]
+}

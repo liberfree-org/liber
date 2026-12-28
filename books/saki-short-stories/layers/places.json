@@ -1,0 +1,502 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Real places the stories name, from London parks to Yarkand.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; approximate places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "hydepark",
+ "trail": false,
+ "author": "Saki",
+ "view": {
+  "center": [
+   10,
+   48
+  ],
+  "zoom": 3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "hydepark",
+   "name": "Hyde Park",
+   "lat": 51.5073,
+   "lon": -0.1657,
+   "region": "London",
+   "about": "The park where benches are good places for meeting strangers, in “Dusk” and “The Romancers.”",
+   "major": true,
+   "zoom": 14,
+   "named": [
+    "c031-p0005",
+    "c079-p0001",
+    "c091-p0002",
+    "c105-p0021"
+   ],
+   "first": "c031-p0005"
+  },
+  {
+   "id": "kensington-gardens",
+   "name": "Kensington Gardens",
+   "lat": 51.5067,
+   "lon": -0.18,
+   "region": "London",
+   "about": "Ella waits here for Bertie in “Shock Tactics.”",
+   "zoom": 14,
+   "named": [
+    "c089-p0001"
+   ],
+   "first": "c089-p0001"
+  },
+  {
+   "id": "stjames",
+   "name": "St. James’s Park",
+   "lat": 51.5025,
+   "lon": -0.1337,
+   "region": "London",
+   "about": "Where a young duke begins replacing ministers in “Ministers of Grace.”",
+   "zoom": 15,
+   "named": [
+    "c036-p0008",
+    "c046-p0002",
+    "c137-p0003"
+   ],
+   "first": "c036-p0008"
+  },
+  {
+   "id": "curzon",
+   "name": "Curzon Street",
+   "lat": 51.5068,
+   "lon": -0.149,
+   "region": "London",
+   "about": "Mrs. Packletide’s London house.",
+   "zoom": 15,
+   "named": [
+    "c051-p0001"
+   ],
+   "first": "c051-p0001"
+  },
+  {
+   "id": "soho",
+   "name": "Soho",
+   "lat": 51.5137,
+   "lon": -0.1337,
+   "region": "London",
+   "about": "Home of the would-be Bohemian restaurant in “On Approval.”",
+   "zoom": 15,
+   "named": [
+    "c124-p0001"
+   ],
+   "first": "c124-p0001"
+  },
+  {
+   "id": "templecombe",
+   "name": "Templecombe",
+   "lat": 50.999,
+   "lon": -2.413,
+   "region": "Britain",
+   "about": "The station ahead in “The Storyteller.”",
+   "named": [
+    "c110-p0001"
+   ],
+   "first": "c110-p0001"
+  },
+  {
+   "id": "tiverton",
+   "name": "Tiverton",
+   "lat": 50.902,
+   "lon": -3.489,
+   "region": "Britain",
+   "about": "The nearest election town in old Martha’s memory, in “The Cobweb.”",
+   "named": [
+    "c070-p0003"
+   ],
+   "first": "c070-p0003"
+  },
+  {
+   "id": "dorking",
+   "name": "Dorking",
+   "lat": 51.232,
+   "lon": -0.332,
+   "region": "Britain",
+   "about": "A town in Surrey, south of London.",
+   "named": [
+    "c051-p0021",
+    "c119-p0001"
+   ],
+   "first": "c051-p0021"
+  },
+  {
+   "id": "leighton",
+   "name": "Leighton Buzzard",
+   "lat": 51.916,
+   "lon": -0.66,
+   "region": "Britain",
+   "about": "Where Mr. Brope comes from.",
+   "named": [
+    "c061-p0003"
+   ],
+   "first": "c061-p0003"
+  },
+  {
+   "id": "blackpool",
+   "name": "Blackpool",
+   "lat": 53.815,
+   "lon": -3.05,
+   "region": "Britain",
+   "about": "Seaside resort where Septimus Brope’s songs are sung.",
+   "named": [
+    "c061-p0080"
+   ],
+   "first": "c061-p0080"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "about": "Where Laploshka and his two francs begin.",
+   "named": [
+    "c005-p0008",
+    "c014-p0003",
+    "c015-p0006",
+    "c021-p0010",
+    "c027-p0009",
+    "c038-p0009",
+    "c040-p0009",
+    "c067-p0031",
+    "c080-p0007",
+    "c085-p0003",
+    "c101-p0014",
+    "c117-p0036",
+    "c124-p0003",
+    "c132-p0008",
+    "c134-p0016",
+    "c138-p0004"
+   ],
+   "first": "c005-p0008"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.373,
+   "region": "Europe",
+   "about": "A city in “The Soul of Laploshka,” and where John James Abbleway is posted in “The Name-Day.”",
+   "named": [
+    "c027-p0012",
+    "c052-p0008",
+    "c064-p0001",
+    "c092-p0015",
+    "c119-p0001",
+    "c129-p0001"
+   ],
+   "first": "c027-p0012"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.44,
+   "lon": 12.33,
+   "region": "Europe",
+   "about": "Miss Penning writes to Abbleway from here.",
+   "named": [
+    "c004-p0008",
+    "c119-p0002",
+    "c126-p0013",
+    "c139-p0023"
+   ],
+   "first": "c004-p0008"
+  },
+  {
+   "id": "fiume",
+   "name": "Fiume (Rijeka)",
+   "lat": 45.327,
+   "lon": 14.442,
+   "region": "Europe",
+   "about": "The Adriatic port Abbleway sets out for in “The Name-Day.”",
+   "named": [
+    "c119-p0002"
+   ],
+   "first": "c119-p0002"
+  },
+  {
+   "id": "carpathians",
+   "name": "The Carpathians",
+   "lat": 48.5,
+   "lon": 24.0,
+   "region": "Europe",
+   "about": "Forest country of “The Interlopers,” somewhere on the eastern spurs.",
+   "approx": true,
+   "named": [
+    "c074-p0001"
+   ],
+   "first": "c074-p0001"
+  },
+  {
+   "id": "stolpmunde",
+   "name": "Stolpmünde (Ustka)",
+   "lat": 54.58,
+   "lon": 16.86,
+   "region": "Europe",
+   "about": "The Pomeranian port for the artist’s voyage in “On Approval.”",
+   "named": [
+    "c124-p0004"
+   ],
+   "first": "c124-p0004"
+  },
+  {
+   "id": "davos",
+   "name": "Davos",
+   "lat": 46.8,
+   "lon": 9.84,
+   "region": "Europe",
+   "about": "Where Suzanne is going for the winter.",
+   "named": [
+    "c112-p0008"
+   ],
+   "first": "c112-p0008"
+  },
+  {
+   "id": "dresden",
+   "name": "Dresden",
+   "lat": 51.05,
+   "lon": 13.74,
+   "region": "Europe",
+   "about": "Its zoo is mentioned in “Tobermory.”",
+   "named": [
+    "c035-p0060",
+    "c071-p0030"
+   ],
+   "first": "c035-p0060"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "Far",
+   "about": "A winter destination that turns up in “Laura” and “The Seven Cream Jugs.”",
+   "named": [
+    "c015-p0005",
+    "c036-p0006",
+    "c042-p0014",
+    "c071-p0030",
+    "c086-p0056"
+   ],
+   "first": "c015-p0005"
+  },
+  {
+   "id": "perm",
+   "name": "Perm",
+   "lat": 58.01,
+   "lon": 56.25,
+   "region": "Far",
+   "about": "Near where a railway strike strands Leonard Bilsiter in “The She-Wolf.”",
+   "named": [
+    "c087-p0002"
+   ],
+   "first": "c087-p0002"
+  },
+  {
+   "id": "baku",
+   "name": "Baku",
+   "lat": 40.41,
+   "lon": 49.87,
+   "region": "Far",
+   "about": "On the newspaper staff’s road east in “The Yarkand Manner.”",
+   "named": [
+    "c031-p0009",
+    "c085-p0005"
+   ],
+   "first": "c031-p0009"
+  },
+  {
+   "id": "khokand",
+   "name": "Khokand (Kokand)",
+   "lat": 40.53,
+   "lon": 70.94,
+   "region": "Far",
+   "about": "The postmark on a letter in “The Yarkand Manner.”",
+   "named": [
+    "c085-p0011"
+   ],
+   "first": "c085-p0011"
+  },
+  {
+   "id": "yarkand",
+   "name": "Yarkand",
+   "lat": 38.42,
+   "lon": 77.25,
+   "region": "Far",
+   "about": "The city in Eastern Turkestan where the newspaper moves its offices.",
+   "named": [
+    "c085-h"
+   ],
+   "first": "c085-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c027-p0004",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c027-p0012",
+   "kind": "scene",
+   "place": "vienna"
+  },
+  {
+   "at": "c035-p0060",
+   "kind": "mention",
+   "place": "dresden"
+  },
+  {
+   "at": "c046-p0002",
+   "kind": "scene",
+   "place": "stjames"
+  },
+  {
+   "at": "c051-p0001",
+   "kind": "mention",
+   "place": "curzon"
+  },
+  {
+   "at": "c051-p0021",
+   "kind": "mention",
+   "place": "dorking"
+  },
+  {
+   "at": "c061-p0003",
+   "kind": "mention",
+   "place": "leighton"
+  },
+  {
+   "at": "c061-p0092",
+   "kind": "mention",
+   "place": "blackpool"
+  },
+  {
+   "at": "c070-p0003",
+   "kind": "mention",
+   "place": "tiverton"
+  },
+  {
+   "at": "c074-p0001",
+   "kind": "scene",
+   "place": "carpathians"
+  },
+  {
+   "at": "c079-p0001",
+   "kind": "scene",
+   "place": "hydepark"
+  },
+  {
+   "at": "c085-p0005",
+   "kind": "mention",
+   "place": "baku"
+  },
+  {
+   "at": "c085-p0005",
+   "kind": "mention",
+   "place": "yarkand"
+  },
+  {
+   "at": "c085-p0011",
+   "kind": "mention",
+   "place": "khokand"
+  },
+  {
+   "at": "c086-p0056",
+   "kind": "scene",
+   "place": "cairo"
+  },
+  {
+   "at": "c087-p0002",
+   "kind": "scene",
+   "place": "perm"
+  },
+  {
+   "at": "c089-p0001",
+   "kind": "scene",
+   "place": "kensington-gardens"
+  },
+  {
+   "at": "c091-p0002",
+   "kind": "scene",
+   "place": "hydepark"
+  },
+  {
+   "at": "c110-p0062",
+   "kind": "scene",
+   "place": "templecombe"
+  },
+  {
+   "at": "c112-p0008",
+   "kind": "mention",
+   "place": "davos"
+  },
+  {
+   "at": "c119-p0002",
+   "kind": "mention",
+   "place": "venice"
+  },
+  {
+   "at": "c119-p0002",
+   "kind": "mention",
+   "place": "fiume"
+  },
+  {
+   "at": "c119-p0003",
+   "kind": "scene",
+   "place": "vienna"
+  },
+  {
+   "at": "c124-p0001",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c124-p0004",
+   "kind": "mention",
+   "place": "stolpmunde"
+  }
+ ]
+}

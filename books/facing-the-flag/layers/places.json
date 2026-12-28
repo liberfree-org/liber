@@ -1,0 +1,415 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Carolina coast to Bermuda.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join places in order and do not show actual tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "new-bern",
+ "author": "Verne",
+ "view": {
+  "world": true,
+  "center": [
+   -71,
+   35
+  ],
+  "zoom": 4,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "new-bern",
+   "name": "New Bern",
+   "lat": 35.108,
+   "lon": -77.044,
+   "region": "North Carolina and Virginia",
+   "about": "The river port where the Ebba anchors.",
+   "major": true,
+   "named": [
+    "c001-p0005",
+    "c002-p0008",
+    "c003-p0035",
+    "c004-p0001",
+    "c013-p0022"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "healthful",
+   "name": "Healthful House",
+   "lat": 35.085,
+   "lon": -77.005,
+   "region": "North Carolina and Virginia",
+   "about": "The sanitarium by the Neuse. It is invented, and its position here is a guess.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-p0007",
+    "c003-p0001",
+    "c004-p0013",
+    "c005-p0006",
+    "c006-p0036",
+    "c007-p0001",
+    "c008-p0068",
+    "c009-p0009",
+    "c010-p0001",
+    "c011-p0002",
+    "c012-p0024",
+    "c013-p0022",
+    "c014-p0006",
+    "c015-p0049",
+    "c016-p0023"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "pamlico",
+   "name": "Pamlico Sound",
+   "lat": 35.35,
+   "lon": -75.95,
+   "region": "North Carolina and Virginia",
+   "about": "The broad water between the mainland and the Outer Banks.",
+   "named": [
+    "c001-p0005",
+    "c002-p0008",
+    "c003-p0101",
+    "c004-p0005",
+    "c005-p0020",
+    "c007-p0066",
+    "c008-p0001"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "ocracoke",
+   "name": "Ocracoke Inlet",
+   "lat": 35.066,
+   "lon": -76.02,
+   "region": "North Carolina and Virginia",
+   "about": "The pass to the sea nearest the Ebba.",
+   "named": [
+    "c004-p0030",
+    "c005-p0052"
+   ],
+   "first": "c004-p0026"
+  },
+  {
+   "id": "hatteras",
+   "name": "Cape Hatteras",
+   "lat": 35.251,
+   "lon": -75.529,
+   "region": "North Carolina and Virginia",
+   "about": "The great cape of the Outer Banks.",
+   "named": [
+    "c004-p0028",
+    "c005-p0052"
+   ],
+   "first": "c004-p0028"
+  },
+  {
+   "id": "raleigh",
+   "name": "Raleigh",
+   "lat": 35.78,
+   "lon": -78.639,
+   "region": "North Carolina and Virginia",
+   "about": "The state capital.",
+   "named": [
+    "c001-p0006",
+    "c004-p0015"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "chesapeake",
+   "name": "Mouth of the Chesapeake",
+   "lat": 37.0,
+   "lon": -75.98,
+   "region": "North Carolina and Virginia",
+   "about": "The entrance to Chesapeake Bay, in Virginia.",
+   "named": [
+    "c018-p0006"
+   ],
+   "first": "c018-p0006"
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.895,
+   "lon": -77.037,
+   "region": "The United States",
+   "about": "The federal capital, where Roch approaches the Navy.",
+   "named": [
+    "c001-p0006"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "new-jersey",
+   "name": "New Jersey",
+   "lat": 40.2,
+   "lon": -74.6,
+   "region": "The United States",
+   "about": "Simon Hart worked at a chemical works here.",
+   "approx": true,
+   "named": [
+    "c001-p0041",
+    "c008-p0024",
+    "c012-p0024"
+   ],
+   "first": "c001-p0041"
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.953,
+   "lon": -75.165,
+   "region": "The United States",
+   "about": "Home of the Cramp shipyard.",
+   "named": [
+    "c010-p0062"
+   ],
+   "first": "c010-p0062"
+  },
+  {
+   "id": "charleston",
+   "name": "Charleston",
+   "lat": 32.72,
+   "lon": -79.8,
+   "region": "The United States",
+   "about": "A South Carolina port; a public sea trial is held off it.",
+   "named": [
+    "c002-p0008",
+    "c010-p0066",
+    "c013-p0027"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "back-cup",
+   "name": "Back Cup",
+   "lat": 32.3,
+   "lon": -64.93,
+   "region": "Bermuda",
+   "about": "A cup-shaped islet at the western end of the Bermudas. As the book describes it, it is invented; the position is approximate.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c008-h",
+    "c009-h",
+    "c010-p0025",
+    "c011-h",
+    "c012-p0006",
+    "c013-p0001",
+    "c014-p0009",
+    "c015-p0042",
+    "c016-p0002",
+    "c017-p0001",
+    "c018-p0005"
+   ],
+   "first": "c008-h"
+  },
+  {
+   "id": "hamilton",
+   "name": "Hamilton",
+   "lat": 32.294,
+   "lon": -64.783,
+   "region": "Bermuda",
+   "about": "Town on the main island of Bermuda.",
+   "named": [
+    "c008-p0019",
+    "c012-p0067",
+    "c014-p0034"
+   ],
+   "first": "c008-p0019"
+  },
+  {
+   "id": "st-george",
+   "name": "St. George",
+   "lat": 32.381,
+   "lon": -64.678,
+   "region": "Bermuda",
+   "about": "Old port town at the eastern end of Bermuda.",
+   "major": true,
+   "named": [
+    "c008-p0019",
+    "c012-p0067",
+    "c014-p0034",
+    "c015-p0086",
+    "c018-p0002"
+   ],
+   "first": "c008-p0019"
+  },
+  {
+   "id": "gothenburg",
+   "name": "Gothenburg",
+   "lat": 57.708,
+   "lon": 11.97,
+   "region": "Farther afield",
+   "about": "Swedish shipbuilding port where the Ebba is built.",
+   "named": [
+    "c010-p0062"
+   ],
+   "first": "c010-p0062"
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.815,
+   "lon": 144.963,
+   "region": "Farther afield",
+   "about": "Port of the colony of Victoria, in Australia.",
+   "named": [
+    "c010-p0053"
+   ],
+   "first": "c010-p0053"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "healthful"
+  },
+  {
+   "at": "c001-p0005",
+   "kind": "mention",
+   "place": "new-bern"
+  },
+  {
+   "at": "c001-p0017",
+   "kind": "mention",
+   "place": "washington"
+  },
+  {
+   "at": "c001-p0041",
+   "kind": "mention",
+   "place": "new-jersey"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "healthful"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "new-bern"
+  },
+  {
+   "at": "c004-p0026",
+   "kind": "route",
+   "route": [
+    "new-bern",
+    "ocracoke"
+   ],
+   "label": "The Ebba leaves the Neuse and crosses Pamlico Sound"
+  },
+  {
+   "at": "c004-p0030",
+   "kind": "mention",
+   "place": "ocracoke"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "pamlico"
+  },
+  {
+   "at": "c008-p0012",
+   "kind": "route",
+   "route": [
+    "ocracoke",
+    "back-cup"
+   ],
+   "label": "Across the Atlantic to Back Cup"
+  },
+  {
+   "at": "c008-p0031",
+   "kind": "mention",
+   "place": "st-george"
+  },
+  {
+   "at": "c008-p0033",
+   "kind": "mention",
+   "place": "back-cup"
+  },
+  {
+   "at": "c008-p0075",
+   "kind": "scene",
+   "place": "back-cup"
+  },
+  {
+   "at": "c010-p0053",
+   "kind": "mention",
+   "place": "melbourne"
+  },
+  {
+   "at": "c010-p0062",
+   "kind": "mention",
+   "place": "gothenburg"
+  },
+  {
+   "at": "c010-p0062",
+   "kind": "mention",
+   "place": "philadelphia"
+  },
+  {
+   "at": "c010-p0066",
+   "kind": "mention",
+   "place": "charleston"
+  },
+  {
+   "at": "c013-p0016",
+   "kind": "mention",
+   "place": "back-cup"
+  },
+  {
+   "at": "c014-p0055",
+   "kind": "mention",
+   "place": "st-george"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "back-cup"
+  },
+  {
+   "at": "c018-p0006",
+   "kind": "route",
+   "route": [
+    "chesapeake",
+    "back-cup"
+   ],
+   "label": "The squadron sails from Virginia"
+  },
+  {
+   "at": "c018-p0006",
+   "kind": "mention",
+   "place": "chesapeake"
+  }
+ ]
+}
