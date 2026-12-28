@@ -1,0 +1,369 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Places named",
+ "description": "Lemnos, Troy, Philoctetes’ home by Mount Oeta, and the other places the play names.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. The action stays on Lemnos; uncertain spots are marked approximate. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "lemnos",
+ "author": "Sophocles",
+ "view": {
+  "center": [
+   24.4,
+   39.1
+  ],
+  "zoom": 6,
+  "minZoom": 3.2,
+  "maxBounds": [
+   [
+    -6.95,
+    29.75
+   ],
+   [
+    37.85,
+    46.6
+   ]
+  ],
+  "placeZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/homer-vector.pmtiles",
+  "note": "Self-hosted tiles of the coast about 1200 BCE, cut by tools/homer/map from OpenStreetMap land, rivers, and lakes. Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "lemnos",
+   "name": "Lemnos",
+   "lat": 39.92,
+   "lon": 25.25,
+   "region": "Lemnos and the voyage to Troy",
+   "about": "A volcanic island in the northern Aegean, where the whole play takes place. In Sophocles’ telling Philoctetes is alone there.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0013",
+    "c003-p0002"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "hermaeum",
+   "name": "Mount Hermaeum",
+   "lat": 39.98,
+   "lon": 25.4,
+   "region": "Lemnos and the voyage to Troy",
+   "about": "A height on Lemnos that echoes Philoctetes’ cries.",
+   "approx": true,
+   "named": [
+    "c003-p0456"
+   ],
+   "first": "c003-p0456"
+  },
+  {
+   "id": "chryse",
+   "name": "Chryse",
+   "lat": 39.87,
+   "lon": 25.55,
+   "region": "Lemnos and the voyage to Troy",
+   "about": "A small island near Lemnos with the shrine where Philoctetes was bitten. It was later said to have sunk, so its position is a guess.",
+   "approx": true,
+   "named": [
+    "c003-p0083"
+   ],
+   "first": "c003-p0083"
+  },
+  {
+   "id": "troy",
+   "name": "Troy (Ilium)",
+   "lat": 39.957,
+   "lon": 26.239,
+   "region": "Lemnos and the voyage to Troy",
+   "about": "The city the Greeks have besieged for ten years, in what is now northwestern Turkey.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c003-p0018"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "sigeum",
+   "name": "Sigeum",
+   "lat": 39.99,
+   "lon": 26.17,
+   "region": "Lemnos and the voyage to Troy",
+   "about": "The headland near Troy where Neoptolemus says he landed.",
+   "approx": true,
+   "named": [
+    "c003-p0096"
+   ],
+   "first": "c003-p0096"
+  },
+  {
+   "id": "oeta",
+   "name": "Mount Oeta",
+   "lat": 38.82,
+   "lon": 22.28,
+   "region": "Philoctetes’ home",
+   "about": "The mountain above Philoctetes’ home, where Heracles’ pyre burned.",
+   "major": true,
+   "named": [
+    "c003-p0119"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "spercheius",
+   "name": "River Spercheius",
+   "lat": 38.87,
+   "lon": 22.45,
+   "region": "Philoctetes’ home",
+   "about": "The river of Philoctetes’ home country.",
+   "named": [
+    "c003-p0119"
+   ],
+   "first": "c003-p0119"
+  },
+  {
+   "id": "trachis",
+   "name": "Trachis",
+   "lat": 38.8,
+   "lon": 22.46,
+   "region": "Philoctetes’ home",
+   "about": "A town below Mount Oeta, guarding the passes into the district of Malis.",
+   "approx": true,
+   "named": [
+    "c003-p0119"
+   ],
+   "first": "c003-p0119"
+  },
+  {
+   "id": "euboea",
+   "name": "Euboea",
+   "lat": 38.6,
+   "lon": 23.8,
+   "region": "Philoctetes’ home",
+   "about": "The long island from which Philoctetes could cross to his home.",
+   "named": [
+    "c003-p0119"
+   ],
+   "first": "c003-p0119"
+  },
+  {
+   "id": "scyros",
+   "name": "Scyros",
+   "lat": 38.88,
+   "lon": 24.56,
+   "region": "Elsewhere in the story",
+   "about": "Neoptolemus’ island home, in the middle of the Aegean.",
+   "major": true,
+   "named": [
+    "c002-p0012",
+    "c003-p0045"
+   ],
+   "first": "c002-p0012"
+  },
+  {
+   "id": "peparethus",
+   "name": "Peparethus",
+   "lat": 39.12,
+   "lon": 23.72,
+   "region": "Elsewhere in the story",
+   "about": "An island known for wine, now Skopelos.",
+   "named": [
+    "c003-p0128"
+   ],
+   "first": "c003-p0128"
+  },
+  {
+   "id": "mycenae",
+   "name": "Mycenae",
+   "lat": 37.731,
+   "lon": 22.756,
+   "region": "Elsewhere in the story",
+   "about": "Agamemnon’s city.",
+   "named": [
+    "c003-p0088"
+   ],
+   "first": "c003-p0088"
+  },
+  {
+   "id": "sparta",
+   "name": "Sparta",
+   "lat": 37.075,
+   "lon": 22.43,
+   "region": "Elsewhere in the story",
+   "about": "Menelaus’ city.",
+   "named": [
+    "c003-p0088"
+   ],
+   "first": "c003-p0088"
+  },
+  {
+   "id": "pylos",
+   "name": "Pylos",
+   "lat": 36.95,
+   "lon": 21.7,
+   "region": "Elsewhere in the story",
+   "about": "Nestor’s kingdom in the southwest of the Peloponnese.",
+   "approx": true,
+   "named": [
+    "c003-p0105"
+   ],
+   "first": "c003-p0105"
+  },
+  {
+   "id": "pactolus",
+   "name": "River Pactolus",
+   "lat": 38.48,
+   "lon": 28.04,
+   "region": "Elsewhere in the story",
+   "about": "A gold-bearing river in Lydia, named in the song to Mother Earth.",
+   "named": [
+    "c003-p0098"
+   ],
+   "first": "c003-p0098"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "lemnos"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "mention",
+   "place": "lemnos"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "mention",
+   "place": "oeta"
+  },
+  {
+   "at": "c003-p0074",
+   "kind": "mention",
+   "place": "scyros"
+  },
+  {
+   "at": "c003-p0076",
+   "kind": "mention",
+   "place": "troy"
+  },
+  {
+   "at": "c003-p0083",
+   "kind": "route",
+   "route": [
+    "chryse",
+    "lemnos"
+   ],
+   "label": "The Greek fleet comes to Lemnos, ten years ago"
+  },
+  {
+   "at": "c003-p0083",
+   "kind": "mention",
+   "place": "chryse"
+  },
+  {
+   "at": "c003-p0088",
+   "kind": "mention",
+   "place": "mycenae"
+  },
+  {
+   "at": "c003-p0088",
+   "kind": "mention",
+   "place": "sparta"
+  },
+  {
+   "at": "c003-p0096",
+   "kind": "route",
+   "route": [
+    "scyros",
+    "sigeum"
+   ],
+   "label": "Neoptolemus sails to Troy"
+  },
+  {
+   "at": "c003-p0096",
+   "kind": "mention",
+   "place": "sigeum"
+  },
+  {
+   "at": "c003-p0098",
+   "kind": "mention",
+   "place": "pactolus"
+  },
+  {
+   "at": "c003-p0105",
+   "kind": "mention",
+   "place": "pylos"
+  },
+  {
+   "at": "c003-p0119",
+   "kind": "mention",
+   "place": "euboea"
+  },
+  {
+   "at": "c003-p0119",
+   "kind": "mention",
+   "place": "trachis"
+  },
+  {
+   "at": "c003-p0119",
+   "kind": "mention",
+   "place": "spercheius"
+  },
+  {
+   "at": "c003-p0128",
+   "kind": "route",
+   "route": [
+    "troy",
+    "peparethus"
+   ],
+   "label": "The course the merchant says he is sailing"
+  },
+  {
+   "at": "c003-p0128",
+   "kind": "mention",
+   "place": "peparethus"
+  },
+  {
+   "at": "c003-p0181",
+   "kind": "mention",
+   "place": "oeta"
+  },
+  {
+   "at": "c003-p0452",
+   "kind": "route",
+   "route": [
+    "lemnos",
+    "troy"
+   ],
+   "label": "The voyage Heracles commands"
+  },
+  {
+   "at": "c003-p0456",
+   "kind": "mention",
+   "place": "hermaeum"
+  }
+ ]
+}

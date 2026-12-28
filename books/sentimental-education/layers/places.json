@@ -1,0 +1,721 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Frederick’s Paris street by street, the Seine road to Nogent, and the forest of Fontainebleau. Choose Today on the map to see the modern streets.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain ones are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "quai-bernard",
+ "trail": false,
+ "author": "Flaubert",
+ "view": {
+  "center": [
+   2.335,
+   48.862
+  ],
+  "zoom": 12,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 12,
+  "overviewZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "quai-bernard",
+   "name": "Quai Saint-Bernard",
+   "lat": 48.8472,
+   "lon": 2.36,
+   "region": "Paris",
+   "about": "Where the steamer for Montereau casts off on the first page.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c007-p0013"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "quai-napoleon",
+   "name": "Quai Napoléon",
+   "lat": 48.855,
+   "lon": 2.35,
+   "region": "Paris",
+   "about": "On the Île de la Cité, now the Quai aux Fleurs. Frederick’s student rooms with a balcony over the river.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c003-p0061",
+    "c004-p0082",
+    "c005-p0260",
+    "c007-p0013",
+    "c013-p0153",
+    "c017-p0292"
+   ],
+   "first": "c003-p0061"
+  },
+  {
+   "id": "latin",
+   "name": "Latin Quarter",
+   "lat": 48.8488,
+   "lon": 2.344,
+   "region": "Paris",
+   "about": "The students’ district, with the Law School and the Rue Saint-Jacques.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c003-p0027",
+    "c004-p0001",
+    "c005-p0035",
+    "c014-p0047"
+   ],
+   "first": "c003-p0027"
+  },
+  {
+   "id": "hyacinthe",
+   "name": "Rue Saint-Hyacinthe",
+   "lat": 48.8462,
+   "lon": 2.3405,
+   "region": "Paris",
+   "about": "Frederick’s first lodging as a student, near the Luxembourg.",
+   "zoom": 12,
+   "approx": true,
+   "named": [
+    "c003-p0023"
+   ],
+   "first": "c003-p0023"
+  },
+  {
+   "id": "art",
+   "name": "L’Art Industriel, Boulevard Montmartre",
+   "lat": 48.8718,
+   "lon": 2.343,
+   "region": "Paris",
+   "about": "Arnoux’s picture shop and journal office.",
+   "zoom": 12,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0014",
+    "c003-p0020",
+    "c004-p0069",
+    "c005-p0032",
+    "c007-p0014",
+    "c008-p0210",
+    "c018-p0130",
+    "c019-p0037"
+   ],
+   "first": "c001-p0014"
+  },
+  {
+   "id": "choiseul",
+   "name": "Rue de Choiseul",
+   "lat": 48.87,
+   "lon": 2.3365,
+   "region": "Paris",
+   "about": "Where Arnoux gives his dinners.",
+   "zoom": 12,
+   "named": [
+    "c004-p0201",
+    "c005-p0132",
+    "c007-p0006",
+    "c018-p0140"
+   ],
+   "first": "c004-p0201"
+  },
+  {
+   "id": "anjou",
+   "name": "Rue d’Anjou",
+   "lat": 48.872,
+   "lon": 2.3215,
+   "region": "Paris",
+   "about": "The Dambreuses’ town house.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c002-p0038",
+    "c003-p0008"
+   ],
+   "first": "c002-p0038"
+  },
+  {
+   "id": "paradis",
+   "name": "Rue de Paradis",
+   "lat": 48.8757,
+   "lon": 2.351,
+   "region": "Paris",
+   "about": "A later home of the Arnoux.",
+   "zoom": 12,
+   "named": [
+    "c007-p0059",
+    "c009-p0029",
+    "c013-p0337",
+    "c016-p0031",
+    "c018-p0011"
+   ],
+   "first": "c007-p0059"
+  },
+  {
+   "id": "rumfort",
+   "name": "Rue Rumford",
+   "lat": 48.8753,
+   "lon": 2.3155,
+   "region": "Paris",
+   "about": "Frederick’s fine new house.",
+   "zoom": 12,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c008-p0001",
+    "c013-p0341",
+    "c015-p0193"
+   ],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "tronchet",
+   "name": "Rue Tronchet",
+   "lat": 48.8725,
+   "lon": 2.3258,
+   "region": "Paris",
+   "about": "A street behind the Madeleine where Frederick keeps watch.",
+   "zoom": 12,
+   "named": [
+    "c013-p0294"
+   ],
+   "first": "c013-p0294"
+  },
+  {
+   "id": "madeleine",
+   "name": "The Madeleine",
+   "lat": 48.87,
+   "lon": 2.3245,
+   "region": "Paris",
+   "about": "The great columned church at the end of the boulevards.",
+   "zoom": 12,
+   "named": [
+    "c005-p0157",
+    "c007-p0025",
+    "c009-p0161",
+    "c013-p0319",
+    "c015-p0194",
+    "c017-p0104"
+   ],
+   "first": "c005-p0157"
+  },
+  {
+   "id": "capucines",
+   "name": "Boulevard des Capucines",
+   "lat": 48.8702,
+   "lon": 2.331,
+   "region": "Paris",
+   "about": "Where the shooting of February 23, 1848, happens.",
+   "zoom": 12,
+   "named": [
+    "c013-p0387",
+    "c014-p0004"
+   ],
+   "first": "c013-p0387"
+  },
+  {
+   "id": "palais-royal",
+   "name": "Palais-Royal",
+   "lat": 48.8638,
+   "lon": 2.337,
+   "region": "Paris",
+   "about": "Arcades, restaurants, and a theater; the fighting of February 1848 passes by.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c003-p0051",
+    "c004-p0119",
+    "c011-p0077",
+    "c013-p0240",
+    "c014-p0002",
+    "c016-p0080"
+   ],
+   "first": "c003-p0051"
+  },
+  {
+   "id": "tuileries",
+   "name": "The Tuileries",
+   "lat": 48.8625,
+   "lon": 2.33,
+   "region": "Paris",
+   "about": "The royal palace, burned in 1871, and its gardens.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c003-p0039",
+    "c005-p0154",
+    "c008-p0139",
+    "c014-p0004"
+   ],
+   "first": "c003-p0039"
+  },
+  {
+   "id": "hotel-de-ville",
+   "name": "Hôtel de Ville",
+   "lat": 48.8565,
+   "lon": 2.3525,
+   "region": "Paris",
+   "about": "The city hall, seat of each new government.",
+   "zoom": 12,
+   "named": [
+    "c005-p0154",
+    "c013-p0141",
+    "c014-p0047",
+    "c017-p0095"
+   ],
+   "first": "c005-p0154"
+  },
+  {
+   "id": "champ-de-mars",
+   "name": "Champ de Mars",
+   "lat": 48.8558,
+   "lon": 2.2983,
+   "region": "Paris",
+   "about": "The parade ground, used for horse races.",
+   "zoom": 12,
+   "named": [
+    "c010-p0029",
+    "c011-p0044",
+    "c013-p0009",
+    "c014-p0071",
+    "c016-p0113"
+   ],
+   "first": "c010-p0029"
+  },
+  {
+   "id": "bois",
+   "name": "Bois de Boulogne",
+   "lat": 48.872,
+   "lon": 2.255,
+   "region": "Paris",
+   "about": "Wooded park on the western edge of the city.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c005-p0319",
+    "c011-p0172",
+    "c016-p0002"
+   ],
+   "first": "c005-p0319"
+  },
+  {
+   "id": "pantheon",
+   "name": "Panthéon",
+   "lat": 48.8462,
+   "lon": 2.3461,
+   "region": "Paris",
+   "about": "Fought over in June 1848.",
+   "zoom": 12,
+   "named": [
+    "c004-p0001",
+    "c007-p0008",
+    "c013-p0317",
+    "c014-p0153"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "lachaise",
+   "name": "Père-Lachaise",
+   "lat": 48.8614,
+   "lon": 2.3933,
+   "region": "Paris",
+   "about": "The great cemetery.",
+   "zoom": 12,
+   "named": [
+    "c017-p0110"
+   ],
+   "first": "c017-p0104"
+  },
+  {
+   "id": "saint-cloud",
+   "name": "Saint-Cloud",
+   "lat": 48.843,
+   "lon": 2.218,
+   "region": "Around Paris",
+   "about": "Where the Arnoux have a country house and hold a feast-day party.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c005-p0283",
+    "c008-p0082",
+    "c013-p0232",
+    "c019-p0037"
+   ],
+   "first": "c005-p0283"
+  },
+  {
+   "id": "auteuil",
+   "name": "Auteuil",
+   "lat": 48.848,
+   "lon": 2.263,
+   "region": "Around Paris",
+   "about": "Then a village outside the walls, where Arnoux takes a small country house.",
+   "zoom": 12,
+   "named": [
+    "c005-p0360",
+    "c013-p0232",
+    "c019-p0037"
+   ],
+   "first": "c005-p0360"
+  },
+  {
+   "id": "creil",
+   "name": "Creil",
+   "lat": 49.259,
+   "lon": 2.483,
+   "region": "Around Paris",
+   "about": "A town on the Oise with a pottery works.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c008-p0230",
+    "c009-p0299",
+    "c011-p0034"
+   ],
+   "first": "c008-p0230"
+  },
+  {
+   "id": "fontainebleau",
+   "name": "Fontainebleau",
+   "lat": 48.402,
+   "lon": 2.7,
+   "region": "Around Paris",
+   "about": "The royal château and its forest.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c014-p0377"
+   ],
+   "first": "c014-p0377"
+  },
+  {
+   "id": "franchard",
+   "name": "Gorges de Franchard",
+   "lat": 48.41,
+   "lon": 2.63,
+   "region": "Around Paris",
+   "about": "A rocky part of the forest of Fontainebleau.",
+   "zoom": 12,
+   "named": [
+    "c014-p0402"
+   ],
+   "first": "c014-p0402"
+  },
+  {
+   "id": "nogent",
+   "name": "Nogent-sur-Seine",
+   "lat": 48.4933,
+   "lon": 3.5033,
+   "region": "Seine and Champagne",
+   "about": "Frederick’s home town, on the Seine southeast of Paris.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c001-p0005",
+    "c002-p0001",
+    "c003-p0013",
+    "c006-p0047",
+    "c007-p0006",
+    "c008-p0011",
+    "c011-p0288",
+    "c012-p0066",
+    "c013-p0007",
+    "c014-p0356",
+    "c017-p0031",
+    "c018-p0122",
+    "c020-p0037"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "montereau",
+   "name": "Montereau",
+   "lat": 48.385,
+   "lon": 2.956,
+   "region": "Seine and Champagne",
+   "about": "Where the Yonne joins the Seine; the steamer’s destination.",
+   "zoom": 12,
+   "named": [
+    "c001-p0001",
+    "c005-p0154",
+    "c006-p0050"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "sens",
+   "name": "Sens",
+   "lat": 48.1975,
+   "lon": 3.283,
+   "region": "Seine and Champagne",
+   "about": "The town of Frederick’s school days.",
+   "zoom": 12,
+   "named": [
+    "c001-p0071",
+    "c002-p0002",
+    "c011-p0283",
+    "c020-p0037"
+   ],
+   "first": "c001-p0071"
+  },
+  {
+   "id": "troyes",
+   "name": "Troyes",
+   "lat": 48.2973,
+   "lon": 4.0744,
+   "region": "Seine and Champagne",
+   "about": "The chief town of the Aube.",
+   "zoom": 12,
+   "named": [
+    "c002-p0002",
+    "c003-p0046",
+    "c006-p0067",
+    "c013-p0002",
+    "c014-p0063",
+    "c016-p0023",
+    "c020-p0037"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "villenauxe",
+   "name": "Villenauxe",
+   "lat": 48.586,
+   "lon": 3.553,
+   "region": "Seine and Champagne",
+   "about": "A small town from which Deslauriers walks to Nogent.",
+   "zoom": 12,
+   "named": [
+    "c002-p0012"
+   ],
+   "first": "c002-p0012"
+  },
+  {
+   "id": "havre",
+   "name": "Le Havre",
+   "lat": 49.494,
+   "lon": 0.108,
+   "region": "Farther afield",
+   "about": "The Channel port, where Frederick’s uncle lives.",
+   "zoom": 8,
+   "named": [
+    "c001-p0005",
+    "c006-p0047",
+    "c007-p0118",
+    "c008-p0003",
+    "c009-p0159",
+    "c011-p0059",
+    "c016-p0208",
+    "c017-p0274",
+    "c018-p0032"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "lyon",
+   "name": "Lyon",
+   "lat": 45.764,
+   "lon": 4.8357,
+   "region": "Farther afield",
+   "about": "The silk city, scene of workers’ risings.",
+   "zoom": 8,
+   "named": [
+    "c011-p0274",
+    "c014-p0080",
+    "c016-p0208"
+   ],
+   "first": "c011-p0274"
+  },
+  {
+   "id": "bordeaux",
+   "name": "Bordeaux",
+   "lat": 44.8378,
+   "lon": -0.5792,
+   "region": "Farther afield",
+   "about": "The great port of the southwest.",
+   "zoom": 8,
+   "named": [
+    "c004-p0212",
+    "c009-p0389",
+    "c011-p0034",
+    "c013-p0265",
+    "c015-p0074",
+    "c016-p0015",
+    "c019-p0013"
+   ],
+   "first": "c004-p0212"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "quai-bernard"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "route",
+   "route": [
+    "quai-bernard",
+    "montereau",
+    "nogent"
+   ],
+   "label": "Up the Seine by steamer, then on by road"
+  },
+  {
+   "at": "c001-p0046",
+   "kind": "scene",
+   "place": "montereau"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "nogent"
+  },
+  {
+   "at": "c003-p0008",
+   "kind": "scene",
+   "place": "anjou"
+  },
+  {
+   "at": "c003-p0023",
+   "kind": "scene",
+   "place": "hyacinthe"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "latin"
+  },
+  {
+   "at": "c004-p0092",
+   "kind": "scene",
+   "place": "art"
+  },
+  {
+   "at": "c005-p0109",
+   "kind": "scene",
+   "place": "latin"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "nogent"
+  },
+  {
+   "at": "c007-p0013",
+   "kind": "scene",
+   "place": "quai-napoleon"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "scene",
+   "place": "rumfort"
+  },
+  {
+   "at": "c009-p0302",
+   "kind": "scene",
+   "place": "creil"
+  },
+  {
+   "at": "c010-p0029",
+   "kind": "scene",
+   "place": "champ-de-mars"
+  },
+  {
+   "at": "c010-p0029",
+   "kind": "route",
+   "route": [
+    "rumfort",
+    "champ-de-mars"
+   ],
+   "label": "Driving to the races"
+  },
+  {
+   "at": "c011-p0212",
+   "kind": "scene",
+   "place": "bois"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "nogent"
+  },
+  {
+   "at": "c013-p0319",
+   "kind": "scene",
+   "place": "tronchet"
+  },
+  {
+   "at": "c014-p0004",
+   "kind": "scene",
+   "place": "capucines"
+  },
+  {
+   "at": "c014-p0039",
+   "kind": "scene",
+   "place": "palais-royal"
+  },
+  {
+   "at": "c014-p0377",
+   "kind": "scene",
+   "place": "fontainebleau"
+  },
+  {
+   "at": "c014-p0402",
+   "kind": "scene",
+   "place": "franchard"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "anjou"
+  },
+  {
+   "at": "c017-p0104",
+   "kind": "scene",
+   "place": "madeleine"
+  },
+  {
+   "at": "c017-p0104",
+   "kind": "route",
+   "route": [
+    "madeleine",
+    "lachaise"
+   ],
+   "label": "A funeral crosses Paris"
+  },
+  {
+   "at": "c017-p0110",
+   "kind": "scene",
+   "place": "lachaise"
+  }
+ ]
+}

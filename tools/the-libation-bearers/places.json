@@ -1,0 +1,261 @@
+{
+ "id": "places",
+ "title": "Exile and return",
+ "description": "Argos, the Phocis where Orestes grew up, and the other places the play names.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Some positions are approximate; the lines between places are drawn for clarity. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Aeschylus",
+ "start": "argos",
+ "today": "world",
+ "trail": false,
+ "view": {
+  "center": [
+   24.0,
+   38.3
+  ],
+  "zoom": 5.7,
+  "minZoom": 3.2,
+  "maxBounds": [
+   [
+    -6.95,
+    29.75
+   ],
+   [
+    37.85,
+    46.6
+   ]
+  ],
+  "placeZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/homer-vector.pmtiles",
+  "note": "Self-hosted tiles of the coast about 1200 BCE, cut by tools/homer/map from OpenStreetMap land, rivers, and lakes. Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "argos",
+   "Argos",
+   [
+    "Argos"
+   ]
+  ],
+  [
+   "phocis",
+   "Phocis and Delphi",
+   [
+    "Phocis and Delphi"
+   ]
+  ],
+  [
+   "troy",
+   "Troy and beyond",
+   [
+    "Troy and beyond"
+   ]
+  ],
+  [
+   "islands",
+   "Islands",
+   [
+    "Islands"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "argos",
+   "name": "Argos",
+   "lat": 37.637,
+   "lon": 22.729,
+   "region": "Argos",
+   "names": [
+    "Argos",
+    "Argolis"
+   ],
+   "about": "The city where the whole play takes place, at Agamemnon’s grave and then at the palace. Aeschylus puts the palace here; Homer puts it at Mycenae.",
+   "major": true
+  },
+  {
+   "id": "inachus",
+   "name": "River Inachos",
+   "lat": 37.62,
+   "lon": 22.71,
+   "region": "Argos",
+   "names": [
+    "Inachos"
+   ],
+   "about": "The river of Argos, to which Orestes dedicates a lock of hair.",
+   "approx": true
+  },
+  {
+   "id": "phocis",
+   "name": "Phocis",
+   "lat": 38.56,
+   "lon": 22.45,
+   "region": "Phocis and Delphi",
+   "names": [
+    "Phôkis",
+    "Phocian"
+   ],
+   "about": "The district around Mount Parnassus where Orestes grew up in the house of Strophius.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "delphi",
+   "name": "Delphi (Pytho)",
+   "lat": 38.482,
+   "lon": 22.501,
+   "region": "Phocis and Delphi",
+   "names": [
+    "Pytho"
+   ],
+   "about": "Apollo’s oracle. Pytho is its old name."
+  },
+  {
+   "id": "daulis",
+   "name": "Daulis",
+   "lat": 38.51,
+   "lon": 22.73,
+   "region": "Phocis and Delphi",
+   "names": [
+    "Daulian"
+   ],
+   "about": "A town in Phocis, which the disguised Orestes claims as his people’s."
+  },
+  {
+   "id": "parnassus",
+   "name": "Mount Parnassus",
+   "lat": 38.535,
+   "lon": 22.62,
+   "region": "Phocis and Delphi",
+   "names": [
+    "Parnassian"
+   ],
+   "about": "The mountain above Delphi."
+  },
+  {
+   "id": "troy",
+   "name": "Troy (Ilion)",
+   "lat": 39.957,
+   "lon": 26.239,
+   "region": "Troy and beyond",
+   "names": [
+    "Troy",
+    "Ilion"
+   ],
+   "about": "Priam’s city, which Agamemnon took after ten years of war.",
+   "major": true
+  },
+  {
+   "id": "lycia",
+   "name": "Lycia",
+   "lat": 36.5,
+   "lon": 29.6,
+   "region": "Troy and beyond",
+   "names": [
+    "Lycian"
+   ],
+   "about": "A land in the southwest of Asia Minor, whose men fought for Troy.",
+   "approx": true
+  },
+  {
+   "id": "lemnos",
+   "name": "Lemnos",
+   "lat": 39.92,
+   "lon": 25.24,
+   "region": "Islands",
+   "names": [
+    "Lemnos",
+    "Lemnian"
+   ],
+   "about": "An Aegean island, remembered in the Chorus’s song for an old and terrible crime."
+  },
+  {
+   "id": "crete",
+   "name": "Crete",
+   "lat": 35.2,
+   "lon": 24.9,
+   "region": "Islands",
+   "names": [
+    "Cretan"
+   ],
+   "about": "The island ruled by Minos, whose golden rings the song mentions."
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "argos"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "Yet long ago in Phôkis",
+   [
+    "phocis",
+    "argos"
+   ],
+   "Orestes comes home from Phocis"
+  ],
+  [
+   3,
+   "To kneel in supplication on the floor",
+   [
+    "argos",
+    "delphi"
+   ],
+   "The road to Apollo’s shrine"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "Yet long ago in Phôkis",
+   "phocis"
+  ],
+  [
+   3,
+   "One tress for Inachos",
+   "inachus"
+  ],
+  [
+   3,
+   "High conquerors of Troy",
+   "troy"
+  ],
+  [
+   3,
+   "Father, some Lycian lance",
+   "lycia"
+  ],
+  [
+   3,
+   "Our tongues an accent of Parnassian",
+   "parnassus"
+  ],
+  [
+   3,
+   "At Pytho? Where the plighted troth",
+   "delphi"
+  ],
+  [
+   3,
+   "I come from Phôkis, of the Daulian clan",
+   "daulis"
+  ],
+  [
+   3,
+   "The woman’s deed of Lemnos lies",
+   "lemnos"
+  ],
+  [
+   3,
+   "Who craved the rings of Cretan gold",
+   "crete"
+  ]
+ ]
+}

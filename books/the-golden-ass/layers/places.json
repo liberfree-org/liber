@@ -1,0 +1,559 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Where Lucius goes, and the places the tales name.",
+ "by": "Places, positions, routes, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand, and uncertain places are marked.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "hypata",
+ "author": "Apuleius",
+ "view": {
+  "center": [
+   20,
+   38.3
+  ],
+  "zoom": 4.8,
+  "minZoom": 3.2,
+  "maxBounds": [
+   [
+    -6.95,
+    29.75
+   ],
+   [
+    37.85,
+    46.6
+   ]
+  ],
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/homer-vector.pmtiles",
+  "note": "Self-hosted tiles of the coast about 1200 BCE, cut by tools/homer/map from OpenStreetMap land, rivers, and lakes. Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "hypata",
+   "name": "Hypata",
+   "lat": 38.87,
+   "lon": 22.24,
+   "region": "Thessaly",
+   "about": "Chief town of southern Thessaly, near modern Ypati, where Lucius lodges with Milo.",
+   "major": true,
+   "named": [
+    "c002-p0004",
+    "c008-p0002",
+    "c012-p0001",
+    "c028-p0004",
+    "c036-p0001"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "larissa",
+   "name": "Larissa",
+   "lat": 39.64,
+   "lon": 22.42,
+   "region": "Thessaly",
+   "about": "A city on the plain of Thessaly.",
+   "named": [
+    "c009-p0001",
+    "c018-p0004"
+   ],
+   "first": "c009-p0001"
+  },
+  {
+   "id": "cave",
+   "name": "The robbers’ cave",
+   "lat": 38.95,
+   "lon": 22.05,
+   "region": "Thessaly",
+   "about": "A hideout in the mountains. The story does not say where; the spot on the map is a guess.",
+   "approx": true,
+   "named": [
+    "c002-p0007",
+    "c028-p0001",
+    "c030-p0001"
+   ],
+   "first": "c002-p0007"
+  },
+  {
+   "id": "macedonia",
+   "name": "Macedonia",
+   "lat": 40.6,
+   "lon": 22.4,
+   "region": "The north",
+   "about": "The kingdom north of Thessaly, by this time a Roman province.",
+   "approx": true,
+   "named": [
+    "c009-p0001",
+    "c036-p0003"
+   ],
+   "first": "c009-p0001"
+  },
+  {
+   "id": "thebes",
+   "name": "Thebes",
+   "lat": 38.32,
+   "lon": 23.32,
+   "region": "Central Greece",
+   "about": "The chief city of Boeotia, famous in legend.",
+   "named": [
+    "c028-p0004"
+   ],
+   "first": "c028-p0004"
+  },
+  {
+   "id": "plataea",
+   "name": "Plataea",
+   "lat": 38.22,
+   "lon": 23.27,
+   "region": "Central Greece",
+   "about": "A town in Boeotia near Thebes.",
+   "named": [
+    "c028-p0005",
+    "c029-p0006"
+   ],
+   "first": "c028-p0005"
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.98,
+   "lon": 23.73,
+   "region": "Central Greece",
+   "about": "The city of learning, where Lucius once studied.",
+   "major": true,
+   "named": [
+    "c005-p0003",
+    "c008-p0001",
+    "c013-p0002",
+    "c032-p0053"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "aegina",
+   "name": "Aegina",
+   "lat": 37.75,
+   "lon": 23.43,
+   "region": "Central Greece",
+   "about": "An island near Athens, home of the trader Aristomenes.",
+   "named": [
+    "c008-p0002"
+   ],
+   "first": "c008-p0002"
+  },
+  {
+   "id": "eleusis",
+   "name": "Eleusis",
+   "lat": 38.04,
+   "lon": 23.54,
+   "region": "Central Greece",
+   "about": "Town near Athens with the famous mysteries of Ceres and her daughter.",
+   "named": [
+    "c032-p0053",
+    "c063-p0002"
+   ],
+   "first": "c032-p0053"
+  },
+  {
+   "id": "corinth",
+   "name": "Corinth",
+   "lat": 37.91,
+   "lon": 22.88,
+   "region": "Southern Greece",
+   "about": "A rich Roman city on the Isthmus.",
+   "major": true,
+   "named": [
+    "c012-p0001",
+    "c017-p0002",
+    "c060-p0002",
+    "c061-p0002"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "cenchreae",
+   "name": "Cenchreae",
+   "lat": 37.885,
+   "lon": 22.99,
+   "region": "Southern Greece",
+   "about": "The eastern harbor of Corinth, where there was a sanctuary of Isis.",
+   "major": true,
+   "named": [
+    "c061-p0005"
+   ],
+   "first": "c061-p0005"
+  },
+  {
+   "id": "sparta",
+   "name": "Sparta (Lacedemon)",
+   "lat": 37.08,
+   "lon": 22.43,
+   "region": "Southern Greece",
+   "about": "The famous city of the southern Peloponnese.",
+   "named": [
+    "c005-p0003",
+    "c032-p0054"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "taenarum",
+   "name": "Cape Taenarum",
+   "lat": 36.39,
+   "lon": 22.48,
+   "region": "Southern Greece",
+   "about": "The southern tip of Greece, where a cave was said to lead to the Underworld.",
+   "named": [
+    "c005-p0003",
+    "c032-p0054"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "cythera",
+   "name": "Cythera",
+   "lat": 36.2,
+   "lon": 23.0,
+   "region": "Seats of the gods",
+   "about": "An island sacred to Venus.",
+   "named": [
+    "c032-p0004"
+   ],
+   "first": "c032-p0004"
+  },
+  {
+   "id": "paphos",
+   "name": "Paphos",
+   "lat": 34.76,
+   "lon": 32.41,
+   "region": "Seats of the gods",
+   "about": "Town on Cyprus with a celebrated temple of Venus.",
+   "named": [
+    "c032-p0004",
+    "c063-p0002"
+   ],
+   "first": "c032-p0004"
+  },
+  {
+   "id": "cnidus",
+   "name": "Cnidus",
+   "lat": 36.69,
+   "lon": 27.37,
+   "region": "Seats of the gods",
+   "about": "City in Asia Minor known for its statue of Venus. The translation calls it Gyndos.",
+   "named": [
+    "c032-p0004"
+   ],
+   "first": "c032-p0004"
+  },
+  {
+   "id": "samos",
+   "name": "Samos",
+   "lat": 37.67,
+   "lon": 26.89,
+   "region": "Seats of the gods",
+   "about": "Island with a great temple of Juno.",
+   "named": [
+    "c032-p0053"
+   ],
+   "first": "c032-p0053"
+  },
+  {
+   "id": "miletus",
+   "name": "Miletus",
+   "lat": 37.53,
+   "lon": 27.28,
+   "region": "Asia Minor",
+   "about": "Greek city on the coast of Asia Minor, near an oracle of Apollo.",
+   "named": [
+    "c018-p0004",
+    "c032-p0007"
+   ],
+   "first": "c018-p0004"
+  },
+  {
+   "id": "ephesus",
+   "name": "Ephesus",
+   "lat": 37.94,
+   "lon": 27.34,
+   "region": "Asia Minor",
+   "about": "City of the great temple of Diana.",
+   "named": [
+    "c002-p0004",
+    "c063-p0002"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "carthage",
+   "name": "Carthage",
+   "lat": 36.85,
+   "lon": 10.32,
+   "region": "Africa",
+   "about": "The chief city of Roman Africa, where Juno was honored.",
+   "named": [
+    "c002-p0003",
+    "c032-p0053"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "memphis",
+   "name": "Memphis",
+   "lat": 29.85,
+   "lon": 31.25,
+   "region": "Africa",
+   "about": "Old capital of Egypt.",
+   "named": [
+    "c018-p0004"
+   ],
+   "first": "c018-p0004"
+  },
+  {
+   "id": "madauros",
+   "name": "Madauros",
+   "lat": 36.08,
+   "lon": 7.82,
+   "region": "Africa",
+   "about": "A Roman town in what is now Algeria, the birthplace of Apuleius.",
+   "named": [
+    "c064-p0008"
+   ],
+   "first": "c064-p0008"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.89,
+   "lon": 12.48,
+   "region": "Italy",
+   "about": "Capital of the empire, where Isis had a great temple in the Field of Mars.",
+   "major": true,
+   "named": [
+    "c002-p0003",
+    "c005-p0003",
+    "c060-p0002",
+    "c063-p0004",
+    "c064-p0006"
+   ],
+   "first": "c002-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c005-p0003",
+   "kind": "mention",
+   "place": "taenarum"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "mention",
+   "place": "athens"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "hypata"
+  },
+  {
+   "at": "c007-p0002",
+   "kind": "mention",
+   "place": "hypata"
+  },
+  {
+   "at": "c008-p0002",
+   "kind": "mention",
+   "place": "aegina"
+  },
+  {
+   "at": "c009-p0002",
+   "kind": "scene",
+   "place": "larissa"
+  },
+  {
+   "at": "c009-p0002",
+   "kind": "route",
+   "route": [
+    "macedonia",
+    "larissa"
+   ],
+   "label": "Socrates heads home from Macedonia"
+  },
+  {
+   "at": "c009-p0002",
+   "kind": "mention",
+   "place": "larissa"
+  },
+  {
+   "at": "c012-p0002",
+   "kind": "scene",
+   "place": "hypata"
+  },
+  {
+   "at": "c012-p0002",
+   "kind": "mention",
+   "place": "corinth"
+  },
+  {
+   "at": "c018-p0004",
+   "kind": "mention",
+   "place": "miletus"
+  },
+  {
+   "at": "c025-p0003",
+   "kind": "route",
+   "route": [
+    "hypata",
+    "cave"
+   ],
+   "label": "Driven off to the robbers’ den"
+  },
+  {
+   "at": "c028-p0003",
+   "kind": "scene",
+   "place": "cave"
+  },
+  {
+   "at": "c028-p0004",
+   "kind": "mention",
+   "place": "thebes"
+  },
+  {
+   "at": "c028-p0005",
+   "kind": "mention",
+   "place": "plataea"
+  },
+  {
+   "at": "c032-p0004",
+   "kind": "mention",
+   "place": "paphos"
+  },
+  {
+   "at": "c032-p0004",
+   "kind": "mention",
+   "place": "cnidus"
+  },
+  {
+   "at": "c032-p0004",
+   "kind": "mention",
+   "place": "cythera"
+  },
+  {
+   "at": "c032-p0007",
+   "kind": "mention",
+   "place": "miletus"
+  },
+  {
+   "at": "c032-p0053",
+   "kind": "mention",
+   "place": "eleusis"
+  },
+  {
+   "at": "c032-p0053",
+   "kind": "mention",
+   "place": "samos"
+  },
+  {
+   "at": "c032-p0053",
+   "kind": "mention",
+   "place": "carthage"
+  },
+  {
+   "at": "c032-p0054",
+   "kind": "mention",
+   "place": "sparta"
+  },
+  {
+   "at": "c032-p0054",
+   "kind": "mention",
+   "place": "taenarum"
+  },
+  {
+   "at": "c039-p0002",
+   "kind": "scene",
+   "place": "hypata"
+  },
+  {
+   "at": "c060-p0002",
+   "kind": "scene",
+   "place": "hypata"
+  },
+  {
+   "at": "c061-p0002",
+   "kind": "scene",
+   "place": "corinth"
+  },
+  {
+   "at": "c061-p0002",
+   "kind": "route",
+   "route": [
+    "hypata",
+    "corinth"
+   ],
+   "label": "To Corinth with Thiasus"
+  },
+  {
+   "at": "c061-p0005",
+   "kind": "scene",
+   "place": "cenchreae"
+  },
+  {
+   "at": "c061-p0005",
+   "kind": "route",
+   "route": [
+    "corinth",
+    "cenchreae"
+   ],
+   "label": "The flight to the sea"
+  },
+  {
+   "at": "c063-p0002",
+   "kind": "mention",
+   "place": "eleusis"
+  },
+  {
+   "at": "c063-p0002",
+   "kind": "mention",
+   "place": "ephesus"
+  },
+  {
+   "at": "c064-p0006",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c064-p0006",
+   "kind": "route",
+   "route": [
+    "cenchreae",
+    "rome"
+   ],
+   "label": "By sea to Rome"
+  },
+  {
+   "at": "c064-p0008",
+   "kind": "mention",
+   "place": "madauros"
+  }
+ ]
+}

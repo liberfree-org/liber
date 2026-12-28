@@ -1,0 +1,523 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Claude’s Paris, the village of Bennecourt on the Seine, and the towns the characters come from.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; streets are marked at a single point.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bourbon",
+ "author": "Zola",
+ "view": {
+  "center": [
+   2.33,
+   48.868
+  ],
+  "zoom": 12,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 12,
+  "overviewZoom": 9
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "bourbon",
+   "name": "Quai de Bourbon",
+   "lat": 48.8531,
+   "lon": 2.356,
+   "region": "Centre",
+   "about": "Claude’s first studio, on the north side of the Île Saint-Louis.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0041",
+    "c005-p0021",
+    "c006-p0171",
+    "c009-p0003",
+    "c010-p0003",
+    "c011-p0153",
+    "c013-p0066"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "cite",
+   "name": "The point of the Cité",
+   "lat": 48.857,
+   "lon": 2.3403,
+   "region": "Centre",
+   "about": "The western tip of the island at the heart of Paris.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c005-p0059",
+    "c009-p0021",
+    "c010-p0005",
+    "c012-p0025"
+   ],
+   "first": "c005-p0059"
+  },
+  {
+   "id": "saints-peres",
+   "name": "Pont des Saints-Pères",
+   "lat": 48.8592,
+   "lon": 2.333,
+   "region": "Centre",
+   "about": "The iron bridge facing the Cité, where the Pont du Carrousel now stands.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c006-p0165",
+    "c009-p0023",
+    "c010-p0004",
+    "c012-p0199",
+    "c013-p0005"
+   ],
+   "first": "c006-p0165"
+  },
+  {
+   "id": "beaux-arts",
+   "name": "School of Fine Arts",
+   "lat": 48.8567,
+   "lon": 2.3338,
+   "region": "Centre",
+   "about": "The official art school, on the Left Bank.",
+   "zoom": 12,
+   "named": [
+    "c003-p0019",
+    "c004-p0003",
+    "c006-p0070",
+    "c007-p0142",
+    "c008-p0135",
+    "c010-p0009",
+    "c011-p0025",
+    "c012-p0026"
+   ],
+   "first": "c003-p0019"
+  },
+  {
+   "id": "vieille-temple",
+   "name": "Rue Vieille-du-Temple",
+   "lat": 48.858,
+   "lon": 2.36,
+   "region": "Centre",
+   "about": "A crowded street of small trades, where Fagerolles’ family lives.",
+   "zoom": 12,
+   "named": [
+    "c004-p0022"
+   ],
+   "first": "c004-p0022"
+  },
+  {
+   "id": "enfer",
+   "name": "Rue d’Enfer",
+   "lat": 48.8405,
+   "lon": 2.3365,
+   "region": "South",
+   "about": "Sandoz’s first home with his mother, south of the Luxembourg.",
+   "zoom": 12,
+   "approx": true,
+   "named": [
+    "c004-p0031",
+    "c006-p0005",
+    "c008-p0181"
+   ],
+   "first": "c004-p0031"
+  },
+  {
+   "id": "cherche-midi",
+   "name": "Rue du Cherche-Midi",
+   "lat": 48.8505,
+   "lon": 2.325,
+   "region": "South",
+   "about": "Mahoudeau’s damp workshop.",
+   "zoom": 12,
+   "named": [
+    "c004-p0046",
+    "c008-p0002",
+    "c009-p0073"
+   ],
+   "first": "c004-p0046"
+  },
+  {
+   "id": "industrie",
+   "name": "Palais de l’Industrie",
+   "lat": 48.8663,
+   "lon": 2.3125,
+   "region": "West",
+   "about": "Home of the yearly Salon, off the Champs-Élysées. Pulled down for the Grand Palais.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c006-p0002",
+    "c011-p0001"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "passy",
+   "name": "Passy",
+   "lat": 48.8575,
+   "lon": 2.28,
+   "region": "West",
+   "about": "Madame Vanzade’s quiet house.",
+   "zoom": 12,
+   "approx": true,
+   "named": [
+    "c002-p0010",
+    "c005-p0045"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "baudequin",
+   "name": "Café Baudequin",
+   "lat": 48.8822,
+   "lon": 2.3218,
+   "region": "North",
+   "about": "The band’s meeting place on the Boulevard des Batignolles. The café is Zola’s name for a real haunt of painters.",
+   "zoom": 12,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0109",
+    "c005-p0076",
+    "c006-p0046",
+    "c008-p0070",
+    "c012-p0077"
+   ],
+   "first": "c004-p0109"
+  },
+  {
+   "id": "saint-lazare",
+   "name": "Saint-Lazare station",
+   "lat": 48.8765,
+   "lon": 2.3247,
+   "region": "North",
+   "about": "The station for the Seine valley and Normandy.",
+   "zoom": 12,
+   "named": [
+    "c007-p0002"
+   ],
+   "first": "c007-p0002"
+  },
+  {
+   "id": "moscou",
+   "name": "Rue de Moscou",
+   "lat": 48.8808,
+   "lon": 2.3262,
+   "region": "North",
+   "about": "A new street of the Europe district, where Irma Bécot takes a house.",
+   "zoom": 12,
+   "named": [
+    "c007-p0135",
+    "c008-p0061"
+   ],
+   "first": "c007-p0135"
+  },
+  {
+   "id": "douai",
+   "name": "Rue de Douai",
+   "lat": 48.883,
+   "lon": 2.3335,
+   "region": "North",
+   "about": "The narrow studio of the return to Paris.",
+   "zoom": 12,
+   "named": [
+    "c008-p0001",
+    "c009-p0001",
+    "c010-p0001",
+    "c011-p0144"
+   ],
+   "first": "c008-h"
+  },
+  {
+   "id": "tourlaque",
+   "name": "Rue Tourlaque",
+   "lat": 48.8875,
+   "lon": 2.3325,
+   "region": "North",
+   "about": "A former drying shed below Montmartre, rented for the great canvas.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c010-p0001",
+    "c011-p0034",
+    "c012-p0003",
+    "c013-p0052"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "nollet",
+   "name": "Rue Nollet",
+   "lat": 48.887,
+   "lon": 2.32,
+   "region": "North",
+   "about": "Sandoz’s little house in the Batignolles.",
+   "zoom": 12,
+   "named": [
+    "c008-p0176",
+    "c012-p0002"
+   ],
+   "first": "c008-p0176"
+  },
+  {
+   "id": "londres",
+   "name": "Rue de Londres",
+   "lat": 48.878,
+   "lon": 2.328,
+   "region": "North",
+   "about": "A spacious flat of Sandoz’s later years.",
+   "zoom": 12,
+   "named": [
+    "c012-p0002"
+   ],
+   "first": "c012-p0002"
+  },
+  {
+   "id": "clignancourt",
+   "name": "Gate of Clignancourt",
+   "lat": 48.8975,
+   "lon": 2.3445,
+   "region": "North",
+   "about": "A gate in the city wall, with a standing fair.",
+   "zoom": 12,
+   "named": [
+    "c012-p0009",
+    "c013-p0059"
+   ],
+   "first": "c012-p0009"
+  },
+  {
+   "id": "bennecourt",
+   "name": "Bennecourt",
+   "lat": 49.0415,
+   "lon": 1.563,
+   "region": "Seine",
+   "about": "A village on the Seine where painters lodge at Faucheur’s inn.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c001-p0003",
+    "c007-p0002",
+    "c009-p0003",
+    "c012-p0025",
+    "c013-p0020"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "bonnieres",
+   "name": "Bonnières",
+   "lat": 49.0355,
+   "lon": 1.5775,
+   "region": "Seine",
+   "about": "The station, market town, and ferry across from Bennecourt.",
+   "zoom": 12,
+   "named": [
+    "c007-p0003",
+    "c012-p0064"
+   ],
+   "first": "c007-p0002"
+  },
+  {
+   "id": "jeufosse",
+   "name": "Jeufosse",
+   "lat": 49.044,
+   "lon": 1.538,
+   "region": "Seine",
+   "about": "The slopes facing the old house.",
+   "zoom": 12,
+   "named": [
+    "c007-p0013"
+   ],
+   "first": "c007-p0013"
+  },
+  {
+   "id": "roche-guyon",
+   "name": "La Roche-Guyon",
+   "lat": 49.0805,
+   "lon": 1.6285,
+   "region": "Seine",
+   "about": "A village under chalk cliffs, up the river.",
+   "zoom": 12,
+   "named": [
+    "c007-p0034"
+   ],
+   "first": "c007-p0034"
+  },
+  {
+   "id": "vernon",
+   "name": "Vernon",
+   "lat": 49.093,
+   "lon": 1.485,
+   "region": "Seine",
+   "about": "The town where the couple buy their pots and pans.",
+   "zoom": 12,
+   "named": [
+    "c007-p0033"
+   ],
+   "first": "c007-p0033"
+  },
+  {
+   "id": "melun",
+   "name": "Melun",
+   "lat": 48.54,
+   "lon": 2.66,
+   "region": "France",
+   "about": "Gagnière’s town, near the forest of Fontainebleau.",
+   "zoom": 8,
+   "named": [
+    "c004-p0137",
+    "c010-p0076",
+    "c011-p0216",
+    "c012-p0080"
+   ],
+   "first": "c004-p0137"
+  },
+  {
+   "id": "plassans",
+   "name": "Plassans (Aix-en-Provence)",
+   "lat": 43.529,
+   "lon": 5.447,
+   "region": "France",
+   "about": "Zola’s invented southern town, modeled on Aix.",
+   "zoom": 8,
+   "approx": true,
+   "named": [
+    "c003-p0017",
+    "c004-p0050",
+    "c005-p0091",
+    "c008-p0185",
+    "c011-p0153",
+    "c012-p0150"
+   ],
+   "first": "c003-p0017"
+  },
+  {
+   "id": "clermont",
+   "name": "Clermont",
+   "lat": 45.778,
+   "lon": 3.087,
+   "region": "France",
+   "about": "Where Christine grew up.",
+   "zoom": 8,
+   "named": [
+    "c002-p0092",
+    "c005-p0046",
+    "c007-p0001"
+   ],
+   "first": "c002-p0092"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "bourbon"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "bourbon"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "scene",
+   "place": "beaux-arts"
+  },
+  {
+   "at": "c004-p0113",
+   "kind": "scene",
+   "place": "baudequin"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "bourbon"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "scene",
+   "place": "industrie"
+  },
+  {
+   "at": "c007-p0002",
+   "kind": "scene",
+   "place": "bennecourt"
+  },
+  {
+   "at": "c007-p0002",
+   "kind": "route",
+   "route": [
+    "saint-lazare",
+    "bonnieres",
+    "bennecourt"
+   ],
+   "label": "By train and ferry to Bennecourt"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "douai"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "douai"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "tourlaque"
+  },
+  {
+   "at": "c011-p0024",
+   "kind": "scene",
+   "place": "industrie"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "tourlaque"
+  },
+  {
+   "at": "c012-p0025",
+   "kind": "scene",
+   "place": "bennecourt"
+  },
+  {
+   "at": "c012-p0199",
+   "kind": "scene",
+   "place": "saints-peres"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "tourlaque"
+  }
+ ]
+}
