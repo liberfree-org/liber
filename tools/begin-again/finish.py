@@ -43,11 +43,12 @@ RIGHTS = ("<strong>Rights.</strong> The text is in the public domain worldwide: 
 EDITION = ("<strong>This edition.</strong> The selection, introduction, reading plan, cover, layout, and styling of this edition "
            "are by Sideways and the Liber contributors")
 AI = ("the Introduction, Thirty-One Days, About the Authors, Notes, Who’s who, Places, Glossary, and Timeline")
-READ = ("Read to me plays LibriVox recordings (public domain), streamed from the Internet Archive, for six of the twenty-three "
-        "chapters: Gary Gilberd reads Franklin; Carl Vonnoh III, Bacon; and Christine Rottger, the two talks by Epictetus. "
-        "Your device’s own voice reads the others.")
-ABOUT = ("Recordings for six chapters: Gary Gilberd reads Franklin; Carl Vonnoh III, Bacon; and Christine Rottger, two talks "
-         "by Epictetus. Your device’s own voice reads the others.")
+WHO = ("Gary Gilberd reads Franklin; Carl Vonnoh III, Bacon; Christine Rottger, the two talks by Epictetus; "
+       "Mark F. Smith, Bennett; and Gord Mackenzie, Thoreau.")
+REST = "Your device’s own voice reads William James, Marcus Aurelius, and the Enchiridion."
+READ = ("Read to me plays LibriVox recordings (public domain), streamed from the Internet Archive, for twenty of the twenty-three "
+        f"chapters: {WHO} {REST}")
+ABOUT = f"Recordings for twenty of the twenty-three chapters: {WHO} {REST}"
 
 
 def edit(name, pairs):
@@ -77,7 +78,7 @@ def main():
         (r"(?<=<strong>Chapters\.</strong> )24", "23"),
     ])
     edit("media-audio.html", [
-        (r"The voice that reads this book to you\.", "The voices that read six of these chapters to you."),
+        (r"The voice that reads this book to you\.", "The voices that read twenty of these chapters to you."),
         (r'<strong>Recording\.</strong>.*?(?=</p>)', "<strong>Recordings.</strong> LibriVox, read by volunteers and given to the public domain: "
          + "; ".join(f'{link(r["page"], r["title"].replace(", LibriVox", ""))} ({r["reader"]})' for r in json.loads((BOOK / "layers/audio.json").read_text(encoding="utf-8"))["recordings"])),
     ])
@@ -97,7 +98,7 @@ def main():
         "Thirty-One Days: a reading plan with links to each day’s pages and one small thing to try. Start on any day (written by AI and labeled)",
         "How to Live on 24 Hours a Day by Arnold Bennett, complete, and the whole Enchiridion of Epictetus",
         *(h + " (written by AI and labeled)" if h.startswith("Who’s who") and "AI" not in h else h for h in hl),
-        "Read to me: LibriVox recordings for six of the 23 chapters, in step with the text; your device’s voice reads the rest",
+        "Read to me: LibriVox recordings for 20 of the 23 chapters, in step with the text; your device’s voice reads the rest",
         "Epictetus and Marcus Aurelius in George Long’s translations"]
     p.write_text(json.dumps(c, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("finished", SLUG)
