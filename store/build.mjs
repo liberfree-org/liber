@@ -11,6 +11,7 @@ import { buildEpub } from "../tools/epub/liber2epub.mjs";
 import { packTo } from "../tools/liber-pack.mjs";
 import { pull, mediaFolders } from "../tools/media.mjs";
 import { terms, privacy } from "./legal.mjs";
+import { isOutside, problems } from "./outside.mjs";
 import { AWARD, WINNERS, monthName } from "../tools/site/award.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -33,6 +34,19 @@ const RIGHTS = read("rights.json").rights;
   const bad = cat.books.filter((b) => b.price > 0 && b.price !== 99 && typeof b.sponsor !== "boolean");
   if (bad.length) throw new Error(`catalog.json: ${bad.map((b) => b.slug).join(", ")}: not $0.99, so set "sponsor" to true (free for Sponsors) or false.`);
 }
+// Books by other authors (outside.mjs). They are under copyright, so their files are published from a private repository;
+// here is only store/outside/<slug>.json, a copy of the book's book.json. While one is on sale, the approved wording
+// about these books shows (authorsOn). A book held as "Coming soon" (ready.mjs) doesn't count.
+const launch = read("outside.json");
+{
+  const bad = problems(cat.books, launch, { has: (slug) => existsSync(join(here, "outside", slug + ".json")), isPublic: (slug) => existsSync(join(booksDir, slug)) });
+  if (bad.length) throw new Error(`Books by other authors: not publishing.\n  ${bad.join("\n  ")}`);
+}
+const authorsOn = cat.books.some(isOutside);
+const ourBooks = cat.books.filter((b) => !isOutside(b));
+const bookJson = (slug) => JSON.parse(readFileSync(cat.books.some((b) => b.slug === slug && isOutside(b)) ? join(here, "outside", slug + ".json") : join(booksDir, slug, "book.json"), "utf8"));
+// "$0.99 a book" on a list page, or what is true when the list has books by other authors.
+const each = (list, ours = "$0.99 a book") => !list.some(isOutside) ? ours : list.every(isOutside) ? "the price is on each book's page" : "most books $0.99";
 const usOnly = (b) => b.rights === "US-ONLY";
 const upcoming = read("upcoming.json");
 const pathsData = read("paths.json");
@@ -66,6 +80,8 @@ const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
 const COUNT = '<script>(function(){if(navigator.webdriver)return;var p=location.pathname.split("/"),s=p[1]==="books";' +
   'function c(k){try{navigator.sendBeacon("/api/count",JSON.stringify({slug:s?p[2]:p[1],kind:k}))}catch(e){}}c(s?"store":"read");' +
   'document.addEventListener("liber:shared-open",function(e){c(e.detail&&e.detail.kind==="quote"?"share_quote":"share_paragraph")})})()</script>';
+// The same for a reading path's page: adds one to the path's daily total. Which path, nothing about the reader.
+const pathCount = (slug) => `<script>if(!navigator.webdriver)try{navigator.sendBeacon("/api/count",'${JSON.stringify({ slug, kind: "path" })}')}catch(e){}</script>`;
 const FEATURES = { map: "Story map", pictures: "Illustrated", audio: "Read to me", "original-language": "Original language" };
 const ERAS = [[500, "Ancient world"], [1499, "Middle Ages"], [1699, "1500s and 1600s"], [1799, "1700s"], [1849, "1800 to 1849"], [1899, "1850 to 1899"], [1930, "1900 to 1930"], [9999, "New books"]];
 const era = (y) => ERAS.find(([max]) => y <= max)[1];
@@ -110,7 +126,7 @@ if (!BOOKS_ON_R2) {
 // Bookstream never publishes a book that fails the Liber spec, checked as a folder and as the packed file. ----------
 {
   const failed = [];
-  for (const b of cat.books) {
+  for (const b of ourBooks) {
     const liber = join(dist, b.slug + ".liber");
     packTo(join(booksDir, b.slug), liber);
     const { reports } = await checkBook(join(booksDir, b.slug), { liber, lock: join(here, "..", "catalog", "ids", b.slug + ".ids.json") });
@@ -120,12 +136,12 @@ if (!BOOKS_ON_R2) {
     console.error("libercheck: not publishing. These books fail the Liber spec:\n\n" + failed.join("\n\n"));
     process.exit(1);
   }
-  console.log(`libercheck: ${cat.books.length} books pass.`);
+  console.log(`libercheck: ${ourBooks.length} books pass.`);
 }
 }
 // Every live book needs a cover: images/cover.jpg in the book and a 600 x 900 store copy.
 {
-  const noCover = cat.books.filter((b) => !existsSync(join(here, "site", "covers", b.slug + ".jpg")) || !JSON.parse(readFileSync(join(booksDir, b.slug, "book.json"), "utf8")).cover).map((b) => b.slug);
+  const noCover = cat.books.filter((b) => !existsSync(join(here, "site", "covers", b.slug + ".jpg")) || !bookJson(b.slug).cover).map((b) => b.slug);
   if (noCover.length) { console.error(`covers: not publishing. No cover for ${noCover.join(", ")}. Run: node tools/covers/make-covers.mjs <slug>`); process.exit(1); }
 }
 
@@ -162,7 +178,7 @@ const homeScreen = (b, f) => [
 ].join("\n");
 
 // ---------- 1. the books, at the same paths they had on liberfree.org ----------
-for (const b of BOOKS_ON_R2 ? [] : cat.books) {
+for (const b of BOOKS_ON_R2 ? [] : ourBooks) {
   cpSync(join(booksDir, b.slug), join(dist, b.slug), { recursive: true });
   // Every story map runs the newest map code and style, even in a book copied before a map fix landed.
   for (const f of MAP_CODE) if (existsSync(join(dist, b.slug, "map", f))) cpSync(join(MAP_TEMPLATE, f), join(dist, b.slug, "map", f));
@@ -232,7 +248,7 @@ const BASE = process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production" &
 const opdsStats = buildOpds({
   dist, base: BASE, store: cat.store, currency: cat.currency, paths: pathsData.paths, features: FEATURES,
   books: live, epubs, covers: join(here, "site", "covers"), searchIndex: join(here, "api", "_opds-index.json"),
-  manifest: new Map(cat.books.map((b) => [b.slug, JSON.parse(readFileSync(join(booksDir, b.slug, "book.json"), "utf8"))])),
+  manifest: new Map(cat.books.map((b) => [b.slug, bookJson(b.slug)])),
 });
 console.log(`OPDS: ${opdsStats.books} books, ${opdsStats.paths} paths, ${opdsStats.v2} OPDS 2.0 feeds, ${opdsStats.v1} OPDS 1.2 feeds`);
 
@@ -321,7 +337,7 @@ const bookLd = (b) => ({
   bookFormat: "https://schema.org/EBook", isAccessibleForFree: !b.price,
   offers: { "@type": "Offer", price: (b.price / 100).toFixed(2), priceCurrency: cat.currency, availability: "https://schema.org/InStock", url: `${SITE}/books/${b.slug}/`,
     ...(b.rights ? { eligibleRegion: RIGHTS[b.rights].map((name) => ({ "@type": "Country", name })) } : {}) },
-  publisher: { "@type": "Organization", name: "Bookstream" },
+  publisher: isOutside(b) ? { "@type": "Person", name: b.outside.publisher } : { "@type": "Organization", name: "Bookstream" },
 });
 const isCredit = (a) => /\band others\b|\bwritten by\b/.test(a);
 const surname = (a) => a.replace(/\(.*?\)/g, "").replace(/,? (Jr|Sr)\.?$/, "").trim().split(" ").pop();
@@ -343,10 +359,10 @@ const genreCounts = () => { const m = new Map(); for (const b of shown) for (con
 
 // Cover art credit, from book.json coverArt (type-only covers have none).
 const coverCredit = (slug) => {
-  const c = JSON.parse(readFileSync(join(booksDir, slug, "book.json"), "utf8")).coverArt;
+  const c = bookJson(slug).coverArt;
   if (!c) return "";
   const what = `<i>${esc(c.title)}</i>, ${esc(c.artist)}${c.year ? `, ${esc(c.year)}` : ""}`;
-  return `<p class="small credit">Cover: ${c.source ? `<a href="${esc(c.source)}" rel="noopener">${what}</a>` : what}. Public domain.</p>`;
+  return `<p class="small credit">Cover: ${c.source ? `<a href="${esc(c.source)}" rel="noopener">${what}</a>` : what}.${isOutside(bySlug.get(slug)) ? "" : " Public domain."}</p>`;
 };
 
 // ---------- home ----------
@@ -365,8 +381,11 @@ const botdToday = live[dayIndex(Date.now(), live.length)];
 const readyCount = (p) => p.steps.filter((s) => bySlug.get(s.book)?.status === "live").length;
 // Home shows finished paths first, then the ones with the largest share of books ready, so a long path that is
 // mostly "Coming soon" never beats a short one you can read right through. Ties go to the path with more books ready.
+// paths.json "lead" names one path to put first, whatever its share, and moves the row to the top of the home page.
 const readyShare = (p) => readyCount(p) / p.steps.length;
-const homePaths = pathsData.paths.map((p, i) => [p, i]).sort((a, b) => readyShare(b[0]) - readyShare(a[0]) || readyCount(b[0]) - readyCount(a[0]) || a[1] - b[1]).map(([p]) => p).slice(0, 3);
+const leadPath = pathsData.lead ? pathsData.paths.find((p) => p.slug === pathsData.lead) : null;
+if (pathsData.lead && !leadPath) throw new Error(`paths.json: "lead" is "${pathsData.lead}", which isn't the slug of a path.`);
+const homePaths = pathsData.paths.map((p, i) => [p, i]).sort((a, b) => (b[0] === leadPath) - (a[0] === leadPath) || readyShare(b[0]) - readyShare(a[0]) || readyCount(b[0]) - readyCount(a[0]) || a[1] - b[1]).map(([p]) => p).slice(0, 3);
 const pathCard = (p, depth) => {
   const bs = p.steps.map((s) => bySlug.get(s.book)).filter(Boolean);
   const ready = bs.filter((b) => b.status === "live").length;
@@ -395,6 +414,11 @@ const homeShelves = (() => {
   return rows;
 })();
 
+const homePathsRow = `<section>
+  <div class="sec-h"><h2>Reading paths</h2><a href="paths/">All paths ›</a></div>
+  <div class="paths-row">${homePaths.map((p) => pathCard(p, "")).join("")}</div>
+</section>`;
+
 writeFileSync(join(dist, "index.html"), page({
   title: "Bookstream · Books that are yours to keep",
   desc: "Classic books with maps, pictures, audio and notes built in. DRM-free, yours to keep.",
@@ -414,8 +438,9 @@ writeFileSync(join(dist, "index.html"), page({
 <script>${["open-book.js", "keep-reading.js"].map((f) => readFileSync(join(here, "site", f), "utf8")).join("")}</script>
 <section class="hero">
   <h1>Classic books, with everything a reader wishes the margins held.</h1>
-  <p class="lede">Maps that follow the story, the original pictures, a voice to read to you, notes one tap away. First chapters free, $0.99 a book, and yours to keep.</p>
+  <p class="lede">Maps that follow the story, the original pictures, a voice to read to you, notes one tap away. First chapters free, ${authorsOn ? "most books $0.99" : "$0.99 a book"}, and yours to keep.</p>
 </section>
+${leadPath ? homePathsRow : ""}
 ${bySlug.get("ghosts-by-the-fire")?.status === "live" && Date.now() < Date.parse("2026-12-27T05:00:00Z") ? `<section class="botd start-here seasonal" aria-label="For Christmas" data-until="2026-12-27T05:00:00Z">
   ${botdCard(bySlug.get("ghosts-by-the-fire"), "", "For Christmas · Ghost stories for the fireside", true)}
   <script>(function(s){if(Date.now()>=Date.parse(s.dataset.until))s.remove();})(document.currentScript.parentNode)</script>
@@ -435,10 +460,7 @@ ${bySlug.get("lewis-and-clark")?.status === "live" ? `<section class="botd start
   ${botdCard(botdToday, "", "Book of the Day")}
   <script type="application/json" id="botd-data">${JSON.stringify(live.map((b) => b.slug))}</script>
 </section>
-<section>
-  <div class="sec-h"><h2>Reading paths</h2><a href="paths/">All paths ›</a></div>
-  <div class="paths-row">${homePaths.map((p) => pathCard(p, "")).join("")}</div>
-</section>
+${leadPath ? "" : homePathsRow}
 <section>
   <div class="sec-h"><h2>Browse</h2><a href="browse/">Everything ›</a></div>
   <div class="chips">${genreChips(genreCounts().map(([g]) => g), "")}<a class="chip" href="authors/">Authors A–Z</a><a class="chip" href="series/">Series</a></div>
@@ -505,11 +527,11 @@ let authorPages = [], genrePages = [];
   mkdirSync(join(dist, "authors"), { recursive: true });
   writeFileSync(join(dist, "authors", "index.html"), page({
     title: "Authors A–Z · Bookstream",
-    desc: `${names.length} authors, from ${names[0]} to ${names[names.length - 1]}: their books $0.99 each, first chapters free in the browser, DRM-free to keep.`,
+    desc: `${names.length} authors, from ${names[0]} to ${names[names.length - 1]}: ${authorsOn ? "most books $0.99" : "their books $0.99 each"}, first chapters free in the browser, DRM-free to keep.`,
     depth: "../", path: "authors/",
     body: `
 <h1>Authors A–Z</h1>
-<p class="lede">${names.length} authors, ${live.length} books. Start any of them free, then $0.99 makes it yours to keep.</p>
+<p class="lede">${names.length} authors, ${live.length} books. Start any of them free, then ${authorsOn ? "buy it once (most are $0.99) and it's" : "$0.99 makes it"} yours to keep.</p>
 <p class="az">${letters.map((l) => `<a href="#${l}">${l}</a>`).join(" ")}</p>
 ${letters.map((l) => `<h2 id="${l}">${l}</h2>
 <ul class="authors">${names.filter((n) => surname(n)[0].toUpperCase() === l).map((n) => `<li><a href="${slugify(n)}/">${esc(n)}</a> <small>${byPerson.get(n).length}</small></li>`).join("")}</ul>`).join("\n")}`,
@@ -527,7 +549,7 @@ ${letters.map((l) => `<h2 id="${l}">${l}</h2>
       body: `
 <p class="crumbs"><a href="../">Authors A–Z</a></p>
 <h1>${esc(n)}</h1>
-<p class="lede">${bs.length === 1 ? "One book" : bs.length + " books"}, oldest first. First chapters free, $0.99 a book, yours to keep.</p>
+<p class="lede">${bs.length === 1 ? "One book" : bs.length + " books"}, oldest first. First chapters free, ${each(bs)}, yours to keep.</p>
 ${series.some((x) => personName(x.author) === n) ? `<p class="series-line">Series in reading order: ${series.filter((x) => personName(x.author) === n).map((x) => `<a href="../../series/${x.slug}/">${esc(x.title)}</a>`).join(" · ")}</p>` : ""}
 <div class="shelf">${bs.map((b) => card(b, "../../")).join("")}</div>`,
     }));
@@ -538,7 +560,7 @@ ${series.some((x) => personName(x.author) === n) ? `<p class="series-line">Serie
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, "index.html"), page({
       title: `${g}: classic ebooks · Bookstream`,
-      desc: `${bs.length} ${g.toLowerCase()} classics, from ${bs.slice(0, 3).map((b) => b.title).join(", ")} on: first chapters free in the browser, $0.99 a book, DRM-free to keep.`,
+      desc: `${bs.length} ${g.toLowerCase()} classics, from ${bs.slice(0, 3).map((b) => b.title).join(", ")} on: first chapters free in the browser, ${each(bs)}, DRM-free to keep.`,
       depth: "../../", path: `genres/${slugify(g)}/`, image: coverMeta(bs[0]),
       ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: g, url: `${SITE}/genres/${slugify(g)}/`, numberOfItems: bs.length },
       body: `
@@ -577,7 +599,7 @@ for (const x of series) {
   const gaps = x.total ? x.total - x.items.length : 0;
   writeFileSync(join(dir, "index.html"), page({
     title: `${x.title} in order · ${x.author} · Bookstream`,
-    desc: `${x.title} by ${x.author}, in reading order: ${x.items.map((it) => it.b.title).join(", ")}. First chapters free in the browser, $0.99 a book, DRM-free to keep.`,
+    desc: `${x.title} by ${x.author}, in reading order: ${x.items.map((it) => it.b.title).join(", ")}. First chapters free in the browser, ${each(x.items.map((it) => it.b))}, DRM-free to keep.`,
     depth: "../../", path: `series/${x.slug}/`, image: coverMeta(x.items[0].b),
     ld: { "@context": "https://schema.org", "@type": "BookSeries", name: x.title, url: `${SITE}/series/${x.slug}/`, author: { "@type": "Person", name: x.author },
       hasPart: x.items.map((it) => ({ "@type": "Book", name: it.b.title, url: `${SITE}/books/${it.b.slug}/`, ...(it.n ? { position: it.n } : {}) })) },
@@ -639,9 +661,10 @@ for (const p of pathsData.paths) {
   }).join("");
   writeFileSync(join(dir, "index.html"), page({
     title: `${p.title} · Reading paths · Bookstream`,
-    desc: `${p.steps.length} books, in order: ${p.steps.map((s) => bySlug.get(s.book).title).join(", ")}.`,
+    desc: p.goal || `${p.steps.length} books, in order: ${p.steps.map((s) => bySlug.get(s.book).title).join(", ")}.`,
     depth: "../../", path: `paths/${p.slug}/`, image: coverMeta(bySlug.get(p.steps[0].book)),
     body: `
+${pathCount(p.slug)}
 <p class="crumbs"><a href="../">Reading paths</a></p>
 <h1>${esc(p.title)}</h1>
 ${p.goal ? `<p class="lede goal">${esc(p.goal)}</p>` : ""}
@@ -661,7 +684,7 @@ ${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p
 // one button on /membership/. The public pages show the real price: the free first year is only offered with a coupon, a gift
 // or a Christmas card (Charlie, 12-23).
 const LEVELS = [
-  { name: "Anon", benefits: ["Read the free preview of every book", "Buy books and gifts for $0.99 each, yours to keep"],
+  { name: "Anon", benefits: ["Read the free preview of every book", authorsOn ? "Buy books and gifts, most at $0.99, yours to keep" : "Buy books and gifts for $0.99 each, yours to keep"],
     cost: "Free", more: ["No account needed"], button: ["Start browsing", "../browse/"] },
   { name: "Member", plus: "Everything in Anon, plus:",
     benefits: ["A personal library of your books and reading lists", "Notes, bookmarks and saved quotes", "Your place and notes, synced on every device", "Your own bookplate"],
@@ -693,7 +716,7 @@ writeFileSync(join(dist, "about", "index.html"), page({
   body: `
 <article class="about">
 <h1>About Bookstream</h1>
-<p class="lede">Bookstream publishes books that are yours to keep. Classics at $0.99 each, first chapters free, more coming.</p>
+<p class="lede">Bookstream publishes books that are yours to keep. ${authorsOn ? "Classics at $0.99 each, books by today's authors, first chapters free." : "Classics at $0.99 each, first chapters free, more coming."}</p>
 <h2>Our promise</h2>
 <ul class="promise">
   <li><strong>You own it.</strong> Take a book and you get the file. Not a licence, not a rental, not a stream that stops.</li>
@@ -703,7 +726,7 @@ writeFileSync(join(dist, "about", "index.html"), page({
   <li><strong>Every link is permanent.</strong> Share a single paragraph, and it opens at that paragraph for whoever you send it to.</li>
 </ul>
 <h2>What we do</h2>
-<p><strong>A store.</strong> Books in the open Liber format. For now that means public-domain classics in enhanced editions: the first chapters are free to read, and $0.99 makes a book yours to keep. More are coming.</p>
+<p><strong>A store.</strong> Books in the open Liber format. ${authorsOn ? "Public-domain classics in enhanced editions, and books sold for their authors: the first chapters are free to read, and most books cost $0.99, yours to keep." : "For now that means public-domain classics in enhanced editions: the first chapters are free to read, and $0.99 makes a book yours to keep."} More are coming.</p>
 <p><strong>A publisher.</strong> We make enhanced editions: story maps, period illustrations, read-to-me audio, notes, translations. Authors and publishers can hire us to do the same for their books.</p>
 <h2>Bookstream and Liber</h2>
 <p>Liber is an open, nonprofit book format. Bookstream is a company that uses it. Liber does not favour us: any store can sell Liber books, on the same terms, and the Liber reader treats every store alike. Learn more about the format, read its spec, or help build it at <a href="https://liberfree.org">liberfree.org</a>.</p>
@@ -737,7 +760,7 @@ writeFileSync(join(dist, "help", "index.html"), page({
 <h2>Keep a book</h2>
 <ul class="features">
 <li><strong>On this device, for reading with no signal:</strong> on the book's page tap <em>Keep on this device</em>. It goes to <a href="../shelf/">your shelf</a>, for Members.</li>
-<li><strong>The file itself:</strong> every book page has a <code>.liber</code> download (opens in any browser) and an EPUB for Kindle, Kobo, Apple Books and other e-readers. No DRM: copy it anywhere.</li>
+<li><strong>The file itself:</strong> every book page has a <code>.liber</code> download (opens in any browser) and an EPUB for Kindle, Kobo, Apple Books and other e-readers. No DRM: copy it ${authorsOn ? "to any device you own" : "anywhere"}.</li>
 </ul>
 <h2 id="account">Your account</h2>
 <p>You can read previews and buy books without an account. To keep a library, notes and quotes, and find your place on every device, <a href="../account/">join free</a>: type your email and a password, then press the button in the email we send you. Forgot your password? Press <em>Forgot password?</em> where you sign in. You can download or delete your library, notes and quotes from <a href="../account/">Me</a> at any time. Records of purchases and gifts stay: see <a href="../privacy/#your-data">what we keep</a>.</p>
@@ -756,8 +779,8 @@ ${levelTable}
 
 // ---------- terms and privacy (legal.mjs) ----------
 for (const [slug, title, desc, body] of [
-  ["terms", "Terms", "The terms for reading, buying and giving books on Bookstream, and for the Member and Sponsor levels.", terms],
-  ["privacy", "Privacy", "What Bookstream keeps about you, why, and how to download or delete it.", privacy],
+  ["terms", "Terms", "The terms for reading, buying and giving books on Bookstream, and for the Member and Sponsor levels.", terms(authorsOn && launch.termsEffective)],
+  ["privacy", "Privacy", "What Bookstream keeps about you, why, and how to download or delete it.", privacy(authorsOn && launch.termsEffective)],
 ]) {
   mkdirSync(join(dist, slug), { recursive: true });
   writeFileSync(join(dist, slug, "index.html"), page({ title: `${title} · Bookstream`, desc, depth: "../", path: `${slug}/`, body }));
@@ -949,8 +972,9 @@ const whyItMatters = (n) => `<section class="why">
 const buy = (b) => b.price > 0
   ? `<form class="buy" method="post" action="/api/checkout"><input type="hidden" name="book" value="${esc(b.slug)}"><button class="btn primary">Buy · ${money(b.price)}</button></form>`
     // Lightning (site/lightning.js) has no billing address, so books with a rights limit sell by card only.
+    // Books by other authors do too (outside.mjs): bitcoin takes no address, and their sales need the tax worked out.
     // Labelled like Buy. Lightning is priced in sats, fixed: 2,000 sats for a $0.99 book (same rule as worker/lightning.js).
-    + (b.rights ? "" : `<button class="btn primary ln" type="button" data-ln="${esc(b.slug)}" hidden>Buy · ⚡${Math.round(Math.max(100, Math.round(b.price / 99 * 20) * 100) / 100) / 10}k sats</button>`)
+    + (b.rights || isOutside(b) ? "" : `<button class="btn primary ln" type="button" data-ln="${esc(b.slug)}" hidden>Buy · ⚡${Math.round(Math.max(100, Math.round(b.price / 99 * 20) * 100) / 100) / 10}k sats</button>`)
   : `<a class="btn" href="../../${b.slug}.liber" download>Download .liber</a>`;
 // Give as a gift (site/gift.js, worker/gift.js): the buyer pays and gets a link to send; it opens the book once.
 const lnLabel = (b) => `⚡${Math.round(Math.max(100, Math.round(b.price / 99 * 20) * 100) / 100) / 10}k sats`;
@@ -964,13 +988,18 @@ const giftBox = (b) => `<p class="gift-line"><button class="btn small" type="but
       <label>From <input name="from_name" maxlength="80" autocomplete="name" placeholder="Your name (optional)"></label>
       <label>A note <textarea name="note" maxlength="500" rows="3" placeholder="A few words for them (optional)"></textarea></label>
       <p class="small gift-buy">After you pay, you get a gift link to send them by email or message. It opens the book once, theirs to keep.</p>
-      <p class="gift-pay gift-buy"><button class="btn primary">Pay by card · ${money(b.price)}</button><button class="btn primary gift-ln" type="button" hidden>Pay · ${lnLabel(b)}</button></p>
+      <p class="gift-pay gift-buy"><button class="btn primary">Pay by card · ${money(b.price)}</button>${isOutside(b) ? "" : `<button class="btn primary gift-ln" type="button" hidden>Pay · ${lnLabel(b)}</button>`}</p>
       ${b.sponsor === false ? "" : `<p class="small gift-buy" data-not-sponsor hidden>Sponsors give books free, as many as they like. <a href="../../membership/">See membership ›</a></p>
       <p class="small gift-sponsor" hidden>Free, because you're a Sponsor. You get a gift link to send them by email or message.</p>
       <p><button class="btn primary gift-free" hidden>Make my gift link</button></p>`}
       <p class="gift-error gift-err" role="alert"></p>
       <p><button class="btn small gift-x" type="button">Cancel</button></p>
     </form></dialog>`;
+
+// On the page of a book by another author: who publishes it, how to pay, where it's sold and what was made with AI.
+const outsideLines = (b) => `
+    <p class="small outside">Published by ${esc(b.outside.publisher)}. Card only. Tax is added where the law requires it.${b.outside.places ? ` ${esc(b.outside.places)}` : ""}</p>${b.outside.ai ? `
+    <p class="small ai-label">${esc(b.outside.ai)}</p>` : ""}`;
 
 for (const b of books) {
   const dir = join(dist, "books", b.slug);
@@ -993,7 +1022,7 @@ for (const b of books) {
     <p class="by">${byline(b, "../../")}, ${yearLine(b)}${b.edition ? " · " + esc(b.edition) : ""}</p>
     ${seriesOf.has(b.slug) ? `<p class="series-line"><a href="../../series/${seriesOf.get(b.slug).x.slug}/">${esc(seriesLabel(seriesOf.get(b.slug)))}</a></p>` : ""}
     ${isLive && usOnly(b) ? `<p class="rights small" data-rights="${esc(b.rights)}"><strong>United States only.</strong> This book is in the public domain in the US but still under copyright in many other countries, so reading, downloads and sales work only for readers in the US.</p>` : ""}
-    ${isLive ? `<p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>
+    ${isLive ? `<p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>${isOutside(b) ? outsideLines(b) : ""}
     <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">${b.price ? "Read the free preview" : "Read now"}</a>${buy(b)}<button class="btn want" type="button" data-want="${esc(b.slug)}" hidden>Want to read</button></div>
     <div class="pg-line">${finishButton(b.slug, "small ")}</div>
     ${canGive(b) ? giftBox(b) : ""}
@@ -1002,7 +1031,7 @@ for (const b of books) {
       <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read the full edition</a><a class="btn" href="../../${b.slug}.liber" download>Download .liber</a></div>
       <p class="small by-buying">On another device? <a href="../../account/?then=${encodeURIComponent("/books/" + b.slug + "/")}">Sign in</a> with the email you used to buy it.</p>
       <p class="small by-sponsor" hidden>Free with your Sponsor membership.</p></div>
-    ${b.sponsor === false ? "" : `<p class="small" data-not-sponsor hidden>Sponsors read every $0.99 book free. <a href="../../membership/">See membership ›</a></p>`}
+    ${b.sponsor === false ? "" : `<p class="small" data-not-sponsor hidden>${isOutside(b) ? "Included for Sponsors." : "Sponsors read every $0.99 book free."} <a href="../../membership/">See membership ›</a></p>`}
     <script>/* Once bought (the bs_owned cookie, set with the reader's pass), or for a Sponsor (bs_level), swap Buy for Read and Download. */
     (function () {
       var m = document.cookie.match(/(?:^|;\\s*)bs_owned=([^;]*)/), owned = m ? decodeURIComponent(m[1]).split(",") : [];
@@ -1027,13 +1056,13 @@ for (const b of books) {
     ${seriesOf.has(b.slug) ? seriesRow(seriesOf.get(b.slug)) : ""}
     ${inPaths.length ? `<h2>On these reading paths</h2><ul class="plinks">${inPaths.map((p) => `<li><a href="../../paths/${p.slug}/">${esc(p.title)}</a> · book ${p.steps.findIndex((s) => s.book === b.slug) + 1} of ${p.steps.length}<span class="pg-count" data-pg-count data-books="${esc(pathBooks(p))}" hidden></span></li>`).join("")}</ul>` : ""}
     ${more.length ? `<div class="sec-h"><h2>More by ${esc(b.author)}</h2>${byAuthor > 7 && people(b).length === 1 ? `<a href="${authorHref(people(b)[0], "../../")}">All ${byAuthor} ›</a>` : ""}</div><div class="shelf mini">${more.slice(0, 6).map((x) => card(x, "../../")).join("")}</div>` : ""}
-    ${isLive ? '<p class="small">Public-domain text. Enhancements are open source under CC BY 4.0; AI-written notes are labelled in the book.</p>' : ""}
+    ${isLive && !isOutside(b) ? '<p class="small">Public-domain text. Enhancements are open source under CC BY 4.0; AI-written notes are labelled in the book.</p>' : ""}
     ${isLive ? coverCredit(b.slug) : ""}
   </div>
 </div>
 <script defer src="../../account.js"></script>
 <script defer src="../../want.js"></script>
-<script defer src="../../progress.js"></script>${isLive && b.price > 0 && !b.rights ? '\n<script defer src="../../lightning.js"></script>' : ""}${isLive && canGive(b) ? '\n<script defer src="../../gift.js"></script>' : ""}`,
+<script defer src="../../progress.js"></script>${isLive && b.price > 0 && !b.rights && !isOutside(b) ? '\n<script defer src="../../lightning.js"></script>' : ""}${isLive && canGive(b) ? '\n<script defer src="../../gift.js"></script>' : ""}`,
   }));
 }
 

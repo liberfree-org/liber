@@ -73,7 +73,7 @@ export function buildOpds(o) {
       sortAs: b.title.replace(/^(The|A|An) /, ""),
       author: { name: b.author, sortAs: sortAs(b.author), links: [{ href: v2(`author/${slugify(b.author)}`), type: OPDS2 }] },
       ...(translators.length ? { translator: translators } : {}),
-      publisher: store,
+      publisher: b.outside ? b.outside.publisher : store,
       language: m.language || b.lang || "en",
       // OPDS 2.0 wants a full date; only the year is known, so 1 January stands in (as other catalogs do).
       ...(b.year >= 1000 ? { published: `${b.year}-01-01` } : {}),
@@ -179,7 +179,7 @@ ${extra}`;
     <author><name>${x(b.author)}</name><uri>${x(v1(`author/${slugify(b.author)}`))}</uri></author>
     <dc:language>${x(m.language || "en")}</dc:language>
     <dc:issued>${x(b.year)}</dc:issued>
-    <dc:publisher>${x(store)}</dc:publisher>
+    <dc:publisher>${x(b.outside ? b.outside.publisher : store)}</dc:publisher>
 ${b.genres.map((g) => `    <category term="${x(slugify(g))}" label="${x(g)}"/>\n`).join("")}    <summary type="text">${x([note, b.blurb || b.summary].filter(Boolean).join(" "))}</summary>
 ${img}${acq}    <link rel="alternate" href="${x(u(`/${b.slug}/`))}" type="text/html" title="Read in your browser"/>
     <link rel="related" href="${x(v1(`author/${slugify(b.author)}`))}" type="${ACQ1}" title="More by ${x(b.author)}"/>

@@ -23,6 +23,7 @@ const checks = [
   ["/", 200, { type: /text\/html/, body: /id="keep-reading"/ }],
   ["/about", 308, { location: /\/about\/$/ }],
   ["/browse/", 200, { type: /text\/html/ }],
+  ["/paths/mastering-claude/", 200, { type: /text\/html/, body: /"kind":"path"/ }], // counts its opens
   ["/store.css", 200, { type: /text\/css/ }],
   ["/extensions/", 307, { location: /liberfree\.org\/extensions\/$/ }],
   [`/${free.slug}/`, 200, { type: /text\/html/ }],
