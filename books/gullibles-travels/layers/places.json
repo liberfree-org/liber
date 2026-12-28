@@ -1,0 +1,285 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Chicago to Palm Beach and across Lake Michigan.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "chicago",
+ "author": "Lardner",
+ "view": {
+  "center": [
+   -85,
+   35
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Midwest",
+   "about": "Home to the narrator and the Missus, and where most of the stories happen.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0082",
+    "c003-p0069",
+    "c004-p0046",
+    "c005-p0017",
+    "c006-p0061"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "wabash",
+   "name": "Wabash",
+   "lat": 40.798,
+   "lon": -85.821,
+   "region": "Midwest",
+   "about": "A small city in Indiana, where the Missus and Bessie come from.",
+   "zoom": 7,
+   "named": [
+    "c003-p0002",
+    "c005-p0002",
+    "c007-p0001"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "stjoe",
+   "name": "St. Joseph",
+   "lat": 42.11,
+   "lon": -86.48,
+   "region": "Midwest",
+   "about": "A resort town across Lake Michigan from Chicago, reached by excursion boat.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0120"
+   ],
+   "first": "c005-p0120"
+  },
+  {
+   "id": "benton",
+   "name": "Benton Harbor",
+   "lat": 42.117,
+   "lon": -86.454,
+   "region": "Midwest",
+   "about": "St. Joseph’s neighbor, home of the House of David.",
+   "zoom": 7,
+   "named": [
+    "c003-p0154",
+    "c005-p0189"
+   ],
+   "first": "c003-p0154"
+  },
+  {
+   "id": "milwaukee",
+   "name": "Milwaukee",
+   "lat": 43.039,
+   "lon": -87.906,
+   "region": "Midwest",
+   "about": "Famous for its breweries.",
+   "zoom": 7,
+   "named": [
+    "c005-p0121",
+    "c007-p0095"
+   ],
+   "first": "c005-p0121"
+  },
+  {
+   "id": "kenosha",
+   "name": "Kenosha",
+   "lat": 42.585,
+   "lon": -87.821,
+   "region": "Midwest",
+   "about": "A Wisconsin factory town on Lake Michigan.",
+   "zoom": 7,
+   "named": [
+    "c007-p0095"
+   ],
+   "first": "c007-p0095"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 37.005,
+   "lon": -89.176,
+   "region": "South",
+   "about": "A river town at the southern tip of Illinois, on the route south.",
+   "zoom": 7,
+   "named": [
+    "c004-p0083",
+    "c005-p0115"
+   ],
+   "first": "c004-p0083"
+  },
+  {
+   "id": "jacksonville",
+   "name": "Jacksonville",
+   "lat": 30.332,
+   "lon": -81.656,
+   "region": "South",
+   "about": "The rail gateway to Florida.",
+   "zoom": 7,
+   "named": [
+    "c004-p0047"
+   ],
+   "first": "c004-p0047"
+  },
+  {
+   "id": "augustine",
+   "name": "St. Augustine",
+   "lat": 29.895,
+   "lon": -81.314,
+   "region": "South",
+   "about": "An old Spanish city, a stop for winter tourists.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0064"
+   ],
+   "first": "c004-p0064"
+  },
+  {
+   "id": "palmbeach",
+   "name": "Palm Beach",
+   "lat": 26.705,
+   "lon": -80.036,
+   "region": "South",
+   "about": "The most fashionable winter resort of the day.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c004-p0001",
+    "c005-p0009"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "fortpierce",
+   "name": "Fort Pierce",
+   "lat": 27.447,
+   "lon": -80.326,
+   "region": "South",
+   "about": "A small town on the Indian River.",
+   "zoom": 7,
+   "named": [
+    "c004-p0455"
+   ],
+   "first": "c004-p0455"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c004-p0083",
+   "kind": "route",
+   "route": [
+    "chicago",
+    "cairo",
+    "jacksonville",
+    "augustine",
+    "palmbeach"
+   ],
+   "label": "The train south"
+  },
+  {
+   "at": "c004-p0179",
+   "kind": "scene",
+   "place": "augustine"
+  },
+  {
+   "at": "c004-p0274",
+   "kind": "scene",
+   "place": "palmbeach"
+  },
+  {
+   "at": "c004-p0459",
+   "kind": "route",
+   "route": [
+    "palmbeach",
+    "fortpierce"
+   ],
+   "label": "Up the river by boat"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c005-p0153",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c005-p0153",
+   "kind": "route",
+   "route": [
+    "chicago",
+    "stjoe"
+   ],
+   "label": "Across Lake Michigan"
+  },
+  {
+   "at": "c005-p0276",
+   "kind": "scene",
+   "place": "stjoe"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "chicago"
+  }
+ ]
+}

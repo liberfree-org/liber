@@ -1,0 +1,457 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Where the story goes, from Lake Como to Fontainebleau.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "como",
+ "author": "Wharton",
+ "view": {
+  "center": [
+   46,
+   8
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "como",
+   "name": "Lake Como",
+   "lat": 46.0,
+   "lon": 9.26,
+   "region": "Italy",
+   "about": "The lake where Strefford’s villa stands.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0008",
+    "c003-p0001",
+    "c004-p0002",
+    "c009-p0014",
+    "c010-p0098",
+    "c011-p0022",
+    "c029-p0035",
+    "c030-p0026"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.464,
+   "lon": 9.19,
+   "region": "Italy",
+   "about": "Railway junction on the way to Venice and Genoa.",
+   "zoom": 7,
+   "named": [
+    "c003-p0011",
+    "c006-p0012",
+    "c011-p0045",
+    "c012-p0001",
+    "c013-p0003",
+    "c016-p0051",
+    "c022-p0035"
+   ],
+   "first": "c003-p0011"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.438,
+   "lon": 12.327,
+   "region": "Italy",
+   "about": "Where the Vanderlyns lend the Lansings their palace.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0003",
+    "c004-p0018",
+    "c005-p0001",
+    "c006-p0015",
+    "c007-p0008",
+    "c009-p0028",
+    "c011-p0002",
+    "c012-p0010",
+    "c013-p0003",
+    "c014-p0022",
+    "c015-p0006",
+    "c016-p0007",
+    "c017-p0032",
+    "c018-p0025",
+    "c019-p0029",
+    "c020-p0039",
+    "c021-p0034",
+    "c022-p0022",
+    "c023-p0016",
+    "c024-p0002",
+    "c027-p0023"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "lido",
+   "name": "The Lido",
+   "lat": 45.4,
+   "lon": 12.36,
+   "region": "Italy",
+   "about": "Venice’s beach island.",
+   "zoom": 7,
+   "named": [
+    "c004-p0018",
+    "c006-p0017",
+    "c007-p0009",
+    "c009-p0061",
+    "c011-p0018"
+   ],
+   "first": "c004-p0018"
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.41,
+   "lon": 8.93,
+   "region": "Italy",
+   "about": "The great port of northwestern Italy.",
+   "zoom": 7,
+   "named": [
+    "c012-p0002",
+    "c014-p0022",
+    "c015-p0006",
+    "c016-p0003",
+    "c020-p0003",
+    "c026-p0012"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.5,
+   "region": "Italy",
+   "about": "Where the Hickses move in royal company.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0010",
+    "c016-p0051",
+    "c019-p0049",
+    "c020-p0001",
+    "c021-p0034",
+    "c024-p0005",
+    "c026-p0002",
+    "c029-p0009"
+   ],
+   "first": "c005-p0010"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "Fashion, lawyers, and, in the quiet quarter of Passy, the Fulmers’ house.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0008",
+    "c008-p0010",
+    "c013-p0002",
+    "c014-p0048",
+    "c015-p0006",
+    "c016-p0015",
+    "c018-p0002",
+    "c019-p0003",
+    "c020-p0033",
+    "c021-p0015",
+    "c023-p0005",
+    "c025-p0001",
+    "c026-p0001",
+    "c027-p0023",
+    "c029-p0001",
+    "c030-p0007"
+   ],
+   "first": "c001-p0008"
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.805,
+   "lon": 2.12,
+   "region": "France",
+   "about": "Violet Melrose’s little house is here, near the royal palace.",
+   "zoom": 7,
+   "named": [
+    "c001-p0005",
+    "c013-p0001",
+    "c014-p0041",
+    "c015-p0004",
+    "c017-p0005"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "fontainebleau",
+   "name": "Fontainebleau",
+   "lat": 48.405,
+   "lon": 2.7,
+   "region": "France",
+   "about": "A town with a royal palace and forest, southeast of Paris.",
+   "zoom": 7,
+   "named": [
+    "c028-p0033",
+    "c029-p0042",
+    "c030-p0004"
+   ],
+   "first": "c028-p0033"
+  },
+  {
+   "id": "montecarlo",
+   "name": "Monte Carlo",
+   "lat": 43.74,
+   "lon": 7.427,
+   "region": "France",
+   "about": "A gaming resort on the Riviera, in Monaco.",
+   "zoom": 7,
+   "named": [
+    "c001-p0005"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Britain",
+   "about": "Where Nelson Vanderlyn does his banking and Susy waits.",
+   "zoom": 7,
+   "named": [
+    "c009-p0005",
+    "c016-p0049",
+    "c017-p0001",
+    "c022-p0007",
+    "c025-p0011"
+   ],
+   "first": "c009-p0005"
+  },
+  {
+   "id": "stmoritz",
+   "name": "St. Moritz",
+   "lat": 46.497,
+   "lon": 9.838,
+   "region": "Switzerland",
+   "about": "A fashionable Alpine resort.",
+   "zoom": 7,
+   "named": [
+    "c006-p0016",
+    "c007-p0008",
+    "c008-p0008",
+    "c009-p0061",
+    "c010-p0003",
+    "c018-p0002",
+    "c019-p0037",
+    "c025-p0024"
+   ],
+   "first": "c006-p0016"
+  },
+  {
+   "id": "malta",
+   "name": "Malta",
+   "lat": 35.9,
+   "lon": 14.5,
+   "region": "Mediterranean",
+   "about": "An island passed by the Ibis.",
+   "zoom": 7,
+   "named": [
+    "c016-p0001"
+   ],
+   "first": "c016-h"
+  },
+  {
+   "id": "rhodes",
+   "name": "Rhodes",
+   "lat": 36.43,
+   "lon": 28.22,
+   "region": "Mediterranean",
+   "about": "A Greek island on the Ibis’s course.",
+   "zoom": 7,
+   "named": [
+    "c016-p0009"
+   ],
+   "first": "c016-p0009"
+  },
+  {
+   "id": "crete",
+   "name": "Crete",
+   "lat": 35.34,
+   "lon": 25.13,
+   "region": "Mediterranean",
+   "about": "The island of ancient Minoan ruins; Candia is its chief port.",
+   "zoom": 7,
+   "named": [
+    "c009-p0062",
+    "c016-p0009",
+    "c030-p0012"
+   ],
+   "first": "c009-p0062"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.0,
+   "region": "America",
+   "about": "Home city of much of this set.",
+   "zoom": 7,
+   "named": [
+    "c002-p0003",
+    "c003-p0003",
+    "c005-p0010",
+    "c009-p0005",
+    "c011-p0002",
+    "c013-p0001",
+    "c016-p0051",
+    "c019-p0049",
+    "c021-p0015",
+    "c025-p0024"
+   ],
+   "first": "c002-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "como"
+  },
+  {
+   "at": "c001-p0005",
+   "kind": "mention",
+   "place": "montecarlo"
+  },
+  {
+   "at": "c003-p0011",
+   "kind": "route",
+   "route": [
+    "como",
+    "milan",
+    "venice"
+   ],
+   "label": "The Lansings leave Como for Venice"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c008-p0008",
+   "kind": "mention",
+   "place": "stmoritz"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "genoa"
+  },
+  {
+   "at": "c012-p0002",
+   "kind": "route",
+   "route": [
+    "venice",
+    "milan",
+    "genoa"
+   ],
+   "label": "Nick leaves Venice"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "versailles"
+  },
+  {
+   "at": "c014-p0004",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "malta"
+  },
+  {
+   "at": "c016-p0009",
+   "kind": "route",
+   "route": [
+    "genoa",
+    "malta",
+    "rhodes",
+    "crete"
+   ],
+   "label": "The cruise of the Ibis"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c018-p0002",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c030-p0001",
+   "kind": "scene",
+   "place": "fontainebleau"
+  }
+ ]
+}

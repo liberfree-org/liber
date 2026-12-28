@@ -1,0 +1,403 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Leithen’s London and English tour, and the chase from Moscow into Central Asia.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; route lines join stops and do not follow roads or railways.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Buchan",
+ "start": "london",
+ "view": {
+  "center": [
+   28,
+   48
+  ],
+  "zoom": 2.8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "trail": false,
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "Around England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "europe",
+   "Europe",
+   [
+    "Europe"
+   ]
+  ],
+  [
+   "russia-and-central-asia",
+   "Russia and Central Asia",
+   [
+    "Russia and Central Asia"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "London",
+   "names": [
+    "London",
+    "Piccadilly",
+    "Down Street",
+    "Portman Square",
+    "Belgrave Square"
+   ],
+   "about": "Where most of the story happens, between Parliament, the Temple, and Mayfair.",
+   "major": true
+  },
+  {
+   "id": "blackheath",
+   "name": "Blackheath",
+   "lat": 51.467,
+   "lon": 0.009,
+   "region": "London",
+   "names": [
+    "Blackheath"
+   ],
+   "about": "A southeast London suburb, home of the White Lodge."
+  },
+  {
+   "id": "cotswolds",
+   "name": "Cotswolds",
+   "lat": 51.83,
+   "lon": -1.85,
+   "region": "England",
+   "names": [
+    "Cotswolds"
+   ],
+   "about": "Hills crossed on Leithen’s motor tour."
+  },
+  {
+   "id": "exmoor",
+   "name": "Exmoor",
+   "lat": 51.15,
+   "lon": -3.65,
+   "region": "England",
+   "names": [
+    "Exmoor"
+   ],
+   "about": "High moorland falling to the sea, where Leithen walks.",
+   "major": true
+  },
+  {
+   "id": "dartmoor",
+   "name": "Dartmoor",
+   "lat": 50.57,
+   "lon": -3.92,
+   "region": "England",
+   "names": [
+    "Dartmoor"
+   ],
+   "about": "Moorland in Devon, on the way home."
+  },
+  {
+   "id": "salisbury",
+   "name": "Salisbury Plain",
+   "lat": 51.18,
+   "lon": -1.85,
+   "region": "England",
+   "names": [
+    "Salisbury Plain"
+   ],
+   "about": "Open chalk country in Wiltshire."
+  },
+  {
+   "id": "high-ashes",
+   "name": "High Ashes",
+   "lat": 51.07,
+   "lon": -0.85,
+   "region": "England",
+   "names": [
+    "High Ashes",
+    "Wolmer Forest"
+   ],
+   "about": "A country house near Wolmer Forest in Hampshire. The house is invented, so its spot is approximate.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "farnham",
+   "name": "Farnham",
+   "lat": 51.215,
+   "lon": -0.799,
+   "region": "England",
+   "names": [
+    "Farnham"
+   ],
+   "about": "The Surrey town Leithen is making for."
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.375,
+   "lon": -4.143,
+   "region": "England",
+   "names": [
+    "Plymouth"
+   ],
+   "about": "Naval port where a spy is arrested."
+  },
+  {
+   "id": "maidstone",
+   "name": "Maidstone",
+   "lat": 51.272,
+   "lon": 0.522,
+   "region": "England",
+   "names": [
+    "Maidstone"
+   ],
+   "about": "County town of Kent, where Docker was tried."
+  },
+  {
+   "id": "sunderland",
+   "name": "Sunderland",
+   "lat": 54.906,
+   "lon": -1.381,
+   "region": "England",
+   "names": [
+    "Sunderland"
+   ],
+   "about": "Shipbuilding town in northeast England."
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "names": [
+    "Paris"
+   ],
+   "about": "An overnight journey from London by the boat train."
+  },
+  {
+   "id": "antwerp",
+   "name": "Antwerp",
+   "lat": 51.22,
+   "lon": 4.402,
+   "region": "Europe",
+   "names": [
+    "Antwerp"
+   ],
+   "about": "Belgian port, named in Macgillivray’s account."
+  },
+  {
+   "id": "jena",
+   "name": "Jena",
+   "lat": 50.928,
+   "lon": 11.589,
+   "region": "Europe",
+   "names": [
+    "Jena"
+   ],
+   "about": "German university town, named in Macgillivray’s account."
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.373,
+   "region": "Europe",
+   "names": [
+    "Vienna"
+   ],
+   "about": "The Austrian capital, where the Blackheath telegram was sent from."
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.756,
+   "lon": 37.617,
+   "region": "Russia and Central Asia",
+   "names": [
+    "Moscow"
+   ],
+   "about": "Tommy’s first destination.",
+   "major": true
+  },
+  {
+   "id": "bokhara",
+   "name": "Bokhara",
+   "lat": 39.775,
+   "lon": 64.421,
+   "region": "Russia and Central Asia",
+   "names": [
+    "Bokhara"
+   ],
+   "about": "Bukhara, an old caravan city then under Russian protection, now in Uzbekistan.",
+   "major": true
+  },
+  {
+   "id": "samarkand",
+   "name": "Samarkand",
+   "lat": 39.655,
+   "lon": 66.976,
+   "region": "Russia and Central Asia",
+   "names": [
+    "Samarkand"
+   ],
+   "about": "Ancient city east of Bukhara."
+  },
+  {
+   "id": "hissar",
+   "name": "Hissar range",
+   "lat": 39.0,
+   "lon": 68.3,
+   "region": "Russia and Central Asia",
+   "names": [
+    "Hissar range",
+    "Hissar"
+   ],
+   "about": "Mountains southeast of Bukhara, on a route toward India. The marker is approximate.",
+   "approx": true,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "london"
+  ],
+  [
+   3,
+   "We reached the White Lodge",
+   "blackheath"
+  ],
+  [
+   3,
+   "When we sat in the car going home",
+   "london"
+  ],
+  [
+   4,
+   "We ran up the Thames valley",
+   "cotswolds"
+  ],
+  [
+   4,
+   "reached the fringes of Exmoor",
+   "exmoor"
+  ],
+  [
+   4,
+   "We returned by Dartmoor",
+   "dartmoor"
+  ],
+  [
+   4,
+   "ran full into the tail",
+   "high-ashes"
+  ],
+  [
+   5,
+   "I reached London about eleven",
+   "london"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "I’m off to-morrow to run him to ground",
+   [
+    "london",
+    "moscow"
+   ],
+   "Tommy goes after Charles"
+  ],
+  [
+   4,
+   "We ran up the Thames valley",
+   [
+    "london",
+    "cotswolds",
+    "exmoor",
+    "dartmoor",
+    "salisbury",
+    "high-ashes"
+   ],
+   "Leithen’s motor tour"
+  ],
+  [
+   5,
+   "He had had his answer from Bokhara",
+   [
+    "bokhara",
+    "hissar"
+   ],
+   "The road Pitt-Heron and Tommy took"
+  ],
+  [
+   6,
+   "The two had gone by Samarkand",
+   [
+    "bokhara",
+    "samarkand",
+    "hissar"
+   ],
+   "The shorter way through the hills"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "Charles was aiming for Moscow",
+   "moscow"
+  ],
+  [
+   3,
+   "It had been sent from Vienna",
+   "vienna"
+  ],
+  [
+   3,
+   "arrest of a German spy at Plymouth",
+   "plymouth"
+  ],
+  [
+   3,
+   "Go on to Bokhara",
+   "bokhara"
+  ],
+  [
+   4,
+   "sleep in a friend’s house near Farnham",
+   "farnham"
+  ],
+  [
+   6,
+   "slums of Antwerp",
+   "antwerp"
+  ],
+  [
+   9,
+   "catch the night express to Paris",
+   "paris"
+  ]
+ ]
+}

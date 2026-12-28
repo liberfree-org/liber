@@ -1,0 +1,499 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Rob’s flights, page by page.",
+ "by": "Places, positions, routes, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; flight lines are only a sketch.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "home",
+ "author": "Baum",
+ "view": {
+  "world": true,
+  "center": [
+   0,
+   30
+  ],
+  "zoom": 0.5,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "home",
+   "name": "Rob’s village",
+   "lat": 42.36,
+   "lon": -71.35,
+   "region": "America",
+   "about": "Where the Joslyns live. The book never names it; it lies not far from Boston, so this spot is a guess.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c008-p0036",
+    "c009-p0005",
+    "c013-p0015",
+    "c016-p0008"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.06,
+   "region": "America",
+   "about": "The capital of Massachusetts, and Rob’s first stop.",
+   "named": [
+    "c007-p0025",
+    "c008-p0003",
+    "c009-p0048"
+   ],
+   "first": "c007-p0025"
+  },
+  {
+   "id": "cuba",
+   "name": "Cuba",
+   "lat": 21.8,
+   "lon": -79.0,
+   "region": "America",
+   "about": "The Caribbean island Rob means to visit.",
+   "named": [
+    "c007-p0025",
+    "c008-p0002",
+    "c010-p0022"
+   ],
+   "first": "c007-p0025"
+  },
+  {
+   "id": "brava",
+   "name": "Brava",
+   "lat": 14.86,
+   "lon": -24.71,
+   "region": "Atlantic",
+   "about": "A small island of Cape Verde, off the coast of West Africa.",
+   "named": [
+    "c008-p0007"
+   ],
+   "first": "c007-p0061"
+  },
+  {
+   "id": "ireland",
+   "name": "Ireland",
+   "lat": 53.3,
+   "lon": -8.0,
+   "region": "Europe",
+   "about": "The first land Rob meets after crossing the Atlantic on his second journey. The exact spot is not given.",
+   "approx": true,
+   "named": [
+    "c013-p0021"
+   ],
+   "first": "c013-p0021"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.13,
+   "region": "Europe",
+   "about": "The British capital in the first year of King Edward VII.",
+   "major": true,
+   "named": [
+    "c012-p0014",
+    "c013-p0023",
+    "c014-p0001"
+   ],
+   "first": "c012-p0014"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.86,
+   "lon": 2.35,
+   "region": "Europe",
+   "about": "The capital of France.",
+   "major": true,
+   "named": [
+    "c010-p0023",
+    "c014-p0006",
+    "c015-p0023",
+    "c016-p0001"
+   ],
+   "first": "c010-p0023"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.21,
+   "lon": 16.37,
+   "region": "Europe",
+   "about": "The capital of Austria-Hungary, where Rob intends to stop next.",
+   "named": [
+    "c010-p0023",
+    "c016-p0001"
+   ],
+   "first": "c010-p0023"
+  },
+  {
+   "id": "tianshan",
+   "name": "Tian Shan mountains",
+   "lat": 42.0,
+   "lon": 78.0,
+   "region": "Asia",
+   "about": "A great mountain range of Central Asia.",
+   "approx": true,
+   "named": [
+    "c016-p0009"
+   ],
+   "first": "c016-p0001"
+  },
+  {
+   "id": "yarkand",
+   "name": "Yarkand",
+   "lat": 38.42,
+   "lon": 77.25,
+   "region": "Asia",
+   "about": "An oasis city at the western edge of the Taklamakan Desert, now in China’s Xinjiang region.",
+   "major": true,
+   "named": [
+    "c016-p0015",
+    "c017-p0007",
+    "c023-p0004"
+   ],
+   "first": "c016-p0001"
+  },
+  {
+   "id": "kunlun",
+   "name": "Kunlun mountains",
+   "lat": 36.3,
+   "lon": 80.5,
+   "region": "Asia",
+   "about": "The long mountain wall south of the Central Asian deserts.",
+   "approx": true,
+   "named": [
+    "c017-p0054"
+   ],
+   "first": "c017-p0054"
+  },
+  {
+   "id": "gobi",
+   "name": "Gobi Desert",
+   "lat": 42.8,
+   "lon": 105.0,
+   "region": "Asia",
+   "about": "The vast desert of northern China and Mongolia.",
+   "approx": true,
+   "named": [
+    "c018-p0006"
+   ],
+   "first": "c018-p0006"
+  },
+  {
+   "id": "peking",
+   "name": "Peking (Beijing)",
+   "lat": 39.9,
+   "lon": 116.4,
+   "region": "Asia",
+   "about": "The capital of China.",
+   "named": [
+    "c018-p0007"
+   ],
+   "first": "c018-p0006"
+  },
+  {
+   "id": "liaodong",
+   "name": "Gulf of Liaodong",
+   "lat": 40.3,
+   "lon": 121.0,
+   "region": "Asia",
+   "about": "An arm of the Yellow Sea.",
+   "approx": true,
+   "named": [
+    "c018-p0008"
+   ],
+   "first": "c018-p0006"
+  },
+  {
+   "id": "korea",
+   "name": "Korea",
+   "lat": 37.5,
+   "lon": 127.5,
+   "region": "Asia",
+   "about": "The peninsula between China and Japan.",
+   "approx": true,
+   "named": [
+    "c018-p0008"
+   ],
+   "first": "c018-p0006"
+  },
+  {
+   "id": "tokyo",
+   "name": "Tokyo",
+   "lat": 35.68,
+   "lon": 139.75,
+   "region": "Asia",
+   "about": "The capital of Japan; the book spells it Tokio.",
+   "named": [
+    "c018-p0009"
+   ],
+   "first": "c018-p0006"
+  },
+  {
+   "id": "orford",
+   "name": "Port Orford",
+   "lat": 42.75,
+   "lon": -124.5,
+   "region": "America",
+   "about": "A small fishing town on the southern coast of Oregon.",
+   "named": [
+    "c020-h"
+   ],
+   "first": "c019-p0051"
+  },
+  {
+   "id": "sf",
+   "name": "San Francisco",
+   "lat": 37.77,
+   "lon": -122.42,
+   "region": "America",
+   "about": "The great city of the Pacific coast.",
+   "named": [
+    "c018-p0025",
+    "c020-p0025"
+   ],
+   "first": "c018-p0025"
+  },
+  {
+   "id": "paloalto",
+   "name": "Palo Alto",
+   "lat": 37.43,
+   "lon": -122.17,
+   "region": "America",
+   "about": "South of San Francisco, home of Stanford University.",
+   "named": [
+    "c020-p0029"
+   ],
+   "first": "c020-p0025"
+  },
+  {
+   "id": "lick",
+   "name": "Mount Hamilton",
+   "lat": 37.34,
+   "lon": -121.64,
+   "region": "America",
+   "about": "The mountain where the Lick Observatory stands.",
+   "named": [
+    "c020-p0029"
+   ],
+   "first": "c020-p0025"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.88,
+   "lon": -87.63,
+   "region": "America",
+   "about": "Rob’s last stop on the way home.",
+   "major": true,
+   "named": [
+    "c010-p0023",
+    "c020-p0031",
+    "c021-p0022"
+   ],
+   "first": "c010-p0023"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "home"
+  },
+  {
+   "at": "c007-p0050",
+   "kind": "scene",
+   "place": "boston"
+  },
+  {
+   "at": "c007-p0061",
+   "kind": "route",
+   "route": [
+    "boston",
+    "brava"
+   ],
+   "label": "Toward Cuba, or so Rob thinks"
+  },
+  {
+   "at": "c007-p0061",
+   "kind": "mention",
+   "place": "cuba"
+  },
+  {
+   "at": "c008-p0011",
+   "kind": "scene",
+   "place": "brava"
+  },
+  {
+   "at": "c009-p0048",
+   "kind": "route",
+   "route": [
+    "brava",
+    "boston",
+    "home"
+   ],
+   "label": "The slow way home"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "home"
+  },
+  {
+   "at": "c013-p0022",
+   "kind": "route",
+   "route": [
+    "home",
+    "ireland",
+    "london"
+   ],
+   "label": "Across the Atlantic"
+  },
+  {
+   "at": "c013-p0023",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c014-p0007",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c014-p0007",
+   "kind": "route",
+   "route": [
+    "london",
+    "paris"
+   ],
+   "label": "To Paris"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "route",
+   "route": [
+    "paris",
+    "tianshan",
+    "yarkand"
+   ],
+   "label": "East while he sleeps"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "mention",
+   "place": "vienna"
+  },
+  {
+   "at": "c016-p0009",
+   "kind": "mention",
+   "place": "tianshan"
+  },
+  {
+   "at": "c016-p0015",
+   "kind": "scene",
+   "place": "yarkand"
+  },
+  {
+   "at": "c017-p0054",
+   "kind": "route",
+   "route": [
+    "yarkand",
+    "kunlun"
+   ],
+   "label": "Out of the oasis"
+  },
+  {
+   "at": "c018-p0006",
+   "kind": "route",
+   "route": [
+    "kunlun",
+    "gobi",
+    "peking",
+    "liaodong",
+    "korea",
+    "tokyo"
+   ],
+   "label": "Over China toward Japan"
+  },
+  {
+   "at": "c018-p0023",
+   "kind": "scene",
+   "place": "tokyo"
+  },
+  {
+   "at": "c019-p0051",
+   "kind": "route",
+   "route": [
+    "tokyo",
+    "orford"
+   ],
+   "label": "Across the Pacific"
+  },
+  {
+   "at": "c020-p0011",
+   "kind": "scene",
+   "place": "orford"
+  },
+  {
+   "at": "c020-p0025",
+   "kind": "route",
+   "route": [
+    "orford",
+    "sf",
+    "paloalto",
+    "lick",
+    "chicago"
+   ],
+   "label": "Down the coast and east"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c021-p0046",
+   "kind": "route",
+   "route": [
+    "chicago",
+    "home"
+   ],
+   "label": "Home"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "home"
+  }
+ ]
+}

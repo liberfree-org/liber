@@ -1,0 +1,304 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Cambridge and Boston across the desert to Meroe and the hidden city.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Hopkins",
+ "start": "cambridge",
+ "trail": false,
+ "view": {
+  "center": [
+   -20,
+   30
+  ],
+  "zoom": 2.0,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "us",
+   "America",
+   [
+    "Massachusetts",
+    "New York",
+    "Maine",
+    "Maryland"
+   ]
+  ],
+  [
+   "way",
+   "The way out and back",
+   [
+    "England",
+    "Libya",
+    "Egypt"
+   ]
+  ],
+  [
+   "af",
+   "The Nile and beyond",
+   [
+    "Sudan",
+    "Hidden city"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 42.374,
+   "lon": -71.116,
+   "region": "Massachusetts",
+   "names": [
+    "Cambridge"
+   ],
+   "about": "Home of Harvard, where Briggs studies and lodges.",
+   "major": true
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.356,
+   "lon": -71.062,
+   "region": "Massachusetts",
+   "names": [
+    "Boston",
+    "Tremont Temple"
+   ],
+   "about": "Site of Tremont Temple, where the singers perform.",
+   "major": true
+  },
+  {
+   "id": "mtauburn",
+   "name": "Mount Auburn",
+   "lat": 42.371,
+   "lon": -71.145,
+   "region": "Massachusetts",
+   "names": [
+    "Mount Auburn"
+   ],
+   "about": "The cemetery district where the Vance house stands. The house itself is fictional."
+  },
+  {
+   "id": "barharbor",
+   "name": "Bar Harbor",
+   "lat": 44.388,
+   "lon": -68.204,
+   "region": "Maine",
+   "names": [
+    "Bar Harbor"
+   ],
+   "about": "A summer resort on the coast of Maine."
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "New York",
+   "names": [
+    "New York"
+   ],
+   "about": "The port from which the travelers sail."
+  },
+  {
+   "id": "maryland",
+   "name": "Livingston Hall",
+   "lat": 39.0,
+   "lon": -76.6,
+   "region": "Maryland",
+   "names": [
+    "Maryland"
+   ],
+   "about": "The Livingstons’ old family home. It is fictional, and its spot in Maryland is a guess.",
+   "approx": true,
+   "fictional": true
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.408,
+   "lon": -2.992,
+   "region": "England",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "The English port where travelers from New York landed."
+  },
+  {
+   "id": "tripoli",
+   "name": "Tripoli",
+   "lat": 32.887,
+   "lon": 13.191,
+   "region": "Libya",
+   "names": [
+    "Tripoli"
+   ],
+   "about": "Where the expedition lands in Africa and hires its camels.",
+   "major": true
+  },
+  {
+   "id": "meroe",
+   "name": "Meroe",
+   "lat": 16.938,
+   "lon": 33.749,
+   "region": "Sudan",
+   "names": [
+    "Meroe"
+   ],
+   "about": "The ancient capital of Kush, with its field of pyramids.",
+   "major": true
+  },
+  {
+   "id": "telassar",
+   "name": "Telassar",
+   "lat": 15.6,
+   "lon": 36.4,
+   "region": "Hidden city",
+   "names": [
+    "Telassar"
+   ],
+   "about": "The hidden city of the story, said to lie four days’ journey from Meroe toward Arabia. It is invented.",
+   "approx": true,
+   "fictional": true
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.919,
+   "region": "Egypt",
+   "names": [
+    "Alexandria"
+   ],
+   "about": "Egypt’s great port."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "cambridge"
+  ],
+  [
+   2,
+   null,
+   "boston"
+  ],
+  [
+   3,
+   null,
+   "mtauburn"
+  ],
+  [
+   4,
+   null,
+   "boston"
+  ],
+  [
+   6,
+   null,
+   "mtauburn"
+  ],
+  [
+   7,
+   null,
+   "cambridge"
+  ],
+  [
+   8,
+   "sailed from New York for Liverpool",
+   "newyork"
+  ],
+  [
+   9,
+   null,
+   "mtauburn"
+  ],
+  [
+   10,
+   null,
+   "tripoli"
+  ],
+  [
+   12,
+   null,
+   "meroe"
+  ],
+  [
+   14,
+   "You are in the hidden city",
+   "telassar"
+  ],
+  [
+   18,
+   null,
+   "meroe"
+  ],
+  [
+   19,
+   null,
+   "telassar"
+  ],
+  [
+   19,
+   "One month after the events",
+   "alexandria"
+  ],
+  [
+   20,
+   null,
+   "maryland"
+  ]
+ ],
+ "routes": [
+  [
+   8,
+   "sailed from New York for Liverpool",
+   [
+    "newyork",
+    "liverpool"
+   ],
+   "Briggs and Vance sail for England"
+  ],
+  [
+   10,
+   null,
+   [
+    "liverpool",
+    "tripoli"
+   ],
+   "By sea to Africa"
+  ],
+  [
+   12,
+   null,
+   [
+    "tripoli",
+    "meroe"
+   ],
+   "Across the desert by camel"
+  ],
+  [
+   19,
+   "One month after the events",
+   [
+    "meroe",
+    "alexandria"
+   ],
+   "Down the Nile toward home"
+  ]
+ ],
+ "mentions": []
+}

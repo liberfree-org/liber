@@ -1,0 +1,816 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The places of the nine stories, from the Yukon camps to the seal islands.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join named places in order and do not follow the actual trails or sea tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "dawson",
+ "trail": false,
+ "author": "London",
+ "view": {
+  "world": true,
+  "center": [
+   -145,
+   62
+  ],
+  "zoom": 3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "dawson",
+   "name": "Dawson",
+   "lat": 64.06,
+   "lon": -139.43,
+   "region": "Yukon River country",
+   "about": "The boom town where the Klondike River joins the Yukon.",
+   "major": true,
+   "named": [
+    "c004-p0014",
+    "c005-p0028",
+    "c006-p0002",
+    "c008-p0010",
+    "c009-p0016"
+   ],
+   "first": "c004-p0014"
+  },
+  {
+   "id": "forty-mile",
+   "name": "Forty Mile",
+   "lat": 64.42,
+   "lon": -140.52,
+   "region": "Yukon River country",
+   "about": "An older mining camp on the Yukon, downriver from the Klondike.",
+   "major": true,
+   "named": [
+    "c002-p0003",
+    "c003-h",
+    "c005-p0006",
+    "c008-p0021"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "fort-reliance",
+   "name": "Fort Reliance",
+   "lat": 64.14,
+   "lon": -139.49,
+   "region": "Yukon River country",
+   "about": "An early trading post a few miles below where Dawson grew up.",
+   "approx": true,
+   "named": [
+    "c003-p0011"
+   ],
+   "first": "c003-p0011"
+  },
+  {
+   "id": "circle-city",
+   "name": "Circle City",
+   "lat": 65.83,
+   "lon": -144.06,
+   "region": "Yukon River country",
+   "about": "The big camp of the Alaskan Yukon before the Klondike strike.",
+   "major": true,
+   "named": [
+    "c005-p0077",
+    "c008-p0005"
+   ],
+   "first": "c005-p0077"
+  },
+  {
+   "id": "fort-yukon",
+   "name": "Fort Yukon",
+   "lat": 66.56,
+   "lon": -145.27,
+   "region": "Yukon River country",
+   "about": "A trading post on the Arctic Circle, where the Porcupine meets the Yukon.",
+   "named": [
+    "c001-p0013"
+   ],
+   "first": "c001-p0013"
+  },
+  {
+   "id": "minook",
+   "name": "Minook",
+   "lat": 65.5,
+   "lon": -150.17,
+   "region": "Yukon River country",
+   "about": "A settlement on the middle Yukon, part of Father Roubeau’s charge.",
+   "approx": true,
+   "named": [
+    "c006-p0155"
+   ],
+   "first": "c006-p0155"
+  },
+  {
+   "id": "nuklukyeto",
+   "name": "Nuklukyeto",
+   "lat": 65.17,
+   "lon": -152.08,
+   "region": "Yukon River country",
+   "about": "A trading post near the mouth of the Tanana.",
+   "approx": true,
+   "named": [
+    "c001-p0032",
+    "c005-p0008"
+   ],
+   "first": "c001-p0032"
+  },
+  {
+   "id": "tanana",
+   "name": "Upper Tanana",
+   "lat": 63.3,
+   "lon": -143.0,
+   "region": "Yukon River country",
+   "about": "The country of the Tanana River, a great southern branch of the Yukon.",
+   "approx": true,
+   "named": [
+    "c001-p0032",
+    "c002-p0004",
+    "c005-p0004"
+   ],
+   "first": "c001-p0032"
+  },
+  {
+   "id": "nulato",
+   "name": "Nulato",
+   "lat": 64.72,
+   "lon": -158.1,
+   "region": "Yukon River country",
+   "about": "An old Russian post and mission on the lower Yukon.",
+   "named": [
+    "c003-p0022"
+   ],
+   "first": "c003-p0022"
+  },
+  {
+   "id": "holy-cross",
+   "name": "Holy Cross Mission",
+   "lat": 62.2,
+   "lon": -159.77,
+   "region": "Yukon River country",
+   "about": "A Catholic mission on the lower Yukon, where Madeline was raised.",
+   "named": [
+    "c008-p0002"
+   ],
+   "first": "c008-p0002"
+  },
+  {
+   "id": "stuart",
+   "name": "Stuart River",
+   "lat": 63.29,
+   "lon": -139.42,
+   "region": "Yukon River country",
+   "about": "A river joining the Yukon above Dawson; Malemute Kid has a cabin near it.",
+   "major": true,
+   "named": [
+    "c002-p0003",
+    "c006-p0008",
+    "c008-p0015",
+    "c009-p0037"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "selkirk",
+   "name": "Fort Selkirk",
+   "lat": 62.78,
+   "lon": -137.39,
+   "region": "Yukon River country",
+   "about": "An old post where the Pelly meets the upper Yukon.",
+   "named": [
+    "c006-p0008"
+   ],
+   "first": "c005-p0052"
+  },
+  {
+   "id": "five-fingers",
+   "name": "Five Finger Rapids",
+   "lat": 62.27,
+   "lon": -136.35,
+   "region": "Yukon River country",
+   "about": "Rock pillars that split the upper Yukon into narrow channels.",
+   "named": [
+    "c005-p0048",
+    "c006-p0002"
+   ],
+   "first": "c005-p0048"
+  },
+  {
+   "id": "little-salmon",
+   "name": "Little Salmon",
+   "lat": 62.05,
+   "lon": -135.7,
+   "region": "Yukon River country",
+   "about": "A stopping place on the upper river trail.",
+   "approx": true,
+   "named": [
+    "c005-p0052"
+   ],
+   "first": "c005-p0052"
+  },
+  {
+   "id": "hootalinqua",
+   "name": "Hootalinqua",
+   "lat": 61.58,
+   "lon": -134.9,
+   "region": "Yukon River country",
+   "about": "A stopping place where the Teslin River comes in.",
+   "named": [
+    "c005-p0052"
+   ],
+   "first": "c005-p0052"
+  },
+  {
+   "id": "laberge",
+   "name": "Lake Le Barge",
+   "lat": 61.2,
+   "lon": -135.18,
+   "region": "Yukon River country",
+   "about": "A long lake on the upper Yukon route, now Lake Laberge.",
+   "named": [
+    "c005-p0048"
+   ],
+   "first": "c005-p0048"
+  },
+  {
+   "id": "white-horse",
+   "name": "White Horse Rapids",
+   "lat": 60.73,
+   "lon": -135.06,
+   "region": "Yukon River country",
+   "about": "Notorious rapids on the upper Yukon, near present Whitehorse.",
+   "named": [
+    "c006-p0067"
+   ],
+   "first": "c006-p0067"
+  },
+  {
+   "id": "dyea",
+   "name": "Dyea",
+   "lat": 59.5,
+   "lon": -135.36,
+   "region": "Yukon River country",
+   "about": "The tidewater landing at the foot of the Chilkoot Pass.",
+   "named": [
+    "c006-p0069"
+   ],
+   "first": "c006-p0069"
+  },
+  {
+   "id": "mayo",
+   "name": "Mayo River",
+   "lat": 63.59,
+   "lon": -135.9,
+   "region": "Yukon River country",
+   "about": "A branch of the Stuart River, far up toward the mountains.",
+   "approx": true,
+   "named": [
+    "c009-p0133"
+   ],
+   "first": "c007-p0012"
+  },
+  {
+   "id": "edmonton",
+   "name": "Edmonton",
+   "lat": 53.54,
+   "lon": -113.49,
+   "region": "The way north through Canada",
+   "about": "Starting point of the overland routes to the Klondike.",
+   "major": true,
+   "named": [
+    "c004-p0003"
+   ],
+   "first": "c004-p0003"
+  },
+  {
+   "id": "athabasca",
+   "name": "Lake Athabasca",
+   "lat": 59.2,
+   "lon": -109.5,
+   "region": "The way north through Canada",
+   "about": "A great lake on the northern water route.",
+   "named": [
+    "c004-p0006"
+   ],
+   "first": "c004-p0006"
+  },
+  {
+   "id": "great-slave",
+   "name": "Great Slave Lake",
+   "lat": 61.6,
+   "lon": -114.0,
+   "region": "The way north through Canada",
+   "about": "Where the party buys dogs and enters the Mackenzie River.",
+   "named": [
+    "c004-p0008"
+   ],
+   "first": "c004-p0006"
+  },
+  {
+   "id": "great-bear",
+   "name": "Great Bear Lake",
+   "lat": 65.8,
+   "lon": -121.0,
+   "region": "The way north through Canada",
+   "about": "A vast lake draining into the Mackenzie.",
+   "named": [
+    "c004-p0008"
+   ],
+   "first": "c004-p0006"
+  },
+  {
+   "id": "good-hope",
+   "name": "Fort Good Hope",
+   "lat": 66.26,
+   "lon": -128.63,
+   "region": "The way north through Canada",
+   "about": "A trading post on the lower Mackenzie.",
+   "named": [
+    "c004-p0008"
+   ],
+   "first": "c004-p0006"
+  },
+  {
+   "id": "peel",
+   "name": "Peel River",
+   "lat": 67.43,
+   "lon": -134.88,
+   "region": "The way north through Canada",
+   "about": "The stream the party works up from the Mackenzie delta; the story calls it the Little Peel.",
+   "approx": true,
+   "named": [
+    "c004-p0009"
+   ],
+   "first": "c004-p0006"
+  },
+  {
+   "id": "porcupine",
+   "name": "Porcupine River",
+   "lat": 67.4,
+   "lon": -139.5,
+   "region": "The way north through Canada",
+   "about": "A branch of the Yukon; the old cabin stands beside it.",
+   "approx": true,
+   "named": [
+    "c004-p0010",
+    "c006-p0156"
+   ],
+   "first": "c004-p0006"
+  },
+  {
+   "id": "point-barrow",
+   "name": "Point Barrow",
+   "lat": 71.39,
+   "lon": -156.48,
+   "region": "Alaska coast and the Bering Sea",
+   "about": "The northern tip of Alaska.",
+   "named": [
+    "c006-p0156"
+   ],
+   "first": "c006-p0156"
+  },
+  {
+   "id": "golovin",
+   "name": "Golovin Bay",
+   "lat": 64.54,
+   "lon": -163.03,
+   "region": "Alaska coast and the Bering Sea",
+   "about": "A bay on the north side of Norton Sound, with a Swedish mission.",
+   "named": [
+    "c009-p0032"
+   ],
+   "first": "c009-p0032"
+  },
+  {
+   "id": "st-michael",
+   "name": "St. Michael",
+   "lat": 63.48,
+   "lon": -162.04,
+   "region": "Alaska coast and the Bering Sea",
+   "about": "The port near the Yukon’s mouth.",
+   "named": [
+    "c009-p0032"
+   ],
+   "first": "c009-p0032"
+  },
+  {
+   "id": "pastilik",
+   "name": "Pastilik",
+   "lat": 63.0,
+   "lon": -163.2,
+   "region": "Alaska coast and the Bering Sea",
+   "about": "A small place at the edge of the Yukon delta.",
+   "approx": true,
+   "named": [
+    "c009-p0028"
+   ],
+   "first": "c009-p0028"
+  },
+  {
+   "id": "nunivak",
+   "name": "Nunivak Island",
+   "lat": 60.1,
+   "lon": -166.4,
+   "region": "Alaska coast and the Bering Sea",
+   "about": "A large island in the Bering Sea.",
+   "named": [
+    "c009-p0034"
+   ],
+   "first": "c009-p0034"
+  },
+  {
+   "id": "pribilofs",
+   "name": "Pribilof Islands",
+   "lat": 57.1,
+   "lon": -170.3,
+   "region": "Alaska coast and the Bering Sea",
+   "about": "Fur seal breeding grounds in the Bering Sea.",
+   "major": true,
+   "named": [
+    "c009-p0119"
+   ],
+   "first": "c009-p0119"
+  },
+  {
+   "id": "akatan",
+   "name": "Akatan",
+   "lat": 54.1,
+   "lon": -165.8,
+   "region": "Alaska coast and the Bering Sea",
+   "about": "A small Aleutian island of fishers and hunters, as the story tells it. Its spot on the map is a guess.",
+   "approx": true,
+   "named": [
+    "c009-p0094"
+   ],
+   "first": "c009-p0094"
+  },
+  {
+   "id": "unalaska",
+   "name": "Unalaska",
+   "lat": 53.87,
+   "lon": -166.54,
+   "region": "Alaska coast and the Bering Sea",
+   "about": "The chief harbor of the Aleutians.",
+   "major": true,
+   "named": [
+    "c009-p0114"
+   ],
+   "first": "c009-p0114"
+  },
+  {
+   "id": "kodiak",
+   "name": "Kodiak",
+   "lat": 57.79,
+   "lon": -152.41,
+   "region": "Alaska coast and the Bering Sea",
+   "about": "A large island off southern Alaska, spelled Kadiak in the story.",
+   "named": [
+    "c009-p0114"
+   ],
+   "first": "c009-p0114"
+  },
+  {
+   "id": "chignik",
+   "name": "Chignik",
+   "lat": 56.3,
+   "lon": -158.4,
+   "region": "Alaska coast and the Bering Sea",
+   "about": "A bay on the Alaska Peninsula.",
+   "named": [
+    "c009-p0096"
+   ],
+   "first": "c009-p0096"
+  },
+  {
+   "id": "unimak",
+   "name": "Unimak",
+   "lat": 54.8,
+   "lon": -164.0,
+   "region": "Alaska coast and the Bering Sea",
+   "about": "The easternmost large island of the Aleutians.",
+   "named": [
+    "c009-p0096"
+   ],
+   "first": "c009-p0096"
+  },
+  {
+   "id": "edo",
+   "name": "Edo Bay",
+   "lat": 35.4,
+   "lon": 139.8,
+   "region": "Farther afield",
+   "about": "Tokyo Bay, under Tokyo’s old name.",
+   "major": true,
+   "named": [
+    "c009-p0121"
+   ],
+   "first": "c009-p0121"
+  },
+  {
+   "id": "copper",
+   "name": "Copper Island",
+   "lat": 54.7,
+   "lon": 167.6,
+   "region": "Farther afield",
+   "about": "One of Russia’s Commander Islands, a sealing ground.",
+   "named": [
+    "c009-p0122"
+   ],
+   "first": "c009-p0121"
+  },
+  {
+   "id": "kootenay",
+   "name": "Kootenay country",
+   "lat": 49.6,
+   "lon": -116.9,
+   "region": "Farther afield",
+   "about": "A mining district in southeastern British Columbia.",
+   "approx": true,
+   "named": [
+    "c009-p0049"
+   ],
+   "first": "c009-p0049"
+  },
+  {
+   "id": "cripple-creek",
+   "name": "Cripple Creek",
+   "lat": 38.75,
+   "lon": -105.18,
+   "region": "Farther afield",
+   "about": "A Colorado gold town.",
+   "named": [
+    "c009-p0050"
+   ],
+   "first": "c009-p0050"
+  },
+  {
+   "id": "london",
+   "name": "London, England",
+   "lat": 51.51,
+   "lon": -0.13,
+   "region": "Farther afield",
+   "about": "Where money for mining companies was raised.",
+   "named": [
+    "c009-p0128"
+   ],
+   "first": "c009-p0128"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.86,
+   "lon": 2.35,
+   "region": "Farther afield",
+   "about": "Host of the world’s fair of 1900.",
+   "named": [
+    "c006-p0073"
+   ],
+   "first": "c006-p0073"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0013",
+   "kind": "mention",
+   "place": "fort-yukon"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "scene",
+   "place": "forty-mile"
+  },
+  {
+   "at": "c002-p0003",
+   "kind": "mention",
+   "place": "forty-mile"
+  },
+  {
+   "at": "c002-p0004",
+   "kind": "scene",
+   "place": "tanana"
+  },
+  {
+   "at": "c003-p0011",
+   "kind": "mention",
+   "place": "fort-reliance"
+  },
+  {
+   "at": "c003-p0022",
+   "kind": "mention",
+   "place": "nulato"
+  },
+  {
+   "at": "c003-p0034",
+   "kind": "scene",
+   "place": "forty-mile"
+  },
+  {
+   "at": "c004-p0006",
+   "kind": "scene",
+   "place": "athabasca"
+  },
+  {
+   "at": "c004-p0006",
+   "kind": "route",
+   "route": [
+    "edmonton",
+    "athabasca",
+    "great-slave",
+    "great-bear",
+    "good-hope",
+    "peel",
+    "porcupine"
+   ],
+   "label": "The long way to the Klondike"
+  },
+  {
+   "at": "c004-p0008",
+   "kind": "scene",
+   "place": "great-slave"
+  },
+  {
+   "at": "c004-p0039",
+   "kind": "scene",
+   "place": "porcupine"
+  },
+  {
+   "at": "c005-p0008",
+   "kind": "mention",
+   "place": "nuklukyeto"
+  },
+  {
+   "at": "c005-p0028",
+   "kind": "mention",
+   "place": "dawson"
+  },
+  {
+   "at": "c005-p0052",
+   "kind": "route",
+   "route": [
+    "dawson",
+    "selkirk",
+    "five-fingers",
+    "little-salmon",
+    "hootalinqua",
+    "laberge"
+   ],
+   "label": "Westondale’s road up the Yukon"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "route",
+   "route": [
+    "five-fingers",
+    "selkirk",
+    "stuart",
+    "dawson"
+   ],
+   "label": "The Benthams’ way to Dawson"
+  },
+  {
+   "at": "c006-p0008",
+   "kind": "scene",
+   "place": "stuart"
+  },
+  {
+   "at": "c006-p0032",
+   "kind": "scene",
+   "place": "dawson"
+  },
+  {
+   "at": "c006-p0155",
+   "kind": "scene",
+   "place": "dawson"
+  },
+  {
+   "at": "c006-p0155",
+   "kind": "mention",
+   "place": "minook"
+  },
+  {
+   "at": "c006-p0156",
+   "kind": "mention",
+   "place": "point-barrow"
+  },
+  {
+   "at": "c007-p0012",
+   "kind": "scene",
+   "place": "mayo"
+  },
+  {
+   "at": "c008-p0004",
+   "kind": "mention",
+   "place": "holy-cross"
+  },
+  {
+   "at": "c008-p0005",
+   "kind": "scene",
+   "place": "circle-city"
+  },
+  {
+   "at": "c008-p0013",
+   "kind": "scene",
+   "place": "stuart"
+  },
+  {
+   "at": "c008-p0052",
+   "kind": "scene",
+   "place": "dawson"
+  },
+  {
+   "at": "c009-p0004",
+   "kind": "scene",
+   "place": "stuart"
+  },
+  {
+   "at": "c009-p0032",
+   "kind": "mention",
+   "place": "golovin"
+  },
+  {
+   "at": "c009-p0050",
+   "kind": "mention",
+   "place": "cripple-creek"
+  },
+  {
+   "at": "c009-p0096",
+   "kind": "mention",
+   "place": "akatan"
+  },
+  {
+   "at": "c009-p0114",
+   "kind": "route",
+   "route": [
+    "akatan",
+    "unalaska",
+    "kodiak"
+   ],
+   "label": "Naass leaves home, going east"
+  },
+  {
+   "at": "c009-p0121",
+   "kind": "route",
+   "route": [
+    "pribilofs",
+    "edo",
+    "copper"
+   ],
+   "label": "Hunting the seal herds"
+  },
+  {
+   "at": "c009-p0125",
+   "kind": "route",
+   "route": [
+    "golovin",
+    "pastilik",
+    "nunivak"
+   ],
+   "label": "Back to Alaska, and south"
+  },
+  {
+   "at": "c009-p0130",
+   "kind": "route",
+   "route": [
+    "kootenay",
+    "dawson"
+   ],
+   "label": "North to the Yukon"
+  },
+  {
+   "at": "c009-p0132",
+   "kind": "route",
+   "route": [
+    "dawson",
+    "stuart",
+    "mayo"
+   ],
+   "label": "East up the Stuart"
+  }
+ ]
+}

@@ -1,0 +1,560 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Bardelys’s road from Paris to Languedoc in 1632.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; route lines join the stops and do not follow the old roads. Lavedan is invented and placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "paris",
+ "author": "Sabatini",
+ "view": {
+  "center": [
+   1.5,
+   46.0
+  ],
+  "zoom": 5,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.851,
+   "lon": 2.34,
+   "region": "north",
+   "about": "Where Bardelys keeps his great house and where the wager is laid.",
+   "major": true,
+   "named": [
+    "c001-p0018",
+    "c002-p0012",
+    "c003-p0002",
+    "c004-p0031",
+    "c005-p0052",
+    "c006-p0001",
+    "c007-p0013",
+    "c008-p0002",
+    "c009-p0005",
+    "c011-p0036",
+    "c012-p0045",
+    "c013-p0019",
+    "c016-p0011",
+    "c019-p0003"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "picardy",
+   "name": "Picardy",
+   "lat": 49.9,
+   "lon": 2.3,
+   "region": "north",
+   "about": "The northern province where Bardelys’s estates lie, the stake in the wager.",
+   "approx": true,
+   "named": [
+    "c001-p0060",
+    "c009-p0010",
+    "c012-p0007",
+    "c013-p0001",
+    "c015-p0036",
+    "c017-p0043",
+    "c019-p0003",
+    "c021-p0066"
+   ],
+   "first": "c001-p0060"
+  },
+  {
+   "id": "beaugency",
+   "name": "Beaugency",
+   "lat": 47.778,
+   "lon": 1.632,
+   "region": "north",
+   "about": "A town on the Loire where Bardelys has a small property.",
+   "named": [
+    "c009-p0011",
+    "c017-p0038",
+    "c019-p0086",
+    "c021-p0068"
+   ],
+   "first": "c009-p0011"
+  },
+  {
+   "id": "tours",
+   "name": "Tours",
+   "lat": 47.394,
+   "lon": 0.685,
+   "region": "north",
+   "about": "Near here, at Pont-le-Duc, lives Bardelys’s cousin.",
+   "named": [
+    "c003-p0002"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "montauban",
+   "name": "Montauban",
+   "lat": 44.018,
+   "lon": 1.355,
+   "region": "south",
+   "about": "Where Bardelys lodges at the Auberge de Navarre.",
+   "named": [
+    "c003-p0004"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "mirepoix",
+   "name": "Mirepoix",
+   "lat": 43.9,
+   "lon": 1.29,
+   "region": "south",
+   "about": "A hamlet with a humble inn, a few miles from Lavedan. Placed as the story has it, not at the larger town of Mirepoix in Ariège.",
+   "approx": true,
+   "named": [
+    "c004-p0006",
+    "c005-p0017",
+    "c010-p0017",
+    "c013-p0046"
+   ],
+   "first": "c004-p0006"
+  },
+  {
+   "id": "lavedan",
+   "name": "Lavedan",
+   "lat": 43.87,
+   "lon": 1.21,
+   "region": "south",
+   "about": "The Vicomte’s chateau beside the Garonne, an invented house placed roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0024",
+    "c002-p0021",
+    "c003-p0004",
+    "c004-p0002",
+    "c005-h",
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0002",
+    "c009-p0009",
+    "c010-p0015",
+    "c011-p0005",
+    "c012-p0011",
+    "c013-p0047",
+    "c014-p0008",
+    "c015-p0008",
+    "c017-p0001",
+    "c018-p0001",
+    "c019-p0002",
+    "c020-p0004",
+    "c021-p0014",
+    "c022-p0002"
+   ],
+   "first": "c001-p0024"
+  },
+  {
+   "id": "castelnaudary",
+   "name": "Castelnaudary",
+   "lat": 43.318,
+   "lon": 1.954,
+   "region": "south",
+   "about": "Where the rebels were defeated on September 1, 1632.",
+   "named": [
+    "c003-p0005",
+    "c005-p0010",
+    "c012-p0024"
+   ],
+   "first": "c003-p0005"
+  },
+  {
+   "id": "beziers",
+   "name": "Béziers",
+   "lat": 43.344,
+   "lon": 3.215,
+   "region": "south",
+   "about": "From here Montmorency’s duchess hastens to him.",
+   "named": [
+    "c003-p0006"
+   ],
+   "first": "c003-p0006"
+  },
+  {
+   "id": "auch",
+   "name": "Auch",
+   "lat": 43.646,
+   "lon": 0.586,
+   "region": "south",
+   "about": "Where the Vicomtesse’s relatives live.",
+   "named": [
+    "c005-p0052",
+    "c012-p0093"
+   ],
+   "first": "c005-p0052"
+  },
+  {
+   "id": "pau",
+   "name": "Pau",
+   "lat": 43.295,
+   "lon": -0.371,
+   "region": "south",
+   "about": "A town near the Pyrenees.",
+   "named": [
+    "c007-p0023"
+   ],
+   "first": "c007-p0023"
+  },
+  {
+   "id": "carcassonne",
+   "name": "Carcassonne",
+   "lat": 43.213,
+   "lon": 2.353,
+   "region": "south",
+   "about": "A walled city on the road toward Spain.",
+   "named": [
+    "c010-p0058"
+   ],
+   "first": "c010-p0058"
+  },
+  {
+   "id": "grenade",
+   "name": "Grenade",
+   "lat": 43.771,
+   "lon": 1.293,
+   "region": "south",
+   "about": "A small town on the Garonne north of Toulouse, with the Hotel de la Couronne.",
+   "named": [
+    "c008-p0017",
+    "c009-p0006",
+    "c010-p0001",
+    "c012-p0094",
+    "c015-p0044",
+    "c017-p0052",
+    "c020-p0009"
+   ],
+   "first": "c008-p0017"
+  },
+  {
+   "id": "lespinasse",
+   "name": "Lespinasse",
+   "lat": 43.712,
+   "lon": 1.385,
+   "region": "south",
+   "about": "A village on the road to Toulouse.",
+   "named": [
+    "c020-p0009"
+   ],
+   "first": "c020-p0001"
+  },
+  {
+   "id": "fenouillet",
+   "name": "Fenouillet",
+   "lat": 43.681,
+   "lon": 1.393,
+   "region": "south",
+   "about": "The last halt before Toulouse, with a post-house.",
+   "named": [
+    "c011-p0015",
+    "c020-p0009"
+   ],
+   "first": "c011-p0015"
+  },
+  {
+   "id": "blagnac",
+   "name": "Blagnac",
+   "lat": 43.637,
+   "lon": 1.393,
+   "region": "south",
+   "about": "A village just outside Toulouse, with an inn called the Star.",
+   "named": [
+    "c020-h"
+   ],
+   "first": "c020-h"
+  },
+  {
+   "id": "toulouse",
+   "name": "Toulouse",
+   "lat": 43.604,
+   "lon": 1.444,
+   "region": "south",
+   "about": "Capital of Languedoc, where the rebels are tried.",
+   "major": true,
+   "named": [
+    "c003-p0004",
+    "c004-p0048",
+    "c005-p0011",
+    "c007-p0131",
+    "c009-p0030",
+    "c010-p0042",
+    "c011-p0002",
+    "c012-h",
+    "c013-p0007",
+    "c014-p0020",
+    "c015-p0040",
+    "c016-p0057",
+    "c017-p0001",
+    "c018-p0024",
+    "c019-p0031",
+    "c020-p0004",
+    "c021-p0002"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "lyons",
+   "name": "Lyon",
+   "lat": 45.764,
+   "lon": 4.836,
+   "region": "south",
+   "about": "On the King’s road south.",
+   "named": [
+    "c012-p0111",
+    "c013-p0007"
+   ],
+   "first": "c012-p0111"
+  },
+  {
+   "id": "spain",
+   "name": "Spain",
+   "lat": 42.6,
+   "lon": 0.7,
+   "region": "south",
+   "about": "Across the Pyrenees, a refuge for fugitives.",
+   "approx": true,
+   "named": [
+    "c002-p0019",
+    "c008-p0016",
+    "c009-p0011",
+    "c010-p0058",
+    "c011-p0001",
+    "c021-p0062",
+    "c022-p0007"
+   ],
+   "first": "c002-p0019"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c001-p0060",
+   "kind": "mention",
+   "place": "picardy"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "route",
+   "route": [
+    "paris",
+    "tours"
+   ],
+   "label": "South from Paris into Touraine"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "scene",
+   "place": "tours"
+  },
+  {
+   "at": "c003-p0004",
+   "kind": "scene",
+   "place": "montauban"
+  },
+  {
+   "at": "c003-p0004",
+   "kind": "route",
+   "route": [
+    "tours",
+    "montauban"
+   ],
+   "label": "On to Montauban"
+  },
+  {
+   "at": "c003-p0005",
+   "kind": "mention",
+   "place": "castelnaudary"
+  },
+  {
+   "at": "c003-p0006",
+   "kind": "mention",
+   "place": "beziers"
+  },
+  {
+   "at": "c004-p0006",
+   "kind": "scene",
+   "place": "mirepoix"
+  },
+  {
+   "at": "c004-p0006",
+   "kind": "route",
+   "route": [
+    "montauban",
+    "mirepoix",
+    "lavedan"
+   ],
+   "label": "The night ride to Lavedan"
+  },
+  {
+   "at": "c004-p0027",
+   "kind": "scene",
+   "place": "lavedan"
+  },
+  {
+   "at": "c005-p0052",
+   "kind": "mention",
+   "place": "auch"
+  },
+  {
+   "at": "c007-p0023",
+   "kind": "mention",
+   "place": "pau"
+  },
+  {
+   "at": "c009-p0011",
+   "kind": "mention",
+   "place": "beaugency"
+  },
+  {
+   "at": "c009-p0011",
+   "kind": "mention",
+   "place": "spain"
+  },
+  {
+   "at": "c009-p0059",
+   "kind": "route",
+   "route": [
+    "lavedan",
+    "grenade"
+   ],
+   "label": "Under arrest to Grenade"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "scene",
+   "place": "grenade"
+  },
+  {
+   "at": "c010-p0058",
+   "kind": "mention",
+   "place": "carcassonne"
+  },
+  {
+   "at": "c011-p0015",
+   "kind": "scene",
+   "place": "fenouillet"
+  },
+  {
+   "at": "c011-p0015",
+   "kind": "route",
+   "route": [
+    "grenade",
+    "fenouillet",
+    "toulouse"
+   ],
+   "label": "Along the Garonne to Toulouse"
+  },
+  {
+   "at": "c011-p0064",
+   "kind": "scene",
+   "place": "toulouse"
+  },
+  {
+   "at": "c012-p0111",
+   "kind": "mention",
+   "place": "lyons"
+  },
+  {
+   "at": "c017-p0052",
+   "kind": "route",
+   "route": [
+    "toulouse",
+    "grenade"
+   ],
+   "label": "Leaving Toulouse"
+  },
+  {
+   "at": "c017-p0073",
+   "kind": "route",
+   "route": [
+    "grenade",
+    "lavedan"
+   ],
+   "label": "North to Lavedan"
+  },
+  {
+   "at": "c018-p0002",
+   "kind": "scene",
+   "place": "lavedan"
+  },
+  {
+   "at": "c020-p0001",
+   "kind": "route",
+   "route": [
+    "lavedan",
+    "grenade",
+    "lespinasse",
+    "fenouillet",
+    "blagnac"
+   ],
+   "label": "The ride through the storm"
+  },
+  {
+   "at": "c020-p0015",
+   "kind": "scene",
+   "place": "blagnac"
+  },
+  {
+   "at": "c021-p0002",
+   "kind": "scene",
+   "place": "toulouse"
+  },
+  {
+   "at": "c021-p0002",
+   "kind": "route",
+   "route": [
+    "blagnac",
+    "toulouse"
+   ],
+   "label": "Into Toulouse"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "scene",
+   "place": "lavedan"
+  },
+  {
+   "at": "c022-p0002",
+   "kind": "route",
+   "route": [
+    "toulouse",
+    "lavedan"
+   ],
+   "label": "Back to Lavedan"
+  }
+ ]
+}

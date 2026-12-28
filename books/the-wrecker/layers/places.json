@@ -1,0 +1,537 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Loudon’s wanderings between Europe, America, and the Pacific.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow anyone’s actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "taiohae",
+ "trail": false,
+ "author": "Stevenson and Osbourne",
+ "view": {
+  "world": true,
+  "center": [
+   -150,
+   20
+  ],
+  "zoom": 1.3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "taiohae",
+   "name": "Tai-o-hae",
+   "lat": -8.911,
+   "lon": -140.1,
+   "region": "The Pacific",
+   "about": "Chief village of Nuku Hiva in the Marquesas, where the story is told.",
+   "major": true,
+   "named": [
+    "c001-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.953,
+   "lon": -3.189,
+   "region": "Britain",
+   "about": "Home of Loudon’s mother’s family.",
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c004-p0071",
+    "c005-p0001",
+    "c007-p0051",
+    "c019-p0077"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "Where Loudon studies sculpture.",
+   "major": true,
+   "named": [
+    "c001-p0051",
+    "c002-p0023",
+    "c003-p0001",
+    "c004-p0012",
+    "c005-p0001",
+    "c006-h",
+    "c007-p0057",
+    "c008-p0081",
+    "c009-p0004",
+    "c017-p0025",
+    "c019-p0068",
+    "c020-p0034",
+    "c023-p0042",
+    "c027-p0022"
+   ],
+   "first": "c001-p0051"
+  },
+  {
+   "id": "barbizon",
+   "name": "Barbizon",
+   "lat": 48.444,
+   "lon": 2.606,
+   "region": "France",
+   "about": "A painters’ village by the forest of Fontainebleau.",
+   "named": [
+    "c005-p0006",
+    "c021-p0055",
+    "c022-p0001",
+    "c027-p0002"
+   ],
+   "first": "c005-p0006"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Britain",
+   "about": "On Loudon’s way from Paris to Scotland.",
+   "named": [
+    "c001-p0066",
+    "c005-p0015",
+    "c006-p0051",
+    "c007-p0057",
+    "c010-p0006",
+    "c011-p0014",
+    "c020-p0014",
+    "c021-p0004",
+    "c025-p0001"
+   ],
+   "first": "c001-p0066"
+  },
+  {
+   "id": "sacramento",
+   "name": "Sacramento",
+   "lat": 38.581,
+   "lon": -121.494,
+   "region": "America",
+   "about": "Capital of California, on the overland railroad.",
+   "named": [
+    "c007-p0062"
+   ],
+   "first": "c007-p0062"
+  },
+  {
+   "id": "sanfrancisco",
+   "name": "San Francisco",
+   "lat": 37.775,
+   "lon": -122.419,
+   "region": "America",
+   "about": "The booming port where Pinkerton does business.",
+   "major": true,
+   "named": [
+    "c006-p0046",
+    "c007-p0057",
+    "c008-p0007",
+    "c009-p0001",
+    "c010-p0024",
+    "c011-p0003",
+    "c012-p0037",
+    "c013-p0022",
+    "c014-p0005",
+    "c015-p0052",
+    "c016-p0032",
+    "c017-p0011",
+    "c019-p0001",
+    "c020-p0002",
+    "c022-p0015",
+    "c025-p0001",
+    "c026-p0126",
+    "c027-p0002"
+   ],
+   "first": "c006-p0046"
+  },
+  {
+   "id": "calistoga",
+   "name": "Calistoga",
+   "lat": 38.579,
+   "lon": -122.58,
+   "region": "America",
+   "about": "A spa town at the head of the Napa Valley.",
+   "named": [
+    "c020-p0001"
+   ],
+   "first": "c020-p0001"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "America",
+   "about": "The port for the Atlantic crossing.",
+   "named": [
+    "c002-p0012",
+    "c006-p0022",
+    "c020-p0036"
+   ],
+   "first": "c002-p0012"
+  },
+  {
+   "id": "midway",
+   "name": "Midway Island",
+   "lat": 28.208,
+   "lon": -177.377,
+   "region": "The Pacific",
+   "about": "A low coral atoll far northwest of Hawaii.",
+   "major": true,
+   "named": [
+    "c009-p0020",
+    "c010-p0006",
+    "c011-p0018",
+    "c012-p0007",
+    "c014-p0011",
+    "c015-p0044",
+    "c016-p0002",
+    "c017-p0001",
+    "c018-p0013",
+    "c020-p0003",
+    "c021-p0024",
+    "c022-p0018",
+    "c024-p0075",
+    "c026-p0144"
+   ],
+   "first": "c009-p0020"
+  },
+  {
+   "id": "honolulu",
+   "name": "Honolulu",
+   "lat": 21.307,
+   "lon": -157.858,
+   "region": "The Pacific",
+   "about": "Capital of the Hawaiian kingdom.",
+   "major": true,
+   "named": [
+    "c001-p0061",
+    "c011-p0035",
+    "c012-p0007",
+    "c013-p0004",
+    "c014-p0002",
+    "c015-p0025",
+    "c016-p0032",
+    "c017-p0003",
+    "c018-p0002",
+    "c020-p0023",
+    "c024-p0088"
+   ],
+   "first": "c001-p0061"
+  },
+  {
+   "id": "butaritari",
+   "name": "Butaritari",
+   "lat": 3.07,
+   "lon": 172.79,
+   "region": "The Pacific",
+   "about": "A trading atoll in the Gilbert Islands, now part of Kiribati.",
+   "named": [
+    "c024-p0001",
+    "c027-p0015"
+   ],
+   "first": "c024-p0001"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.868,
+   "lon": 151.209,
+   "region": "Australia",
+   "about": "The great port of New South Wales.",
+   "major": true,
+   "named": [
+    "c009-p0004",
+    "c015-p0030",
+    "c023-p0010",
+    "c024-p0001",
+    "c025-p0012",
+    "c026-p0027",
+    "c027-p0006"
+   ],
+   "first": "c009-p0004"
+  },
+  {
+   "id": "clifton",
+   "name": "South Clifton",
+   "lat": -34.261,
+   "lon": 150.97,
+   "region": "Australia",
+   "about": "A spot on the coast south of Sydney where a railway was being built.",
+   "named": [
+    "c023-p0033",
+    "c027-p0020"
+   ],
+   "first": "c023-p0033"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.408,
+   "lon": -2.992,
+   "region": "Britain",
+   "about": "England’s great Atlantic port.",
+   "named": [
+    "c020-p0073"
+   ],
+   "first": "c020-p0035"
+  },
+  {
+   "id": "chester",
+   "name": "Chester",
+   "lat": 53.191,
+   "lon": -2.892,
+   "region": "Britain",
+   "about": "A walled cathedral city.",
+   "named": [
+    "c020-p0073"
+   ],
+   "first": "c020-p0073"
+  },
+  {
+   "id": "gloucester",
+   "name": "Gloucester",
+   "lat": 51.865,
+   "lon": -2.245,
+   "region": "Britain",
+   "about": "A cathedral city near the Severn.",
+   "named": [
+    "c020-p0073"
+   ],
+   "first": "c020-p0073"
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "lat": 51.454,
+   "lon": -2.588,
+   "region": "Britain",
+   "about": "A port city in the west of England.",
+   "named": [
+    "c020-p0073"
+   ],
+   "first": "c020-p0073"
+  },
+  {
+   "id": "stallbridge",
+   "name": "Stallbridge-le-Carthew",
+   "lat": 50.96,
+   "lon": -2.38,
+   "region": "Britain",
+   "about": "The Carthews’ country seat in Dorset. The name borrows from the real village of Stallbridge.",
+   "fictional": true,
+   "named": [
+    "c018-p0046",
+    "c020-p0082",
+    "c021-h",
+    "c023-p0002"
+   ],
+   "first": "c018-p0046"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "taiohae"
+  },
+  {
+   "at": "c002-p0023",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "mention",
+   "place": "edinburgh"
+  },
+  {
+   "at": "c005-p0015",
+   "kind": "mention",
+   "place": "barbizon"
+  },
+  {
+   "at": "c006-p0051",
+   "kind": "route",
+   "route": [
+    "paris",
+    "london"
+   ],
+   "label": "Paris to London"
+  },
+  {
+   "at": "c007-p0051",
+   "kind": "route",
+   "route": [
+    "london",
+    "edinburgh"
+   ],
+   "label": "To Edinburgh"
+  },
+  {
+   "at": "c007-p0062",
+   "kind": "route",
+   "route": [
+    "edinburgh",
+    "sacramento",
+    "sanfrancisco"
+   ],
+   "label": "West to California"
+  },
+  {
+   "at": "c009-p0020",
+   "kind": "mention",
+   "place": "midway"
+  },
+  {
+   "at": "c013-h",
+   "kind": "route",
+   "route": [
+    "sanfrancisco",
+    "midway"
+   ],
+   "label": "The Norah Creina to Midway"
+  },
+  {
+   "at": "c014-h",
+   "kind": "mention",
+   "place": "midway"
+  },
+  {
+   "at": "c017-h",
+   "kind": "route",
+   "route": [
+    "midway",
+    "honolulu"
+   ],
+   "label": "To Honolulu"
+  },
+  {
+   "at": "c018-p0047",
+   "kind": "mention",
+   "place": "stallbridge"
+  },
+  {
+   "at": "c019-h",
+   "kind": "route",
+   "route": [
+    "honolulu",
+    "sanfrancisco"
+   ],
+   "label": "Back to San Francisco"
+  },
+  {
+   "at": "c020-p0001",
+   "kind": "route",
+   "route": [
+    "sanfrancisco",
+    "calistoga"
+   ],
+   "label": "Up the Napa Valley"
+  },
+  {
+   "at": "c020-p0035",
+   "kind": "route",
+   "route": [
+    "sanfrancisco",
+    "newyork",
+    "liverpool"
+   ],
+   "label": "Across America and the Atlantic"
+  },
+  {
+   "at": "c020-p0073",
+   "kind": "route",
+   "route": [
+    "liverpool",
+    "chester",
+    "gloucester",
+    "bristol",
+    "stallbridge"
+   ],
+   "label": "Zigzags across England"
+  },
+  {
+   "at": "c021-p0055",
+   "kind": "route",
+   "route": [
+    "stallbridge",
+    "paris",
+    "barbizon"
+   ],
+   "label": "To Barbizon"
+  },
+  {
+   "at": "c023-p0001",
+   "kind": "mention",
+   "place": "stallbridge"
+  },
+  {
+   "at": "c023-p0033",
+   "kind": "route",
+   "route": [
+    "sydney",
+    "clifton"
+   ],
+   "label": "Sydney to the railway works"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "route",
+   "route": [
+    "sydney",
+    "butaritari"
+   ],
+   "label": "The Currency Lass to the Gilberts"
+  },
+  {
+   "at": "c024-p0075",
+   "kind": "route",
+   "route": [
+    "butaritari",
+    "midway"
+   ],
+   "label": "Northward from Butaritari"
+  },
+  {
+   "at": "c026-p0151",
+   "kind": "route",
+   "route": [
+    "midway",
+    "sanfrancisco"
+   ],
+   "label": "To San Francisco"
+  }
+ ]
+}

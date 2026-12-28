@@ -1,0 +1,318 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Lorelei’s tour, from Little Rock to Budapest.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Loos",
+ "start": "newyork",
+ "view": {
+  "world": true,
+  "center": [
+   -30,
+   45
+  ],
+  "zoom": 1.5,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "us",
+   "America",
+   [
+    "United States"
+   ]
+  ],
+  [
+   "gb",
+   "London",
+   [
+    "England"
+   ]
+  ],
+  [
+   "fr",
+   "Paris",
+   [
+    "France"
+   ]
+  ],
+  [
+   "ce",
+   "Central Europe",
+   [
+    "Germany",
+    "Austria",
+    "Hungary"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.75,
+   "lon": -73.98,
+   "region": "United States",
+   "names": [
+    "New York"
+   ],
+   "about": "Where Lorelei has her apartment, and where the diary begins.",
+   "major": true
+  },
+  {
+   "id": "littlerock",
+   "name": "Little Rock",
+   "lat": 34.746,
+   "lon": -92.29,
+   "region": "United States",
+   "names": [
+    "Little Rock",
+    "Arkansas"
+   ],
+   "about": "Lorelei’s home town, or near it."
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.88,
+   "lon": -87.63,
+   "region": "United States",
+   "names": [
+    "Chicago"
+   ],
+   "about": "Home of Mr. Eisman’s button business."
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.06,
+   "region": "United States",
+   "names": [
+    "Boston"
+   ],
+   "about": "Where Mr. Lamson goes to lecture."
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.95,
+   "lon": -75.165,
+   "region": "United States",
+   "names": [
+    "Philadelphia",
+    "Pennsylvania"
+   ],
+   "about": "The Spoffards’ old family home is outside the city."
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "The Ritz, tea parties, and a great many things for sale.",
+   "major": true
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "“Devine.” The Ritz, the Place Vendôme, and the Eiffel Tower.",
+   "major": true
+  },
+  {
+   "id": "fontainebleau",
+   "name": "Fontainebleau",
+   "lat": 48.404,
+   "lon": 2.7,
+   "region": "France",
+   "names": [
+    "Fountainblo"
+   ],
+   "about": "A day’s outing from Paris."
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.8,
+   "lon": 2.12,
+   "region": "France",
+   "names": [
+    "Versigh"
+   ],
+   "about": "Another outing, with business on the way home."
+  },
+  {
+   "id": "munich",
+   "name": "Munich",
+   "lat": 48.137,
+   "lon": 11.575,
+   "region": "Germany",
+   "names": [
+    "Munich",
+    "Munchen"
+   ],
+   "about": "Full of kunst."
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.373,
+   "region": "Austria",
+   "names": [
+    "Vienna"
+   ],
+   "about": "Coffee houses, the Prater, and Dr. Froyd.",
+   "major": true
+  },
+  {
+   "id": "budapest",
+   "name": "Budapest",
+   "lat": 47.498,
+   "lon": 19.04,
+   "region": "Hungary",
+   "names": [
+    "Buda Pest"
+   ],
+   "about": "Where Lorelei retreats to read her mail."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "newyork"
+  ],
+  [
+   4,
+   null,
+   "london"
+  ],
+  [
+   5,
+   null,
+   "paris"
+  ],
+  [
+   6,
+   "got off the train at Munich",
+   "munich"
+  ],
+  [
+   6,
+   "we are all going to Vienna",
+   "vienna"
+  ],
+  [
+   6,
+   "train going to a place called Buda Pest",
+   "budapest"
+  ],
+  [
+   7,
+   null,
+   "newyork"
+  ],
+  [
+   7,
+   "I am now spending the weekend",
+   "philadelphia"
+  ],
+  [
+   7,
+   "So we both arrived in New York",
+   "newyork"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   null,
+   [
+    "newyork",
+    "london"
+   ],
+   "To England on the Majestic"
+  ],
+  [
+   4,
+   "sailing to Paris",
+   [
+    "london",
+    "paris"
+   ],
+   "Across the Channel"
+  ],
+  [
+   6,
+   "we are on an oriental express",
+   [
+    "paris",
+    "munich",
+    "vienna"
+   ],
+   "East on the Orient Express"
+  ],
+  [
+   7,
+   null,
+   [
+    "budapest",
+    "newyork"
+   ],
+   "Home by sea"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "known practically all over Chicago",
+   "chicago"
+  ],
+  [
+   2,
+   "my home near Little Rock",
+   "littlerock"
+  ],
+  [
+   2,
+   "Gerry leaves this evening for Boston",
+   "boston"
+  ],
+  [
+   5,
+   "we went to a place called",
+   "paris"
+  ],
+  [
+   5,
+   "go out to Fountainblo today",
+   "fontainebleau"
+  ],
+  [
+   5,
+   "all went out to Versigh",
+   "versailles"
+  ]
+ ],
+ "trail": false
+}

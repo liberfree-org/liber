@@ -1,0 +1,699 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Andrew’s road from the Scottish moors to the Virginian mountains.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly, and routes join stopping places in order without following real roads or courses.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "auchencairn",
+ "author": "Buchan",
+ "view": {
+  "world": true,
+  "center": [
+   -40,
+   45
+  ],
+  "zoom": 1.8,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "auchencairn",
+   "name": "Auchencairn",
+   "lat": 55.555,
+   "lon": -3.85,
+   "region": "Scotland",
+   "about": "The Garvalds’ moorland house in Douglasdale.",
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c005-p0001",
+    "c011-p0036",
+    "c029-p0050"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "lesmahagow",
+   "name": "Lesmahagow",
+   "lat": 55.638,
+   "lon": -3.886,
+   "region": "Scotland",
+   "about": "A Lanarkshire village near Andrew’s home.",
+   "named": [
+    "c002-p0002",
+    "c009-p0004",
+    "c028-p0019"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "carnwath",
+   "name": "Carnwath",
+   "lat": 55.701,
+   "lon": -3.625,
+   "region": "Scotland",
+   "about": "Upland village east of the Clyde, near the house where Andrew hears the song.",
+   "named": [
+    "c002-p0004",
+    "c005-p0009",
+    "c011-p0042"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "slap",
+   "name": "Cauldstaneslap",
+   "lat": 55.813,
+   "lon": -3.42,
+   "region": "Scotland",
+   "about": "A pass through the Pentland Hills, the Sweet-Singers’ camp.",
+   "named": [
+    "c003-p0004",
+    "c006-p0005",
+    "c011-p0042",
+    "c028-p0024"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "linton",
+   "name": "West Linton",
+   "lat": 55.751,
+   "lon": -3.356,
+   "region": "Scotland",
+   "about": "Village on the highroad at the foot of the Pentlands.",
+   "named": [
+    "c002-p0038",
+    "c003-p0004",
+    "c004-p0002"
+   ],
+   "first": "c002-p0038"
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.95,
+   "lon": -3.18,
+   "region": "Scotland",
+   "about": "Andrew’s college town, and the Canongate Tolbooth.",
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0004",
+    "c004-p0001",
+    "c007-p0029",
+    "c009-p0001",
+    "c028-p0064"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "cramond",
+   "name": "Cramond",
+   "lat": 55.978,
+   "lon": -3.298,
+   "region": "Scotland",
+   "about": "Village on the Forth west of Edinburgh.",
+   "named": [
+    "c004-p0052",
+    "c028-p0060"
+   ],
+   "first": "c004-p0052"
+  },
+  {
+   "id": "boness",
+   "name": "Borrowstounness",
+   "lat": 56.017,
+   "lon": -3.607,
+   "region": "Scotland",
+   "about": "The port now called Bo’ness, John Gib’s home.",
+   "named": [
+    "c002-p0040",
+    "c004-p0011",
+    "c028-p0016"
+   ],
+   "first": "c002-p0040"
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.861,
+   "lon": -4.243,
+   "region": "Scotland",
+   "about": "Where Andrew learns the merchant’s trade.",
+   "major": true,
+   "named": [
+    "c005-p0001",
+    "c007-p0004",
+    "c008-p0029",
+    "c009-p0010",
+    "c010-p0019",
+    "c013-p0066",
+    "c014-p0042"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "leyden",
+   "name": "Leiden",
+   "lat": 52.16,
+   "lon": 4.494,
+   "region": "Low Countries",
+   "about": "Dutch university town where Andrew’s father takes refuge.",
+   "named": [
+    "c002-p0003"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "comfort",
+   "name": "Point Comfort",
+   "lat": 37.004,
+   "lon": -76.308,
+   "region": "Tidewater Virginia",
+   "about": "The customs point at the mouth of the James.",
+   "named": [
+    "c006-p0001",
+    "c007-p0016",
+    "c013-p0018"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "jamestown",
+   "name": "James Town",
+   "lat": 37.21,
+   "lon": -76.778,
+   "region": "Tidewater Virginia",
+   "about": "The small capital of Virginia.",
+   "major": true,
+   "named": [
+    "c005-p0056",
+    "c006-p0049",
+    "c007-p0005",
+    "c008-p0001",
+    "c009-p0009",
+    "c010-p0048",
+    "c012-p0001",
+    "c014-p0002",
+    "c015-p0019",
+    "c018-p0028",
+    "c023-p0004"
+   ],
+   "first": "c005-p0056"
+  },
+  {
+   "id": "middle",
+   "name": "Middle Plantation",
+   "lat": 37.271,
+   "lon": -76.708,
+   "region": "Tidewater Virginia",
+   "about": "Inland settlement that became Williamsburg.",
+   "named": [
+    "c007-p0005",
+    "c008-p0001",
+    "c012-p0011",
+    "c014-p0002",
+    "c015-p0019",
+    "c023-p0006",
+    "c029-p0049"
+   ],
+   "first": "c007-p0005"
+  },
+  {
+   "id": "henricus",
+   "name": "Henricus",
+   "lat": 37.376,
+   "lon": -77.355,
+   "region": "Tidewater Virginia",
+   "about": "District up the James, named for an early settlement.",
+   "named": [
+    "c007-p0004",
+    "c008-p0001",
+    "c012-p0001",
+    "c029-p0014"
+   ],
+   "first": "c007-p0004"
+  },
+  {
+   "id": "henry",
+   "name": "Cape Henry",
+   "lat": 36.927,
+   "lon": -76.008,
+   "region": "Tidewater Virginia",
+   "about": "Southern cape at the entrance to Chesapeake Bay.",
+   "named": [
+    "c009-p0011",
+    "c011-p0002"
+   ],
+   "first": "c009-p0010"
+  },
+  {
+   "id": "charles",
+   "name": "Cape Charles",
+   "lat": 37.12,
+   "lon": -75.97,
+   "region": "Tidewater Virginia",
+   "about": "Northern cape at the entrance to Chesapeake Bay.",
+   "named": [
+    "c008-p0024",
+    "c010-p0038"
+   ],
+   "first": "c008-p0024"
+  },
+  {
+   "id": "accomac",
+   "name": "Accomac",
+   "lat": 37.72,
+   "lon": -75.67,
+   "region": "Tidewater Virginia",
+   "about": "Virginia’s Eastern Shore.",
+   "named": [
+    "c005-p0056",
+    "c008-p0026",
+    "c010-p0043",
+    "c012-p0001",
+    "c013-p0018",
+    "c015-p0045"
+   ],
+   "first": "c005-p0056"
+  },
+  {
+   "id": "keys",
+   "name": "The pirates’ creek",
+   "lat": 35.15,
+   "lon": -76.1,
+   "region": "Carolina",
+   "about": "A hidden anchorage among the Carolina keys.",
+   "approx": true,
+   "named": [
+    "c009-p0006"
+   ],
+   "first": "c009-p0006"
+  },
+  {
+   "id": "camp",
+   "name": "The camp in the savannah",
+   "lat": 35.35,
+   "lon": -76.7,
+   "region": "Carolina",
+   "about": "An Indian encampment inland from the Carolina coast.",
+   "approx": true,
+   "named": [
+    "c011-p0001"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "frew",
+   "name": "Frew’s cabin",
+   "lat": 37.85,
+   "lon": -77.95,
+   "region": "Frontier and mountains",
+   "about": "Simon Frew’s homestead on the South Fork.",
+   "fictional": true,
+   "named": [
+    "c006-p0056",
+    "c007-p0030",
+    "c010-p0050",
+    "c015-p0053",
+    "c016-p0029",
+    "c018-p0029",
+    "c023-p0016"
+   ],
+   "first": "c006-p0056"
+  },
+  {
+   "id": "aird",
+   "name": "Aird’s store",
+   "lat": 37.88,
+   "lon": -77.2,
+   "region": "Frontier and mountains",
+   "about": "A trading post on the Mattaponi.",
+   "fictional": true,
+   "named": [
+    "c012-p0011",
+    "c015-p0063",
+    "c017-p0007"
+   ],
+   "first": "c012-p0011"
+  },
+  {
+   "id": "stafford",
+   "name": "Stafford county",
+   "lat": 38.42,
+   "lon": -77.45,
+   "region": "Frontier and mountains",
+   "about": "The northern frontier county.",
+   "named": [
+    "c007-p0002",
+    "c015-p0045",
+    "c016-p0014",
+    "c017-p0014",
+    "c018-p0041",
+    "c019-p0003",
+    "c023-p0004",
+    "c029-p0023"
+   ],
+   "first": "c007-p0002"
+  },
+  {
+   "id": "rapidan",
+   "name": "Homestead on the Rapidan",
+   "lat": 38.32,
+   "lon": -77.95,
+   "region": "Frontier and mountains",
+   "about": "The D’Aubigny family’s manor on the river.",
+   "fictional": true,
+   "named": [
+    "c012-p0030",
+    "c015-p0027",
+    "c016-p0010",
+    "c017-h",
+    "c018-p0001",
+    "c019-p0024",
+    "c023-p0017",
+    "c024-p0055"
+   ],
+   "first": "c012-p0030"
+  },
+  {
+   "id": "post",
+   "name": "The Rappahannock",
+   "lat": 38.42,
+   "lon": -77.78,
+   "region": "Frontier and mountains",
+   "about": "The northern river of the frontier, where Borderers hold a stockade by a ford.",
+   "fictional": true,
+   "named": [
+    "c006-p0051",
+    "c012-p0011",
+    "c014-p0044",
+    "c015-p0025",
+    "c017-p0011",
+    "c018-p0007",
+    "c019-p0003",
+    "c021-p0004",
+    "c022-p0007",
+    "c023-p0004",
+    "c024-p0001",
+    "c029-p0023"
+   ],
+   "first": "c006-p0051"
+  },
+  {
+   "id": "gap",
+   "name": "Clearwater Gap",
+   "lat": 38.47,
+   "lon": -78.42,
+   "region": "Frontier and mountains",
+   "about": "A pass through the Blue Ridge.",
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c015-p0027",
+    "c018-p0001",
+    "c020-h",
+    "c022-p0006",
+    "c024-p0001"
+   ],
+   "first": "c015-p0027"
+  },
+  {
+   "id": "plateau",
+   "name": "The high glen",
+   "lat": 38.3,
+   "lon": -78.55,
+   "region": "Frontier and mountains",
+   "about": "A shelf in the mountains south of the Gap.",
+   "fictional": true,
+   "named": [
+    "c023-p0003"
+   ],
+   "first": "c023-p0003"
+  },
+  {
+   "id": "shenandoah",
+   "name": "Shenandoah Valley",
+   "lat": 38.55,
+   "lon": -78.6,
+   "region": "Frontier and mountains",
+   "about": "The broad valley west of the Blue Ridge.",
+   "named": [
+    "c021-p0032",
+    "c027-p0027",
+    "c028-p0085",
+    "c029-p0002"
+   ],
+   "first": "c021-p0032"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "auchencairn"
+  },
+  {
+   "at": "c002-p0003",
+   "kind": "mention",
+   "place": "leyden"
+  },
+  {
+   "at": "c002-p0004",
+   "kind": "route",
+   "route": [
+    "auchencairn",
+    "carnwath",
+    "slap"
+   ],
+   "label": "From home over the moors"
+  },
+  {
+   "at": "c002-p0040",
+   "kind": "mention",
+   "place": "boness"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "slap"
+  },
+  {
+   "at": "c004-p0003",
+   "kind": "scene",
+   "place": "edinburgh"
+  },
+  {
+   "at": "c004-p0003",
+   "kind": "route",
+   "route": [
+    "slap",
+    "linton",
+    "edinburgh"
+   ],
+   "label": "Under guard to Edinburgh"
+  },
+  {
+   "at": "c004-p0052",
+   "kind": "mention",
+   "place": "cramond"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "route",
+   "route": [
+    "edinburgh",
+    "auchencairn",
+    "glasgow"
+   ],
+   "label": "Home, then to Glasgow"
+  },
+  {
+   "at": "c005-p0025",
+   "kind": "scene",
+   "place": "glasgow"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "jamestown"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "route",
+   "route": [
+    "glasgow",
+    "comfort",
+    "jamestown"
+   ],
+   "label": "Across the Atlantic to Virginia"
+  },
+  {
+   "at": "c007-p0030",
+   "kind": "scene",
+   "place": "frew"
+  },
+  {
+   "at": "c007-p0030",
+   "kind": "route",
+   "route": [
+    "jamestown",
+    "frew"
+   ],
+   "label": "To Frew’s cabin"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "jamestown"
+  },
+  {
+   "at": "c009-p0010",
+   "kind": "route",
+   "route": [
+    "jamestown",
+    "henry",
+    "keys"
+   ],
+   "label": "By sloop to the Carolina keys"
+  },
+  {
+   "at": "c009-p0011",
+   "kind": "scene",
+   "place": "henry"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "camp"
+  },
+  {
+   "at": "c010-p0056",
+   "kind": "route",
+   "route": [
+    "keys",
+    "camp"
+   ],
+   "label": "Ride to the Indian camp"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "jamestown"
+  },
+  {
+   "at": "c011-p0002",
+   "kind": "route",
+   "route": [
+    "keys",
+    "henry",
+    "jamestown"
+   ],
+   "label": "Home by sea"
+  },
+  {
+   "at": "c017-p0007",
+   "kind": "scene",
+   "place": "aird"
+  },
+  {
+   "at": "c017-p0007",
+   "kind": "route",
+   "route": [
+    "jamestown",
+    "middle",
+    "aird",
+    "rapidan"
+   ],
+   "label": "Toward the mountains"
+  },
+  {
+   "at": "c017-p0015",
+   "kind": "scene",
+   "place": "rapidan"
+  },
+  {
+   "at": "c018-p0017",
+   "kind": "scene",
+   "place": "post"
+  },
+  {
+   "at": "c018-p0017",
+   "kind": "route",
+   "route": [
+    "rapidan",
+    "post"
+   ],
+   "label": "The night march to warn the Border"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "gap"
+  },
+  {
+   "at": "c020-p0001",
+   "kind": "route",
+   "route": [
+    "post",
+    "gap"
+   ],
+   "label": "Into the hills"
+  },
+  {
+   "at": "c028-p0001",
+   "kind": "scene",
+   "place": "plateau"
+  },
+  {
+   "at": "c028-p0001",
+   "kind": "route",
+   "route": [
+    "gap",
+    "plateau"
+   ],
+   "label": "A captive’s ride"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "gap"
+  },
+  {
+   "at": "c029-p0019",
+   "kind": "route",
+   "route": [
+    "plateau",
+    "gap"
+   ],
+   "label": "Back along the ridge"
+  }
+ ]
+}
