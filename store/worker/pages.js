@@ -47,8 +47,8 @@ export function paywall(b, path, mine) {
 <main id="main">
 <article class="about">
 <p><a href="/${b.slug}/">${t}</a></p>
-<h1>You've finished the free preview</h1>
-<p class="lede">${escHtml(b.previewNote || "The rest of the book comes with the full edition.")} Buy the full edition once and it's yours: read it here on any device, or download the .liber file to keep. No subscription, no DRM.</p>
+<h1>${(b.preview || []).length ? "You've finished the free preview" : "Read the full edition"}</h1>
+<p class="lede">${escHtml(b.previewNote || ((b.preview || []).length ? "The rest of the book comes with the full edition." : "This book is a single chapter, so it has no free preview."))} Buy the full edition once and it's yours: read it here on any device, or download the .liber file to keep. No subscription, no DRM.</p>
 <p class="restore"><strong>Already bought it?</strong> <a class="btn" id="restore" href="/account/?then=${encodeURIComponent(path)}">Sign in to open it</a></p>
 <div class="actions">
 <form class="buy" method="post" action="/api/checkout"><input type="hidden" name="book" value="${b.slug}"><button class="btn primary">Buy · ${money(b.price)}</button></form>
