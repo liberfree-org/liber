@@ -647,7 +647,7 @@ for (const p of pathsData.paths) {
   }).join("");
   writeFileSync(join(dir, "index.html"), page({
     title: `${p.title} · Reading paths · Bookstream`,
-    desc: `${p.steps.length} books, in order: ${p.steps.map((s) => bySlug.get(s.book).title).join(", ")}.`,
+    desc: p.goal || `${p.steps.length} books, in order: ${p.steps.map((s) => bySlug.get(s.book).title).join(", ")}.`,
     depth: "../../", path: `paths/${p.slug}/`, image: coverMeta(bySlug.get(p.steps[0].book)),
     body: `
 ${pathCount(p.slug)}
