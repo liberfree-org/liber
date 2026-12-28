@@ -5,7 +5,8 @@
 
 Reads tools/homer/gods-diagram.json: "gods" is id -> [name in the Iliad, name in the Odyssey, Greek name or a few
 words, Wikipedia title]. "books" -> <slug> holds the drawing: "at" (id -> [x, y] of the box), "note" (id -> words
-under the name, in place of the shared ones), "side" (id -> "greek" or "trojan"), "lines" (SVG paths for parents),
+under the name, in place of the shared ones), "side" (id -> "greek" or "trojan"), "names" (id -> name, where a
+translation has its own), "lines" (SVG paths for parents),
 "wed" (paths for marriages), "frames" ([x, y, w, h, title]), and "ties": [view, from, to, sentence, passage, bend].
 Views are loves, quarrels, and helps. A passage is book.line of the Greek or one of our paragraph IDs.
 
@@ -64,7 +65,7 @@ def main(slug):
     data = json.loads((HERE / "gods-diagram.json").read_text(encoding="utf-8"))
     gods, d, book = data["gods"], data["books"][slug], Book(slug)
     col = 0 if slug == "the-iliad" else 1
-    name = lambda g: gods[g][col]
+    name = lambda g: d.get("names", {}).get(g, gods[g][col])
     note = lambda g: d.get("note", {}).get(g, gods[g][2])
     at = {}
     boxes = []

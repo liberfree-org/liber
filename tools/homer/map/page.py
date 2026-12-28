@@ -16,7 +16,7 @@ for f in ("cinzel.woff2", "garamond.woff2", "garamond-italic.woff2"):
     shutil.copy(HERE / "fonts" / f, book / "map" / f)
 shutil.copy(HERE / "basemap.json", book / "map/basemap.json")   # the reader's small map, on the same old coast
 has = (book / "images/homer-map.webp").exists()
-own = slug == "the-odyssey"
+own = slug.startswith("the-odyssey")
 items = []
 for s in d["stops"]:
     where = f'<a href="ch-{s["at"][1:4]}.html#{s["at"]}">{esc(s["book"])}</a>' if own else f'<cite>Odyssey</cite>, {esc(s["book"])}'
