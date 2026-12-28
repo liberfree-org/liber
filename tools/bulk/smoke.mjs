@@ -66,7 +66,9 @@ async function einkCheck(base, file) {
     const page = await ectx.newPage();
     await page.goto(base + file, { waitUntil: "load" });
     await page.waitForTimeout(400);
-    const moving = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running")
+    // lx-up is style.css's fallback, not motion: 0s long, it shows the page if liber.js hasn't after 2 seconds. It counts
+    // as running while it waits, so turning a one-page chapter, which opens the next file, would catch it.
+    const moving = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.animationName !== "lx-up")
       .map((a) => `${a.animationName || a.transitionProperty || "animation"} on .${(a.effect?.target?.className || "").toString().split(" ")[0]}`));
     const atRest = await moving();
     if (atRest.length) out.push(`${file} [e-ink ${theme}]: moving at rest with reduced motion: ${atRest.slice(0, 3).join(", ")}`);
