@@ -1,0 +1,340 @@
+{
+ "id": "places",
+ "title": "Places",
+ "description": "From Russia to Pittsburgh, the penitentiary, and the road after release.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Alexander Berkman",
+ "start": "newyork",
+ "trail": false,
+ "view": {
+  "center": [
+   -45,
+   45
+  ],
+  "zoom": 2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "russia",
+   "Russian Empire",
+   [
+    "Russian Empire"
+   ]
+  ],
+  [
+   "steel",
+   "Pittsburgh and around",
+   [
+    "Pittsburgh"
+   ]
+  ],
+  [
+   "east",
+   "The East",
+   [
+    "East"
+   ]
+  ],
+  [
+   "midwest",
+   "The Midwest",
+   [
+    "Midwest"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "kovno",
+   "name": "Kovno (Kaunas)",
+   "lat": 54.9,
+   "lon": 23.9,
+   "region": "Russian Empire",
+   "names": [
+    "Kovno"
+   ],
+   "about": "City in Lithuania, then part of the Russian Empire, where Berkman attended the gymnasium.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.94,
+   "lon": 30.31,
+   "region": "Russian Empire",
+   "names": [
+    "St. Petersburg",
+    "Petersburg"
+   ],
+   "about": "The imperial capital, where the family lived in his childhood.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.72,
+   "lon": -73.99,
+   "region": "East",
+   "names": [
+    "New York"
+   ],
+   "about": "Home of Berkman’s Anarchist circle before 1892, and where he returns after prison.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "newhaven",
+   "name": "New Haven",
+   "lat": 41.31,
+   "lon": -72.92,
+   "region": "East",
+   "names": [
+    "New Haven"
+   ],
+   "about": "Where Berkman worked as a compositor and a small commune gathered.",
+   "zoom": 7
+  },
+  {
+   "id": "washington",
+   "name": "Washington, D.C.",
+   "lat": 38.9,
+   "lon": -77.04,
+   "region": "East",
+   "names": [
+    "Washington"
+   ],
+   "about": "A six-hour stop on the train to Pittsburgh.",
+   "zoom": 7
+  },
+  {
+   "id": "buffalo",
+   "name": "Buffalo",
+   "lat": 42.89,
+   "lon": -78.88,
+   "region": "East",
+   "names": [
+    "Buffalo"
+   ],
+   "about": "Where McKinley was shot in 1901; Berkman goes there by boat on his lecture tour.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "homestead",
+   "name": "Homestead",
+   "lat": 40.41,
+   "lon": -79.91,
+   "region": "Pittsburgh",
+   "names": [
+    "Homestead"
+   ],
+   "about": "Mill town on the Monongahela, site of the 1892 lockout and battle.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "pittsburgh",
+   "name": "Pittsburgh",
+   "lat": 40.44,
+   "lon": -79.99,
+   "region": "Pittsburgh",
+   "names": [
+    "Pittsburgh"
+   ],
+   "about": "Center of the steel industry, where Frick had his office.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "penitentiary",
+   "name": "Western Penitentiary",
+   "lat": 40.465,
+   "lon": -80.02,
+   "region": "Pittsburgh",
+   "names": [
+    "Allegheny City",
+    "Riverside"
+   ],
+   "about": "The state prison on the Ohio River in Allegheny City, which the book often calls Riverside.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "cleveland",
+   "name": "Cleveland",
+   "lat": 41.5,
+   "lon": -81.69,
+   "region": "Midwest",
+   "names": [
+    "Cleveland"
+   ],
+   "about": "A stop on the lecture tour after release.",
+   "zoom": 7
+  },
+  {
+   "id": "detroit",
+   "name": "Detroit",
+   "lat": 42.33,
+   "lon": -83.05,
+   "region": "Midwest",
+   "names": [
+    "Detroit"
+   ],
+   "about": "Where Berkman goes on the day of his release.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.88,
+   "lon": -87.63,
+   "region": "Midwest",
+   "names": [
+    "Chicago"
+   ],
+   "about": "Scene of the Haymarket affair; near it lies Waldheim cemetery.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "milwaukee",
+   "name": "Milwaukee",
+   "lat": 43.04,
+   "lon": -87.91,
+   "region": "Midwest",
+   "names": [
+    "Milwaukee"
+   ],
+   "about": "Visited just after release.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "newyork"
+  ],
+  [
+   2,
+   "We are nearing Washington",
+   "washington"
+  ],
+  [
+   3,
+   null,
+   "homestead"
+  ],
+  [
+   4,
+   null,
+   "pittsburgh"
+  ],
+  [
+   9,
+   null,
+   "penitentiary"
+  ],
+  [
+   57,
+   "join the Girl in Detroit",
+   "detroit"
+  ],
+  [
+   57,
+   "Cleveland, Ohio",
+   "cleveland"
+  ],
+  [
+   57,
+   "excursion to Buffalo",
+   "buffalo"
+  ],
+  [
+   57,
+   "New York looks unexpectedly familiar",
+   "newyork"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "gymnasium at Kovno",
+   "kovno"
+  ],
+  [
+   2,
+   "suburb of St. Petersburg",
+   "petersburg"
+  ],
+  [
+   2,
+   "It was in New York, about the year",
+   "newyork"
+  ],
+  [
+   23,
+   "We were in New Haven",
+   "newhaven"
+  ],
+  [
+   2,
+   "We are nearing Washington",
+   "washington"
+  ],
+  [
+   2,
+   "Homestead. Strikers shot.",
+   "homestead"
+  ],
+  [
+   2,
+   "I am speeding toward Pittsburgh",
+   "pittsburgh"
+  ],
+  [
+   14,
+   "Direct to Box A 7",
+   "penitentiary"
+  ],
+  [
+   57,
+   "Cleveland, Ohio",
+   "cleveland"
+  ],
+  [
+   57,
+   "join the Girl in Detroit",
+   "detroit"
+  ],
+  [
+   57,
+   "Detroit, Chicago, and Milwaukee",
+   "milwaukee"
+  ],
+  [
+   49,
+   "McKinley incident",
+   "buffalo"
+  ],
+  [
+   7,
+   "“Anarchists hanged in Chicago.”",
+   "chicago"
+  ]
+ ]
+}
