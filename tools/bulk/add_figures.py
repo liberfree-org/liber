@@ -6,7 +6,7 @@ Usage: python3 tools/bulk/add_figures.py <unpacked-epub-folder> <book-folder> [-
 
 For a new title, add the slug to PICTURES_IN_TEXT in tools/queue/liberq.py before converting instead. This script is
 for books whose IDs are already locked: it changes no existing block. Pictures inside a sentence
-or an endnote are listed at the end ("by hand"). Each picture goes in after the block it follows in
+or an endnote, or with no single place in our text, are listed at the end ("by hand"). Each picture goes in after the block it follows in
 the source (or right above its caption), as <figure id="cNNN-pNNNN" class="photo"> with the chapter's next free ID. Safe to run again.
 Then run tools/liber-pack.mjs and libercheck. Licence: MIT.
 """
@@ -70,7 +70,8 @@ def main(epub, book, dry=False):
                         if key(line) and seen.endswith(tail):
                             hits.append((p, n))
             if len(hits) != 1:
-                raise SystemExit(f"{book.name}: {f.name}: {len(hits)} places for {imgs[0][:90]}")
+                print(f"{book.name}: by hand: {f.name}: {len(hits)} places for {imgs[0][:90]}")
+                continue
             p, n = hits[0]
             lines = chapters[p].split("\n")
             parts = []
