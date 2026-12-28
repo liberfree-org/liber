@@ -1,5 +1,5 @@
 // The store's endpoints under /api/, ported from the Vercel functions in store/api/.
-import { passCookies, sponsorCookies, giftable, lookup, deliverable, book, paid, canSellHere } from "./pass.js";
+import { passCookies, sponsorCookies, giftable, lookup, deliverable, book, paid, canSellHere, heldBack } from "./pass.js";
 // The store build writes this index (gitignored), so the build must run before the Worker is bundled.
 import { lightning } from "./lightning.js";
 import { makeGift, giftClaim, give, gaveCookie } from "./gift.js";
@@ -21,6 +21,11 @@ async function checkout(request, env, url) {
   // US-ONLY books are sold to readers in the US only (rights.json): no Stripe page for anyone else.
   if (!canSellHere(request, env, slug)) {
     return new Response(`${b.title} is in the public domain in the United States only, so Bookstream sells it to readers in the US only.`, {
+      status: 451, headers: { "cache-control": "no-store", "content-type": "text/plain; charset=utf-8" },
+    });
+  }
+  if (heldBack(request, env, b)) {
+    return new Response(`${b.title} isn't sold where you are. ${b.outside.places}`, {
       status: 451, headers: { "cache-control": "no-store", "content-type": "text/plain; charset=utf-8" },
     });
   }
