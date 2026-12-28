@@ -90,7 +90,7 @@ def store(slug, book, up, counts):
     had = e["features"]
     e["features"] = [f for f in ("pictures", "map", "audio") if f in had or (f == "pictures" and counts.get("plates")) or (f == "map" and counts.get("places"))]
     keep = [h for h in e["highlights"] if not re.search(
-        r"^\d+ .*(illustrations|pictures|drawings|etchings|plates)|^Notes on|^\d+ notes|story map|Story map|Who’s who|who’s who|glossary|^Characters, timeline", h)]
+        r"^\d+ .*(illustrations|pictures|drawings|etchings|plates)|^Notes on|^\d+ notes|story map|Story map|Who’s who|who’s who|[Gg]lossary|^Characters, timeline", h)]
     new = []
     if counts.get("plates"):
         new.append(up.get("pictures_line") or f"{counts['plates']} pictures beside the moments they show")
