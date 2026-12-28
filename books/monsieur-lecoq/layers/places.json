@@ -1,0 +1,472 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Paris, and the invented valley of Sairmeuse near the frontier.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "barriere",
+ "trail": false,
+ "author": "Gaboriau",
+ "view": {
+  "center": [
+   3.5,
+   47.0
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "barriere",
+   "name": "Barrière d’Italie",
+   "lat": 48.828,
+   "lon": 2.356,
+   "region": "Paris",
+   "about": "The southern toll gate of old Paris, and the waste ground where the Poivrière stands.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0009",
+    "c004-p0002",
+    "c005-p0001",
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0001",
+    "c009-p0015",
+    "c010-p0027",
+    "c011-p0003",
+    "c012-p0040",
+    "c013-p0002",
+    "c014-p0012",
+    "c016-p0037",
+    "c018-p0003",
+    "c019-p0002",
+    "c024-p0017",
+    "c025-p0029",
+    "c026-p0019",
+    "c080-p0100",
+    "c081-p0078",
+    "c082-p0001",
+    "c083-p0014"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "palais",
+   "name": "Palais de Justice",
+   "lat": 48.855,
+   "lon": 2.345,
+   "region": "Paris",
+   "about": "The law courts on the Île de la Cité, with the police cells beside them.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c007-p0064",
+    "c008-p0114",
+    "c009-p0095",
+    "c011-p0001",
+    "c015-p0001",
+    "c017-p0002",
+    "c019-p0002",
+    "c020-p0031",
+    "c021-p0001",
+    "c022-p0013",
+    "c023-p0038",
+    "c083-p0042"
+   ],
+   "first": "c007-p0064"
+  },
+  {
+   "id": "morgue",
+   "name": "The Morgue",
+   "lat": 48.853,
+   "lon": 2.349,
+   "region": "Paris",
+   "about": "Where unidentified dead are laid out for the public.",
+   "zoom": 7,
+   "named": [
+    "c007-p0060",
+    "c008-p0112",
+    "c009-p0002",
+    "c015-p0008"
+   ],
+   "first": "c007-p0060"
+  },
+  {
+   "id": "mariembourg",
+   "name": "Hotel de Mariembourg",
+   "lat": 48.879,
+   "lon": 2.356,
+   "region": "Paris",
+   "about": "A small hotel near the northern railway station.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c015-p0022",
+    "c016-p0001",
+    "c018-p0003",
+    "c019-p0010",
+    "c021-p0023",
+    "c022-p0001",
+    "c025-p0045",
+    "c082-p0026",
+    "c083-p0026"
+   ],
+   "first": "c015-h"
+  },
+  {
+   "id": "cailles",
+   "name": "Butte-aux-Cailles",
+   "lat": 48.827,
+   "lon": 2.35,
+   "region": "Paris",
+   "about": "A poor hillside quarter in the south of Paris.",
+   "zoom": 7,
+   "named": [
+    "c016-p0056",
+    "c017-p0035",
+    "c018-p0016"
+   ],
+   "first": "c016-p0056"
+  },
+  {
+   "id": "mazas",
+   "name": "Mazas",
+   "lat": 48.847,
+   "lon": 2.373,
+   "region": "Paris",
+   "about": "A large prison near the Gare de Lyon.",
+   "zoom": 7,
+   "named": [
+    "c020-p0137",
+    "c021-p0004"
+   ],
+   "first": "c020-p0137"
+  },
+  {
+   "id": "lazare",
+   "name": "Rue Saint-Lazare",
+   "lat": 48.876,
+   "lon": 2.33,
+   "region": "Paris",
+   "about": "A street on the north side of Paris, where Tabaret lives.",
+   "zoom": 7,
+   "named": [
+    "c023-p0044",
+    "c024-p0001"
+   ],
+   "first": "c023-p0044"
+  },
+  {
+   "id": "grenelle",
+   "name": "Hotel de Sairmeuse",
+   "lat": 48.855,
+   "lon": 2.323,
+   "region": "Paris",
+   "about": "A great town house on the Rue de Grenelle, in the Faubourg Saint-Germain.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c022-p0046",
+    "c024-p0017",
+    "c025-p0055",
+    "c060-p0045",
+    "c078-p0012",
+    "c079-p0130",
+    "c080-p0024",
+    "c081-p0035",
+    "c082-p0041",
+    "c083-p0019"
+   ],
+   "first": "c022-p0046"
+  },
+  {
+   "id": "sairmeuse",
+   "name": "Sairmeuse",
+   "lat": 45.33,
+   "lon": 5.93,
+   "region": "Montaignac",
+   "about": "A village and château near the frontier. Invented, and placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c026-p0008",
+    "c028-p0001",
+    "c029-p0001",
+    "c031-p0009",
+    "c032-p0038",
+    "c033-p0002",
+    "c034-p0048",
+    "c035-p0014",
+    "c043-p0014",
+    "c049-p0015",
+    "c061-p0009",
+    "c063-p0034",
+    "c064-p0051",
+    "c065-p0001",
+    "c068-p0068",
+    "c069-p0027"
+   ],
+   "first": "c026-p0008"
+  },
+  {
+   "id": "montaignac",
+   "name": "Montaignac",
+   "lat": 45.42,
+   "lon": 5.97,
+   "region": "Montaignac",
+   "about": "The fortified chief town, with its citadel on a rock. Invented, and placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c026-p0008",
+    "c028-p0044",
+    "c029-p0006",
+    "c030-p0026",
+    "c032-p0039",
+    "c038-p0036",
+    "c040-p0001",
+    "c042-p0022",
+    "c043-p0012",
+    "c045-p0040",
+    "c046-p0019",
+    "c047-p0005",
+    "c048-p0013",
+    "c049-p0002",
+    "c050-p0003",
+    "c051-p0013",
+    "c052-p0007",
+    "c053-p0007",
+    "c054-p0001",
+    "c055-p0060",
+    "c056-p0013",
+    "c057-p0001",
+    "c058-p0001",
+    "c059-p0105",
+    "c060-p0001",
+    "c061-p0001",
+    "c062-p0099",
+    "c063-p0022",
+    "c064-p0015",
+    "c065-p0066",
+    "c066-p0085",
+    "c067-p0009",
+    "c068-p0013",
+    "c069-p0019",
+    "c071-p0111",
+    "c074-p0147",
+    "c075-p0092",
+    "c076-p0008",
+    "c077-p0003",
+    "c080-p0069"
+   ],
+   "first": "c026-p0008"
+  },
+  {
+   "id": "saintpavin",
+   "name": "Saint-Pavin",
+   "lat": 45.4,
+   "lon": 6.12,
+   "region": "Montaignac",
+   "about": "A tiny village on the French side of the mountains. Invented, and placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c058-p0122",
+    "c060-p0059"
+   ],
+   "first": "c058-p0122"
+  },
+  {
+   "id": "turin",
+   "name": "Turin",
+   "lat": 45.07,
+   "lon": 7.69,
+   "region": "Abroad",
+   "about": "The capital of the kingdom that ruled Piedmont and Savoy.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c063-p0121",
+    "c064-p0026",
+    "c068-p0069",
+    "c074-p0144",
+    "c075-p0074"
+   ],
+   "first": "c063-h"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Abroad",
+   "about": "The English capital.",
+   "zoom": 7,
+   "named": [
+    "c003-p0005",
+    "c006-p0050",
+    "c026-p0013",
+    "c030-p0006",
+    "c057-p0084",
+    "c079-p0160",
+    "c081-p0041"
+   ],
+   "first": "c003-p0005"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.373,
+   "region": "Abroad",
+   "about": "The Austrian capital.",
+   "zoom": 7,
+   "named": [
+    "c018-p0066",
+    "c079-p0150",
+    "c081-p0041"
+   ],
+   "first": "c018-p0066"
+  },
+  {
+   "id": "leipzig",
+   "name": "Leipzig",
+   "lat": 51.34,
+   "lon": 12.375,
+   "region": "Abroad",
+   "about": "A German city famous for its fairs.",
+   "zoom": 7,
+   "named": [
+    "c012-p0019",
+    "c013-p0024",
+    "c015-p0030",
+    "c018-p0078",
+    "c082-p0026"
+   ],
+   "first": "c012-p0019"
+  },
+  {
+   "id": "brest",
+   "name": "Brest",
+   "lat": 48.39,
+   "lon": -4.486,
+   "region": "Abroad",
+   "about": "A naval port in Brittany with a convict prison.",
+   "zoom": 7,
+   "named": [
+    "c080-p0022"
+   ],
+   "first": "c080-p0022"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "barriere"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "palais"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "mariembourg"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "palais"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "palais"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "grenelle"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "lazare"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "sairmeuse"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "montaignac"
+  },
+  {
+   "at": "c058-h",
+   "kind": "scene",
+   "place": "montaignac"
+  },
+  {
+   "at": "c063-h",
+   "kind": "scene",
+   "place": "turin"
+  },
+  {
+   "at": "c064-h",
+   "kind": "scene",
+   "place": "sairmeuse"
+  },
+  {
+   "at": "c078-h",
+   "kind": "scene",
+   "place": "grenelle"
+  },
+  {
+   "at": "c081-h",
+   "kind": "scene",
+   "place": "barriere"
+  },
+  {
+   "at": "c083-h",
+   "kind": "scene",
+   "place": "grenelle"
+  }
+ ]
+}

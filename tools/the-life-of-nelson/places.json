@@ -1,0 +1,780 @@
+{
+ "id": "places",
+ "title": "Campaign map",
+ "description": "Nelson’s campaigns, from the Arctic and the West Indies to the Nile, the Baltic, and Trafalgar.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Route lines join ports and are not the ships’ tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Southey",
+ "start": "burnham",
+ "trail": false,
+ "view": {
+  "center": [
+   -20,
+   38
+  ],
+  "zoom": 2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "north",
+   "The Arctic, the Baltic, and the Channel",
+   [
+    "North"
+   ]
+  ],
+  [
+   "americas",
+   "North America and the Caribbean",
+   [
+    "Americas"
+   ]
+  ],
+  [
+   "atlantic",
+   "Spain, Portugal, and the Atlantic",
+   [
+    "Atlantic"
+   ]
+  ],
+  [
+   "med",
+   "The Mediterranean",
+   [
+    "Med"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "burnham",
+   "name": "Burnham Thorpe",
+   "lat": 52.94,
+   "lon": 0.75,
+   "region": "England",
+   "names": [
+    "Burnham Thorpe"
+   ],
+   "about": "The Norfolk village where Nelson was born.",
+   "zoom": 7
+  },
+  {
+   "id": "chatham",
+   "name": "Chatham",
+   "lat": 51.38,
+   "lon": 0.53,
+   "region": "England",
+   "names": [
+    "Chatham"
+   ],
+   "about": "Naval dockyard on the Medway, where the boy joined his first ship.",
+   "zoom": 7
+  },
+  {
+   "id": "merton",
+   "name": "Merton",
+   "lat": 51.41,
+   "lon": -0.19,
+   "region": "England",
+   "names": [
+    "Merton"
+   ],
+   "about": "Nelson’s house and estate in Surrey, now part of London.",
+   "zoom": 7
+  },
+  {
+   "id": "yarmouth",
+   "name": "Yarmouth",
+   "lat": 52.61,
+   "lon": 1.73,
+   "region": "England",
+   "names": [
+    "Yarmouth"
+   ],
+   "about": "Norfolk port from which the Baltic fleet sailed in 1801.",
+   "zoom": 7
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.8,
+   "lon": -1.11,
+   "region": "England",
+   "names": [
+    "Portsmouth"
+   ],
+   "about": "The great naval port from which Nelson sailed in 1805.",
+   "zoom": 6
+  },
+  {
+   "id": "spitsbergen",
+   "name": "Smeerenberg, Spitsbergen",
+   "lat": 79.73,
+   "lon": 11.0,
+   "region": "North",
+   "names": [
+    "Smeerenberg"
+   ],
+   "about": "Arctic harbor reached after the ships broke free of the ice.",
+   "zoom": 6
+  },
+  {
+   "id": "elsinore",
+   "name": "Elsinore",
+   "lat": 56.04,
+   "lon": 12.62,
+   "region": "North",
+   "names": [
+    "Elsinore"
+   ],
+   "about": "Castle and town guarding the Sound, the entrance to the Baltic.",
+   "zoom": 6
+  },
+  {
+   "id": "copenhagen",
+   "name": "Copenhagen",
+   "lat": 55.68,
+   "lon": 12.6,
+   "region": "North",
+   "names": [
+    "Copenhagen"
+   ],
+   "about": "Danish capital, attacked in April 1801.",
+   "zoom": 6
+  },
+  {
+   "id": "revel",
+   "name": "Revel (Tallinn)",
+   "lat": 59.44,
+   "lon": 24.75,
+   "region": "North",
+   "names": [
+    "Revel"
+   ],
+   "about": "Russian naval port on the Gulf of Finland.",
+   "zoom": 6
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.73,
+   "lon": 1.6,
+   "region": "North",
+   "names": [
+    "Boulogne"
+   ],
+   "about": "Base of the French invasion flotilla.",
+   "zoom": 6
+  },
+  {
+   "id": "quebec",
+   "name": "Quebec",
+   "lat": 46.81,
+   "lon": -71.21,
+   "region": "Americas",
+   "names": [
+    "Quebec"
+   ],
+   "about": "Where the young captain nearly made a hasty marriage.",
+   "zoom": 6
+  },
+  {
+   "id": "sanjuan",
+   "name": "San Juan River",
+   "lat": 11.02,
+   "lon": -84.4,
+   "region": "Americas",
+   "names": [
+    "San Juan"
+   ],
+   "about": "Route of the deadly expedition toward Lake Nicaragua.",
+   "zoom": 6
+  },
+  {
+   "id": "jamaica",
+   "name": "Port Royal, Jamaica",
+   "lat": 17.94,
+   "lon": -76.84,
+   "region": "Americas",
+   "names": [
+    "Port Royal"
+   ],
+   "about": "Naval station guarding Jamaica.",
+   "zoom": 6
+  },
+  {
+   "id": "nevis",
+   "name": "Nevis",
+   "lat": 17.15,
+   "lon": -62.58,
+   "region": "Americas",
+   "names": [
+    "Nevis"
+   ],
+   "about": "Island where Nelson enforced the Navigation Act and married.",
+   "zoom": 6
+  },
+  {
+   "id": "martinique",
+   "name": "Martinique",
+   "lat": 14.64,
+   "lon": -61.02,
+   "region": "Americas",
+   "names": [
+    "Martinique",
+    "Martinico"
+   ],
+   "about": "French island and goal of the combined fleet in 1805.",
+   "zoom": 6
+  },
+  {
+   "id": "barbados",
+   "name": "Barbados",
+   "lat": 13.1,
+   "lon": -59.61,
+   "region": "Americas",
+   "names": [
+    "Barbadoes"
+   ],
+   "about": "Nelson’s landfall in the West Indies during the great chase.",
+   "zoom": 6
+  },
+  {
+   "id": "stvincent",
+   "name": "Cape St. Vincent",
+   "lat": 37.02,
+   "lon": -8.99,
+   "region": "Atlantic",
+   "names": [
+    "Cape St. Vincent"
+   ],
+   "about": "Southwestern tip of Portugal, off which the battle of 1797 was fought.",
+   "zoom": 6
+  },
+  {
+   "id": "cadiz",
+   "name": "Cadiz",
+   "lat": 36.53,
+   "lon": -6.29,
+   "region": "Atlantic",
+   "names": [
+    "Cadiz"
+   ],
+   "about": "Spanish fleet base, long blockaded.",
+   "zoom": 6
+  },
+  {
+   "id": "trafalgar",
+   "name": "Cape Trafalgar",
+   "lat": 36.18,
+   "lon": -6.03,
+   "region": "Atlantic",
+   "names": [
+    "Trafalgar"
+   ],
+   "about": "The cape that gave the last battle its name.",
+   "zoom": 6
+  },
+  {
+   "id": "tenerife",
+   "name": "Santa Cruz de Tenerife",
+   "lat": 28.47,
+   "lon": -16.25,
+   "region": "Atlantic",
+   "names": [
+    "Santa Cruz",
+    "Teneriffe"
+   ],
+   "about": "Canary Islands port where Nelson lost his arm.",
+   "zoom": 6
+  },
+  {
+   "id": "gibraltar",
+   "name": "Gibraltar",
+   "lat": 36.14,
+   "lon": -5.35,
+   "region": "Atlantic",
+   "names": [
+    "Gibraltar"
+   ],
+   "about": "British base at the mouth of the Mediterranean.",
+   "zoom": 6
+  },
+  {
+   "id": "toulon",
+   "name": "Toulon",
+   "lat": 43.12,
+   "lon": 5.93,
+   "region": "Med",
+   "names": [
+    "Toulon"
+   ],
+   "about": "France’s Mediterranean naval port.",
+   "zoom": 6
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.41,
+   "lon": 8.93,
+   "region": "Med",
+   "names": [
+    "Genoa"
+   ],
+   "about": "Republic whose coast Nelson watched in 1795 and 1796.",
+   "zoom": 6
+  },
+  {
+   "id": "leghorn",
+   "name": "Leghorn (Livorno)",
+   "lat": 43.55,
+   "lon": 10.31,
+   "region": "Med",
+   "names": [
+    "Leghorn"
+   ],
+   "about": "Tuscan port used by the British fleet until the French seized it.",
+   "zoom": 6
+  },
+  {
+   "id": "bastia",
+   "name": "Bastia",
+   "lat": 42.7,
+   "lon": 9.45,
+   "region": "Med",
+   "names": [
+    "Bastia"
+   ],
+   "about": "Corsican town besieged and taken in 1794.",
+   "zoom": 6
+  },
+  {
+   "id": "calvi",
+   "name": "Calvi",
+   "lat": 42.57,
+   "lon": 8.76,
+   "region": "Med",
+   "names": [
+    "Calvi"
+   ],
+   "about": "Corsican fortress where Nelson lost the sight of an eye.",
+   "zoom": 6
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.85,
+   "lon": 14.27,
+   "region": "Med",
+   "names": [
+    "Naples"
+   ],
+   "about": "Capital of King Ferdinand.",
+   "zoom": 6
+  },
+  {
+   "id": "palermo",
+   "name": "Palermo",
+   "lat": 38.12,
+   "lon": 13.36,
+   "region": "Med",
+   "names": [
+    "Palermo"
+   ],
+   "about": "Sicilian capital and refuge of the court.",
+   "zoom": 6
+  },
+  {
+   "id": "syracuse",
+   "name": "Syracuse",
+   "lat": 37.07,
+   "lon": 15.29,
+   "region": "Med",
+   "names": [
+    "Syracuse"
+   ],
+   "about": "Sicilian port where the squadron took on water in 1798.",
+   "zoom": 6
+  },
+  {
+   "id": "malta",
+   "name": "Malta",
+   "lat": 35.9,
+   "lon": 14.51,
+   "region": "Med",
+   "names": [
+    "Malta"
+   ],
+   "about": "Island seized by the French and won back after a long blockade.",
+   "zoom": 6
+  },
+  {
+   "id": "aboukir",
+   "name": "Aboukir Bay",
+   "lat": 31.33,
+   "lon": 30.08,
+   "region": "Med",
+   "names": [
+    "Aboukir"
+   ],
+   "about": "Anchorage near Alexandria, scene of the battle of the Nile.",
+   "zoom": 6
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "burnham"
+  ],
+  [
+   3,
+   "They sailed from the Nore",
+   "spitsbergen"
+  ],
+  [
+   3,
+   "Early in the year 1780",
+   "sanjuan"
+  ],
+  [
+   4,
+   "When Nelson arrived in the West Indies",
+   "nevis"
+  ],
+  [
+   5,
+   null,
+   "toulon"
+  ],
+  [
+   5,
+   "These men were landed",
+   "bastia"
+  ],
+  [
+   5,
+   "siege of Calvi with",
+   "calvi"
+  ],
+  [
+   5,
+   "now entered upon a new line",
+   "genoa"
+  ],
+  [
+   6,
+   "SIR JOHN JERVIS had now",
+   "leghorn"
+  ],
+  [
+   6,
+   "reaching the station off Cape",
+   "stvincent"
+  ],
+  [
+   6,
+   "inner squadron at the blockade",
+   "cadiz"
+  ],
+  [
+   6,
+   "met his captains at supper",
+   "tenerife"
+  ],
+  [
+   7,
+   "On the 1st of August",
+   "aboukir"
+  ],
+  [
+   8,
+   "appeared in sight of Naples",
+   "naples"
+  ],
+  [
+   8,
+   "family were landed at Palermo",
+   "palermo"
+  ],
+  [
+   8,
+   "On the way he fell in",
+   "malta"
+  ],
+  [
+   9,
+   "Great actions, whether military",
+   "elsinore"
+  ],
+  [
+   9,
+   "five minutes after ten",
+   "copenhagen"
+  ],
+  [
+   10,
+   "sailed for Cronstadt on the 3rd",
+   "revel"
+  ],
+  [
+   10,
+   "reconnoitre Boulogne",
+   "boulogne"
+  ],
+  [
+   10,
+   "took his station immediately off Toulon",
+   "toulon"
+  ],
+  [
+   10,
+   "June 4th reached",
+   "barbados"
+  ],
+  [
+   11,
+   "At Portsmouth, Nelson",
+   "portsmouth"
+  ],
+  [
+   11,
+   "He arrived off Cadiz",
+   "cadiz"
+  ],
+  [
+   11,
+   "Soon after daylight",
+   "trafalgar"
+  ]
+ ],
+ "routes": [
+  [
+   7,
+   "On the 25th of July he sailed",
+   [
+    "syracuse",
+    "aboukir"
+   ],
+   "To the Nile, 1798"
+  ],
+  [
+   7,
+   "Nelson sailed from Gibraltar on",
+   [
+    "gibraltar",
+    "toulon"
+   ],
+   "Watching Toulon, 1798"
+  ],
+  [
+   9,
+   "sailed on the 12th of March",
+   [
+    "yarmouth",
+    "copenhagen"
+   ],
+   "To the Baltic, 1801"
+  ],
+  [
+   10,
+   "June 4th reached",
+   [
+    "toulon",
+    "gibraltar",
+    "barbados"
+   ],
+   "Chasing the combined fleet west, 1805"
+  ],
+  [
+   10,
+   "disembarked the troops at Antigua",
+   [
+    "barbados",
+    "gibraltar"
+   ],
+   "Back across the Atlantic, 1805"
+  ],
+  [
+   11,
+   "Early on the following morning",
+   [
+    "portsmouth",
+    "cadiz"
+   ],
+   "To Cadiz, September 1805"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "Burnham Thorpe",
+   "burnham"
+  ],
+  [
+   3,
+   "Chatham",
+   "chatham"
+  ],
+  [
+   10,
+   "Merton",
+   "merton"
+  ],
+  [
+   10,
+   "Portsmouth",
+   "portsmouth"
+  ],
+  [
+   3,
+   "Smeerenberg",
+   "spitsbergen"
+  ],
+  [
+   3,
+   "Elsinore",
+   "elsinore"
+  ],
+  [
+   9,
+   "Copenhagen",
+   "copenhagen"
+  ],
+  [
+   9,
+   "Revel",
+   "revel"
+  ],
+  [
+   10,
+   "Boulogne",
+   "boulogne"
+  ],
+  [
+   3,
+   "Quebec",
+   "quebec"
+  ],
+  [
+   3,
+   "San Juan",
+   "sanjuan"
+  ],
+  [
+   3,
+   "Port Royal",
+   "jamaica"
+  ],
+  [
+   4,
+   "Nevis",
+   "nevis"
+  ],
+  [
+   4,
+   "Martinico",
+   "martinique"
+  ],
+  [
+   4,
+   "Barbadoes",
+   "barbados"
+  ],
+  [
+   6,
+   "Cape St. Vincent",
+   "stvincent"
+  ],
+  [
+   6,
+   "Cadiz",
+   "cadiz"
+  ],
+  [
+   5,
+   "Trafalgar",
+   "trafalgar"
+  ],
+  [
+   6,
+   "Teneriffe",
+   "tenerife"
+  ],
+  [
+   3,
+   "Gibraltar",
+   "gibraltar"
+  ],
+  [
+   5,
+   "Toulon",
+   "toulon"
+  ],
+  [
+   5,
+   "Genoa",
+   "genoa"
+  ],
+  [
+   5,
+   "Leghorn",
+   "leghorn"
+  ],
+  [
+   5,
+   "Bastia",
+   "bastia"
+  ],
+  [
+   5,
+   "Calvi",
+   "calvi"
+  ],
+  [
+   5,
+   "Naples",
+   "naples"
+  ],
+  [
+   8,
+   "Palermo",
+   "palermo"
+  ],
+  [
+   7,
+   "Syracuse",
+   "syracuse"
+  ],
+  [
+   7,
+   "Malta",
+   "malta"
+  ],
+  [
+   5,
+   "Aboukir",
+   "aboukir"
+  ],
+  [
+   9,
+   "When Nelson joined the fleet at Yarmouth",
+   "yarmouth"
+  ]
+ ]
+}

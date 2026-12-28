@@ -1,0 +1,437 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The lanes and clubs of London, a few days in Paris, and the roads out into the country.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "shepherd",
+ "trail": false,
+ "author": "Arlen",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "shepherd",
+   "name": "Shepherd’s Market",
+   "lat": 51.5064,
+   "lon": -0.1478,
+   "region": "London",
+   "about": "The narrator’s old lane in Mayfair, where Gerald lives.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0010",
+    "c004-p0005",
+    "c005-p0006"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "chesterfield",
+   "name": "Chesterfield Street",
+   "lat": 51.5073,
+   "lon": -0.1489,
+   "region": "London",
+   "about": "Hilary’s house.",
+   "zoom": 15,
+   "named": [
+    "c004-p0004",
+    "c005-p0003"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "caferoyal",
+   "name": "Café Royal",
+   "lat": 51.5101,
+   "lon": -0.1366,
+   "region": "London",
+   "about": "The Regent Street restaurant where Gerald drinks alone.",
+   "zoom": 15,
+   "named": [
+    "c003-p0012",
+    "c010-p0003"
+   ],
+   "first": "c003-p0012"
+  },
+  {
+   "id": "loyalty",
+   "name": "The Loyalty Club",
+   "lat": 51.5066,
+   "lon": -0.1345,
+   "region": "London",
+   "about": "An invented nightclub in Pall Mall.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c005-p0006"
+   ],
+   "first": "c005-p0006"
+  },
+  {
+   "id": "whites",
+   "name": "White’s",
+   "lat": 51.5069,
+   "lon": -0.1395,
+   "region": "London",
+   "about": "A gentlemen’s club in St. James’s Street.",
+   "zoom": 15,
+   "named": [
+    "c010-p0003"
+   ],
+   "first": "c010-p0003"
+  },
+  {
+   "id": "belgrave",
+   "name": "Belgrave Square",
+   "lat": 51.4993,
+   "lon": -0.1527,
+   "region": "London",
+   "about": "Guy’s house.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c004-p0052",
+    "c010-p0063"
+   ],
+   "first": "c004-p0052"
+  },
+  {
+   "id": "montpellier",
+   "name": "Montpellier Square",
+   "lat": 51.4998,
+   "lon": -0.1651,
+   "region": "London",
+   "about": "Mrs. Oden’s house, where Iris has rooms.",
+   "zoom": 15,
+   "named": [
+    "c003-p0079",
+    "c006-p0037",
+    "c012-p0230"
+   ],
+   "first": "c003-p0079"
+  },
+  {
+   "id": "brompton",
+   "name": "Brompton Square",
+   "lat": 51.4969,
+   "lon": -0.1716,
+   "region": "London",
+   "about": "Napier’s small house.",
+   "zoom": 15,
+   "named": [
+    "c007-p0169"
+   ],
+   "first": "c007-p0169"
+  },
+  {
+   "id": "maidenhead",
+   "name": "The river at Maidenhead",
+   "lat": 51.5236,
+   "lon": -0.702,
+   "region": "England",
+   "about": "The stretch of the Thames where the party bathes.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c010-p0034",
+    "c011-p0058"
+   ],
+   "first": "c010-p0034"
+  },
+  {
+   "id": "sutton",
+   "name": "Sutton Marle",
+   "lat": 51.245,
+   "lon": -0.45,
+   "region": "England",
+   "about": "Sir Maurice’s manor house in Surrey. The house is invented.",
+   "zoom": 10,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0141",
+    "c012-p0058"
+   ],
+   "first": "c002-p0141"
+  },
+  {
+   "id": "harrods",
+   "name": "The tree called Harrod’s",
+   "lat": 51.238,
+   "lon": -0.44,
+   "region": "England",
+   "about": "A great ash near Sutton Marle, named by children after the London store.",
+   "zoom": 11,
+   "approx": true,
+   "named": [
+    "c012-p0082"
+   ],
+   "first": "c012-p0056"
+  },
+  {
+   "id": "magralt",
+   "name": "Magralt",
+   "lat": 51.75,
+   "lon": 0.93,
+   "region": "England",
+   "about": "Hilary’s family manor on the Essex coast. The house is invented.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c004-p0002",
+    "c012-p0123"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "vendome",
+   "name": "Place Vendôme",
+   "lat": 48.8675,
+   "lon": 2.3295,
+   "region": "France",
+   "about": "The square in Paris where the Ritz stands.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "meurice",
+   "name": "Hôtel Meurice",
+   "lat": 48.8652,
+   "lon": 2.328,
+   "region": "France",
+   "about": "Where Napier and Venice stay.",
+   "zoom": 14,
+   "named": [
+    "c007-p0142",
+    "c008-p0011"
+   ],
+   "first": "c007-p0142"
+  },
+  {
+   "id": "nursing",
+   "name": "The nursing home",
+   "lat": 48.834,
+   "lon": 2.34,
+   "region": "France",
+   "about": "A convent nursing home beside a prison. The street name is the author’s.",
+   "zoom": 13,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c006-p0067",
+    "c007-p0100",
+    "c008-p0108"
+   ],
+   "first": "c006-p0067"
+  },
+  {
+   "id": "deauville",
+   "name": "Deauville",
+   "lat": 49.357,
+   "lon": 0.074,
+   "region": "France",
+   "about": "A smart resort on the Normandy coast.",
+   "zoom": 10,
+   "named": [
+    "c004-p0081",
+    "c005-p0008",
+    "c007-p0054",
+    "c012-p0258"
+   ],
+   "first": "c004-p0081"
+  },
+  {
+   "id": "algiers",
+   "name": "Algiers",
+   "lat": 36.753,
+   "lon": 3.042,
+   "region": "Algeria",
+   "about": "Where Iris remembers a garden at night.",
+   "zoom": 8,
+   "named": [
+    "c002-p0174",
+    "c005-p0015"
+   ],
+   "first": "c002-p0174"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "shepherd"
+  },
+  {
+   "at": "c002-p0174",
+   "kind": "mention",
+   "place": "algiers"
+  },
+  {
+   "at": "c003-p0012",
+   "kind": "mention",
+   "place": "caferoyal"
+  },
+  {
+   "at": "c003-p0079",
+   "kind": "mention",
+   "place": "montpellier"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "scene",
+   "place": "chesterfield"
+  },
+  {
+   "at": "c004-p0044",
+   "kind": "mention",
+   "place": "magralt"
+  },
+  {
+   "at": "c004-p0085",
+   "kind": "mention",
+   "place": "deauville"
+  },
+  {
+   "at": "c005-p0014",
+   "kind": "scene",
+   "place": "loyalty"
+  },
+  {
+   "at": "c005-p0093",
+   "kind": "route",
+   "route": [
+    "loyalty",
+    "shepherd"
+   ],
+   "label": "From the Loyalty to Gerald’s door"
+  },
+  {
+   "at": "c005-p0095",
+   "kind": "scene",
+   "place": "shepherd"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "vendome"
+  },
+  {
+   "at": "c006-p0067",
+   "kind": "scene",
+   "place": "nursing"
+  },
+  {
+   "at": "c007-p0169",
+   "kind": "mention",
+   "place": "brompton"
+  },
+  {
+   "at": "c008-p0015",
+   "kind": "scene",
+   "place": "meurice"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "nursing"
+  },
+  {
+   "at": "c010-p0004",
+   "kind": "scene",
+   "place": "whites"
+  },
+  {
+   "at": "c010-p0038",
+   "kind": "scene",
+   "place": "belgrave"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "belgrave"
+  },
+  {
+   "at": "c011-p0041",
+   "kind": "route",
+   "route": [
+    "belgrave",
+    "maidenhead"
+   ],
+   "label": "The night drive to the river"
+  },
+  {
+   "at": "c011-p0062",
+   "kind": "scene",
+   "place": "maidenhead"
+  },
+  {
+   "at": "c012-p0056",
+   "kind": "route",
+   "route": [
+    "shepherd",
+    "harrods",
+    "sutton"
+   ],
+   "label": "Down into Surrey"
+  },
+  {
+   "at": "c012-p0083",
+   "kind": "scene",
+   "place": "harrods"
+  },
+  {
+   "at": "c012-p0103",
+   "kind": "scene",
+   "place": "sutton"
+  }
+ ]
+}

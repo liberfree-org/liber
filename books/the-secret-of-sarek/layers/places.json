@@ -1,0 +1,369 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The road Véronique follows across southern Brittany to Sarek, and the places the story reaches back to.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "faouet",
+ "trail": false,
+ "author": "Leblanc",
+ "view": {
+  "center": [
+   -3.6,
+   47.9
+  ],
+  "zoom": 7,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "besancon",
+   "name": "Besançon",
+   "lat": 47.238,
+   "lon": 6.024,
+   "region": "France",
+   "about": "Where Véronique has been living quietly as a dressmaker.",
+   "named": [
+    "c002-p0016",
+    "c006-p0015"
+   ],
+   "first": "c002-p0016"
+  },
+  {
+   "id": "faouet",
+   "name": "Le Faouët",
+   "lat": 48.034,
+   "lon": -3.491,
+   "region": "Road",
+   "about": "A village in the heart of Brittany, near the Chapel of St. Barbe, where the trail of initials begins.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0004",
+    "c004-p0005",
+    "c009-p0069",
+    "c017-p0050"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "rosporden",
+   "name": "Rosporden",
+   "lat": 47.961,
+   "lon": -3.835,
+   "region": "Road",
+   "about": "A town on the line of signs, where Véronique spends a night.",
+   "named": [
+    "c002-p0086",
+    "c003-p0004",
+    "c017-p0050"
+   ],
+   "first": "c002-p0086"
+  },
+  {
+   "id": "concarneau",
+   "name": "Concarneau",
+   "lat": 47.875,
+   "lon": -3.919,
+   "region": "Road",
+   "about": "A fishing port on the south coast.",
+   "named": [
+    "c003-p0007",
+    "c004-p0029",
+    "c005-p0211"
+   ],
+   "first": "c003-p0007"
+  },
+  {
+   "id": "begmeil",
+   "name": "Beg-Meil",
+   "lat": 47.86,
+   "lon": -3.987,
+   "region": "Coast",
+   "about": "A beach and village facing the Atlantic, where Honorine lands for provisions.",
+   "major": true,
+   "named": [
+    "c003-p0009",
+    "c004-p0007",
+    "c005-p0211",
+    "c007-p0097",
+    "c017-p0050"
+   ],
+   "first": "c003-p0009"
+  },
+  {
+   "id": "glenan",
+   "name": "Glénan Islands",
+   "lat": 47.72,
+   "lon": -4.0,
+   "region": "Coast",
+   "about": "A group of small islands passed on the way to Sarek.",
+   "named": [
+    "c004-p0040"
+   ],
+   "first": "c003-p0098"
+  },
+  {
+   "id": "penmarch",
+   "name": "Penmarch",
+   "lat": 47.812,
+   "lon": -4.372,
+   "region": "Coast",
+   "about": "The headland seen far off from the boat and from Sarek.",
+   "named": [
+    "c004-p0040",
+    "c006-p0047"
+   ],
+   "first": "c004-p0040"
+  },
+  {
+   "id": "sarek",
+   "name": "Isle of Sarek",
+   "lat": 47.62,
+   "lon": -4.15,
+   "region": "Coast",
+   "about": "An invented island ringed with thirty reefs; its position here is a rough guess from the crossing.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c003-p0031",
+    "c004-p0005",
+    "c005-h",
+    "c006-p0001",
+    "c007-p0002",
+    "c008-p0031",
+    "c009-p0043",
+    "c010-p0023",
+    "c011-p0058",
+    "c012-p0022",
+    "c013-p0131",
+    "c015-p0045",
+    "c016-p0106",
+    "c017-p0021",
+    "c018-p0006",
+    "c019-p0029"
+   ],
+   "first": "c003-p0031"
+  },
+  {
+   "id": "pontlabbe",
+   "name": "Pont-l’Abbé",
+   "lat": 47.867,
+   "lon": -4.222,
+   "region": "Coast",
+   "about": "A town where islanders sometimes go for provisions.",
+   "named": [
+    "c004-p0007",
+    "c005-p0076",
+    "c011-p0138"
+   ],
+   "first": "c004-p0007"
+  },
+  {
+   "id": "lorient",
+   "name": "Lorient",
+   "lat": 47.748,
+   "lon": -3.366,
+   "region": "Coast",
+   "about": "A naval port on the south coast of Brittany.",
+   "named": [
+    "c004-p0029"
+   ],
+   "first": "c004-p0029"
+  },
+  {
+   "id": "pontivy",
+   "name": "Pontivy",
+   "lat": 48.069,
+   "lon": -2.963,
+   "region": "France",
+   "about": "A town in central Brittany with an internment camp.",
+   "named": [
+    "c017-p0047"
+   ],
+   "first": "c017-p0047"
+  },
+  {
+   "id": "fontainebleau",
+   "name": "Fontainebleau",
+   "lat": 48.405,
+   "lon": 2.702,
+   "region": "France",
+   "about": "A town and great forest southeast of Paris.",
+   "named": [
+    "c002-p0023",
+    "c012-p0001",
+    "c017-p0047"
+   ],
+   "first": "c002-p0023"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "The capital, where Honorine has been running errands.",
+   "named": [
+    "c002-p0036",
+    "c003-p0018",
+    "c004-p0011",
+    "c007-p0140",
+    "c009-p0092",
+    "c015-p0018",
+    "c019-p0069"
+   ],
+   "first": "c002-p0036"
+  },
+  {
+   "id": "nice",
+   "name": "Nice",
+   "lat": 43.7,
+   "lon": 7.268,
+   "region": "France",
+   "about": "The Mediterranean city where Véronique was married.",
+   "named": [
+    "c001-p0006"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "arcachon",
+   "name": "Les Moulleaux, Arcachon",
+   "lat": 44.64,
+   "lon": -1.195,
+   "region": "France",
+   "about": "A village among pines on the Arcachon basin.",
+   "named": [
+    "c019-p0066"
+   ],
+   "first": "c019-p0066"
+  },
+  {
+   "id": "joachimsthal",
+   "name": "Joachimsthal (Jáchymov)",
+   "lat": 50.359,
+   "lon": 12.935,
+   "region": "Abroad",
+   "about": "A small mining town in the mountains of Bohemia.",
+   "named": [
+    "c017-p0003",
+    "c019-p0148"
+   ],
+   "first": "c017-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0006",
+   "kind": "scene",
+   "place": "nice"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "scene",
+   "place": "faouet"
+  },
+  {
+   "at": "c002-p0021",
+   "kind": "mention",
+   "place": "besancon"
+  },
+  {
+   "at": "c002-p0025",
+   "kind": "mention",
+   "place": "fontainebleau"
+  },
+  {
+   "at": "c003-p0005",
+   "kind": "scene",
+   "place": "rosporden"
+  },
+  {
+   "at": "c003-p0007",
+   "kind": "scene",
+   "place": "concarneau"
+  },
+  {
+   "at": "c003-p0009",
+   "kind": "scene",
+   "place": "begmeil"
+  },
+  {
+   "at": "c003-p0009",
+   "kind": "route",
+   "route": [
+    "faouet",
+    "rosporden",
+    "concarneau",
+    "begmeil"
+   ],
+   "label": "Following the initials"
+  },
+  {
+   "at": "c003-p0018",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c003-p0098",
+   "kind": "route",
+   "route": [
+    "begmeil",
+    "glenan",
+    "sarek"
+   ],
+   "label": "Honorine’s crossing to Sarek"
+  },
+  {
+   "at": "c004-p0040",
+   "kind": "scene",
+   "place": "glenan"
+  },
+  {
+   "at": "c004-p0050",
+   "kind": "scene",
+   "place": "sarek"
+  },
+  {
+   "at": "c016-p0167",
+   "kind": "scene",
+   "place": "sarek"
+  },
+  {
+   "at": "c017-p0003",
+   "kind": "mention",
+   "place": "joachimsthal"
+  },
+  {
+   "at": "c019-p0066",
+   "kind": "scene",
+   "place": "arcachon"
+  }
+ ]
+}

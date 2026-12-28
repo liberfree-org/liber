@@ -1,0 +1,293 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Edgeworth",
+ "today": "world",
+ "trail": false,
+ "description": "Belinda’s London, with Bath, Harrogate, Windsor, the New Forest, and the road to the West Indies.",
+ "start": "berkeley",
+ "view": {
+  "center": [
+   -0.14,
+   51.51
+  ],
+  "zoom": 12,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "Belinda’s London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "west-indies",
+   "The West Indies",
+   [
+    "West Indies"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "berkeley",
+   "name": "Berkeley Square",
+   "lat": 51.5099,
+   "lon": -0.1459,
+   "region": "London",
+   "names": [
+    "Berkeley-square",
+    "Berkley-square"
+   ],
+   "about": "Where the Delacours have their town house, in Mayfair.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "grosvenor",
+   "name": "Upper Grosvenor Street",
+   "lat": 51.5115,
+   "lon": -0.1545,
+   "region": "London",
+   "names": [
+    "Upper Grosvenor-street"
+   ],
+   "about": "The Percivals’ address in town.",
+   "zoom": 15
+  },
+  {
+   "id": "pantheon",
+   "name": "The Pantheon",
+   "lat": 51.5156,
+   "lon": -0.1383,
+   "region": "London",
+   "names": [
+    "Pantheon"
+   ],
+   "about": "The assembly rooms in Oxford Street where masquerades were held.",
+   "zoom": 15
+  },
+  {
+   "id": "serpentine",
+   "name": "The Serpentine",
+   "lat": 51.505,
+   "lon": -0.167,
+   "region": "London",
+   "names": [
+    "Serpentine river"
+   ],
+   "about": "The long lake in Hyde Park.",
+   "zoom": 14
+  },
+  {
+   "id": "holborn",
+   "name": "High Holborn",
+   "lat": 51.5175,
+   "lon": -0.118,
+   "region": "London",
+   "names": [
+    "High Holborn"
+   ],
+   "about": "A busy street with a bird-fancier’s shop.",
+   "zoom": 15
+  },
+  {
+   "id": "newman",
+   "name": "Newman Street",
+   "lat": 51.5178,
+   "lon": -0.1366,
+   "region": "London",
+   "names": [
+    "Newman-street"
+   ],
+   "about": "A street north of Oxford Street where painters had studios.",
+   "zoom": 15
+  },
+  {
+   "id": "twickenham",
+   "name": "Twickenham",
+   "lat": 51.447,
+   "lon": -0.33,
+   "region": "London",
+   "names": [
+    "Twickenham"
+   ],
+   "about": "A riverside village west of London, full of villas.",
+   "zoom": 13
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "lat": 51.484,
+   "lon": -0.604,
+   "region": "England",
+   "names": [
+    "Windsor",
+    "Frogmore"
+   ],
+   "about": "The royal town, with Frogmore beside it.",
+   "zoom": 7
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.359,
+   "region": "England",
+   "names": [
+    "Bath"
+   ],
+   "about": "The spa town where Mrs. Stanhope lives.",
+   "zoom": 7
+  },
+  {
+   "id": "newforest",
+   "name": "The New Forest",
+   "lat": 50.87,
+   "lon": -1.6,
+   "region": "England",
+   "names": [
+    "New Forest"
+   ],
+   "about": "An old royal forest in Hampshire.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.8,
+   "lon": -1.09,
+   "region": "England",
+   "names": [
+    "Portsmouth"
+   ],
+   "about": "The naval port where ships gathered in convoy for the West Indies.",
+   "zoom": 7
+  },
+  {
+   "id": "harrogate",
+   "name": "Harrogate",
+   "lat": 53.992,
+   "lon": -1.541,
+   "region": "England",
+   "names": [
+    "Harrowgate"
+   ],
+   "about": "A northern spa town with mineral waters.",
+   "zoom": 7
+  },
+  {
+   "id": "jamaica",
+   "name": "Jamaica",
+   "lat": 18.11,
+   "lon": -77.3,
+   "region": "West Indies",
+   "names": [
+    "Jamaica"
+   ],
+   "about": "The island Mr. Vincent comes from.",
+   "zoom": 5
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   "lived at Bath",
+   "bath"
+  ],
+  [
+   1,
+   "A short time after her arrival",
+   "berkeley"
+  ],
+  [
+   2,
+   "to drive to the Pantheon",
+   "pantheon"
+  ],
+  [
+   7,
+   "here’s the Serpentine river",
+   "serpentine"
+  ],
+  [
+   8,
+   "At the name of Delacour",
+   "grosvenor"
+  ],
+  [
+   26,
+   "riding through the New Forest",
+   "newforest"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   9,
+   "at Harrowgate I should not know",
+   "harrogate"
+  ],
+  [
+   11,
+   "once at Windsor",
+   "windsor"
+  ],
+  [
+   11,
+   "fête champêtre at Frogmore",
+   "windsor"
+  ],
+  [
+   12,
+   "a bird-fancier in High Holborn",
+   "holborn"
+  ],
+  [
+   16,
+   "the Jamaica negroes",
+   "jamaica"
+  ],
+  [
+   27,
+   "leaving town in a great hurry",
+   "portsmouth"
+  ],
+  [
+   27,
+   "in Newman-street",
+   "newman"
+  ]
+ ]
+}

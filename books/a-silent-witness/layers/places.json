@@ -1,0 +1,568 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Jardine’s walks around Hampstead and Highgate, his rooms and hiding places in London, and an unplanned voyage to Folkestone.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "millfield",
+ "trail": false,
+ "author": "Freeman",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "millfield",
+   "name": "Millfield Lane",
+   "lat": 51.5668,
+   "lon": -0.1575,
+   "region": "Heath",
+   "about": "A winding lane from Highgate toward Hampstead, Jardine’s favorite walk.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c002-p0005",
+    "c003-p0003",
+    "c005-p0030",
+    "c006-p0100",
+    "c008-p0003",
+    "c013-p0056",
+    "c015-p0002",
+    "c017-p0010",
+    "c022-p0073"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "gospeloak",
+   "name": "Gospel Oak",
+   "lat": 51.5548,
+   "lon": -0.1508,
+   "region": "Heath",
+   "about": "Where Jardine lodges with Mrs. Blunt.",
+   "zoom": 14,
+   "named": [
+    "c001-p0002",
+    "c003-p0031",
+    "c004-p0044",
+    "c005-p0013"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "kenwood",
+   "name": "Ken Wood",
+   "lat": 51.5718,
+   "lon": -0.1675,
+   "region": "Heath",
+   "about": "Private woodland with a lake, beside the Heath.",
+   "zoom": 14,
+   "named": [
+    "c001-p0003",
+    "c002-p0011",
+    "c006-p0103",
+    "c008-p0003",
+    "c022-p0062"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "viaduct",
+   "name": "The viaduct on the Heath",
+   "lat": 51.5638,
+   "lon": -0.169,
+   "region": "Heath",
+   "about": "An ornamental brick bridge over a pond.",
+   "zoom": 15,
+   "named": [
+    "c008-p0002"
+   ],
+   "first": "c008-h"
+  },
+  {
+   "id": "northend",
+   "name": "North End",
+   "lat": 51.5665,
+   "lon": -0.1808,
+   "region": "Heath",
+   "about": "A rustic corner of Hampstead where the Vynes live at The Hawthorns.",
+   "zoom": 15,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c008-p0094",
+    "c012-p0032",
+    "c013-p0035",
+    "c015-p0001",
+    "c017-p0044"
+   ],
+   "first": "c008-p0094"
+  },
+  {
+   "id": "jacob",
+   "name": "Jacob Street",
+   "lat": 51.5285,
+   "lon": -0.1405,
+   "region": "London",
+   "about": "The dingy street off Hampstead Road where Dr. Batson practices.",
+   "zoom": 14,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0029",
+    "c005-p0049",
+    "c007-p0081",
+    "c008-p0001",
+    "c010-p0003"
+   ],
+   "first": "c004-p0029"
+  },
+  {
+   "id": "lincoln",
+   "name": "Lincoln’s Inn Fields",
+   "lat": 51.516,
+   "lon": -0.1167,
+   "region": "London",
+   "about": "Home of the Royal College of Surgeons.",
+   "zoom": 14,
+   "named": [
+    "c010-p0027"
+   ],
+   "first": "c010-p0027"
+  },
+  {
+   "id": "embankment",
+   "name": "The Embankment",
+   "lat": 51.5078,
+   "lon": -0.1207,
+   "region": "London",
+   "about": "The riverside road along the Thames below the Strand.",
+   "zoom": 14,
+   "named": [
+    "c010-p0028",
+    "c012-p0001",
+    "c014-p0038"
+   ],
+   "first": "c010-p0028"
+  },
+  {
+   "id": "leicester",
+   "name": "Leicester Square",
+   "lat": 51.5104,
+   "lon": -0.1301,
+   "region": "London",
+   "about": "Where a picture exhibition is showing.",
+   "zoom": 14,
+   "named": [
+    "c013-p0035",
+    "c016-p0110"
+   ],
+   "first": "c013-p0035"
+  },
+  {
+   "id": "temple",
+   "name": "King’s Bench Walk",
+   "lat": 51.5126,
+   "lon": -0.1085,
+   "region": "London",
+   "about": "Thorndyke’s chambers in the Inner Temple.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c003-p0007",
+    "c012-p0001",
+    "c015-p0028",
+    "c016-p0025",
+    "c017-p0130",
+    "c018-p0047",
+    "c019-p0010",
+    "c020-p0071"
+   ],
+   "first": "c003-p0007"
+  },
+  {
+   "id": "somerset",
+   "name": "Somerset House",
+   "lat": 51.5111,
+   "lon": -0.1171,
+   "region": "London",
+   "about": "Where wills were kept for public inspection.",
+   "zoom": 14,
+   "named": [
+    "c015-p0100",
+    "c018-p0009",
+    "c022-p0071"
+   ],
+   "first": "c015-p0100"
+  },
+  {
+   "id": "woking",
+   "name": "Woking",
+   "lat": 51.319,
+   "lon": -0.586,
+   "region": "London",
+   "about": "The only crematorium near London at the time of the story.",
+   "zoom": 11,
+   "named": [
+    "c004-p0067"
+   ],
+   "first": "c004-p0067"
+  },
+  {
+   "id": "margate",
+   "name": "Off Margate",
+   "lat": 51.42,
+   "lon": 1.37,
+   "region": "Coast",
+   "about": "The shoals where a barge can lie becalmed for days.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c011-p0028"
+   ],
+   "first": "c011-h"
+  },
+  {
+   "id": "folkestone",
+   "name": "Folkestone",
+   "lat": 51.0794,
+   "lon": 1.185,
+   "region": "Coast",
+   "about": "A Channel port with a fishing harbor and boats to France.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c011-p0009",
+    "c012-p0031",
+    "c013-p0020",
+    "c014-p0026",
+    "c016-p0029",
+    "c020-p0034",
+    "c022-p0082"
+   ],
+   "first": "c011-p0009"
+  },
+  {
+   "id": "louvain",
+   "name": "Louvain",
+   "lat": 50.8794,
+   "lon": 4.7009,
+   "region": "Abroad",
+   "about": "Site of a Jesuit school in Belgium.",
+   "zoom": 7,
+   "named": [
+    "c012-p0093",
+    "c016-p0043"
+   ],
+   "first": "c012-p0093"
+  },
+  {
+   "id": "bruges",
+   "name": "Bruges",
+   "lat": 51.2093,
+   "lon": 3.2247,
+   "region": "Abroad",
+   "about": "An old city in Belgium.",
+   "zoom": 7,
+   "named": [
+    "c016-p0059",
+    "c021-p0131",
+    "c022-p0073"
+   ],
+   "first": "c016-p0059"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "about": "Where the Samways have lived.",
+   "zoom": 6,
+   "named": [
+    "c004-p0110",
+    "c005-p0006",
+    "c010-p0004",
+    "c016-p0043",
+    "c017-p0012",
+    "c022-p0075"
+   ],
+   "first": "c004-p0110"
+  },
+  {
+   "id": "saarbrucken",
+   "name": "Saarbrücken",
+   "lat": 49.2344,
+   "lon": 6.9969,
+   "region": "Abroad",
+   "about": "Scene of early fighting in the war of 1870.",
+   "zoom": 7,
+   "named": [
+    "c016-p0043",
+    "c021-p0105"
+   ],
+   "first": "c016-p0043"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "millfield"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "route",
+   "route": [
+    "gospeloak",
+    "millfield"
+   ],
+   "label": "The night walk to Millfield Lane"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "millfield"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "millfield"
+  },
+  {
+   "at": "c004-p0046",
+   "kind": "scene",
+   "place": "jacob"
+  },
+  {
+   "at": "c004-p0067",
+   "kind": "mention",
+   "place": "woking"
+  },
+  {
+   "at": "c004-p0110",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "jacob"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "jacob"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "jacob"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "viaduct"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "gospeloak"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "gospeloak"
+  },
+  {
+   "at": "c010-p0028",
+   "kind": "scene",
+   "place": "embankment"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "margate"
+  },
+  {
+   "at": "c011-p0029",
+   "kind": "scene",
+   "place": "folkestone"
+  },
+  {
+   "at": "c011-p0029",
+   "kind": "route",
+   "route": [
+    "embankment",
+    "margate",
+    "folkestone"
+   ],
+   "label": "By barge to Folkestone, roughly"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "route",
+   "route": [
+    "folkestone",
+    "temple"
+   ],
+   "label": "Back to London by train"
+  },
+  {
+   "at": "c012-p0033",
+   "kind": "scene",
+   "place": "northend"
+  },
+  {
+   "at": "c012-p0093",
+   "kind": "mention",
+   "place": "louvain"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "gospeloak"
+  },
+  {
+   "at": "c013-p0036",
+   "kind": "scene",
+   "place": "leicester"
+  },
+  {
+   "at": "c013-p0079",
+   "kind": "route",
+   "route": [
+    "leicester",
+    "northend"
+   ],
+   "label": "The long way home from the gallery"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "millfield"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "gospeloak"
+  },
+  {
+   "at": "c015-p0061",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c016-p0043",
+   "kind": "mention",
+   "place": "saarbrucken"
+  },
+  {
+   "at": "c016-p0059",
+   "kind": "mention",
+   "place": "bruges"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c017-p0044",
+   "kind": "route",
+   "route": [
+    "temple",
+    "northend"
+   ],
+   "label": "A truant’s trip to North End"
+  },
+  {
+   "at": "c017-p0045",
+   "kind": "scene",
+   "place": "northend"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c018-p0009",
+   "kind": "mention",
+   "place": "somerset"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "temple"
+  }
+ ]
+}

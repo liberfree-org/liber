@@ -1,0 +1,605 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The upper Thames above Oxford, where most of the story happens, and the towns and ports beyond it.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "eaton",
+ "trail": false,
+ "author": "Knox",
+ "view": {
+  "center": [
+   -1.38,
+   51.74
+  ],
+  "zoom": 9,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "eaton",
+   "name": "Eaton Bridge and the Gudgeon Inn",
+   "lat": 51.774,
+   "lon": -1.357,
+   "region": "River",
+   "about": "An invented bridge and inn a short taxi ride from Oxford, the headquarters for the search.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0009",
+    "c005-p0005",
+    "c006-p0041",
+    "c007-p0001",
+    "c008-p0001",
+    "c010-p0034",
+    "c012-p0003",
+    "c013-p0036",
+    "c015-p0013",
+    "c016-p0001",
+    "c017-p0006",
+    "c018-p0002",
+    "c020-p0003",
+    "c023-p0011",
+    "c024-p0017",
+    "c025-p0059",
+    "c027-p0011"
+   ],
+   "first": "c004-p0009"
+  },
+  {
+   "id": "boathouse",
+   "name": "The disused boathouse",
+   "lat": 51.752,
+   "lon": -1.385,
+   "region": "River",
+   "about": "An invented landmark, about three miles below Shipcote Lock, where the canoe is found.",
+   "approx": true,
+   "named": [
+    "c005-p0024",
+    "c012-p0007",
+    "c013-p0001",
+    "c021-p0019",
+    "c023-p0018"
+   ],
+   "first": "c005-p0024"
+  },
+  {
+   "id": "byworth",
+   "name": "Byworth",
+   "lat": 51.748,
+   "lon": -1.4,
+   "region": "River",
+   "about": "An invented village near the river.",
+   "approx": true,
+   "named": [
+    "c005-p0017",
+    "c022-p0030",
+    "c023-p0010",
+    "c026-p0033",
+    "c027-p0005"
+   ],
+   "first": "c005-p0017"
+  },
+  {
+   "id": "shipcote",
+   "name": "Shipcote Lock",
+   "lat": 51.722,
+   "lon": -1.385,
+   "region": "River",
+   "about": "An invented lock with a wooded island, a weir, and the lock-keeper’s flower garden.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-h",
+    "c005-p0013",
+    "c007-p0006",
+    "c009-p0044",
+    "c010-p0013",
+    "c011-p0012",
+    "c012-p0011",
+    "c014-p0006",
+    "c016-p0004",
+    "c019-p0017",
+    "c020-p0039",
+    "c021-p0009",
+    "c022-p0001",
+    "c023-p0005",
+    "c024-p0007",
+    "c026-p0021",
+    "c027-p0004"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "millington",
+   "name": "Millington Bridge",
+   "lat": 51.708,
+   "lon": -1.412,
+   "region": "River",
+   "about": "An invented bridge and inn, the cousins’ last night’s stop on the way down.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c011-p0012",
+    "c013-p0015",
+    "c014-p0002",
+    "c015-p0032",
+    "c016-p0008",
+    "c017-p0020",
+    "c018-p0033",
+    "c019-p0007",
+    "c020-p0005",
+    "c021-p0008",
+    "c022-p0039",
+    "c023-p0001",
+    "c024-p0009",
+    "c026-p0023",
+    "c027-p0004"
+   ],
+   "first": "c011-p0012"
+  },
+  {
+   "id": "bluecow",
+   "name": "The Blue Cow",
+   "lat": 51.704,
+   "lon": -1.445,
+   "region": "River",
+   "about": "An invented riverside inn above Millington Bridge.",
+   "approx": true,
+   "named": [
+    "c016-p0012",
+    "c019-p0007",
+    "c024-p0013",
+    "c026-p0024"
+   ],
+   "first": "c016-p0012"
+  },
+  {
+   "id": "bracton",
+   "name": "White Bracton",
+   "lat": 51.69,
+   "lon": -1.432,
+   "region": "River",
+   "about": "An invented village a mile or two inland from Millington Bridge.",
+   "approx": true,
+   "named": [
+    "c018-p0033",
+    "c019-p0004",
+    "c020-p0031",
+    "c021-p0008",
+    "c026-p0024"
+   ],
+   "first": "c018-p0033"
+  },
+  {
+   "id": "lechlade",
+   "name": "Lechlade",
+   "lat": 51.6925,
+   "lon": -1.691,
+   "region": "River",
+   "about": "A small town near the head of navigation on the Thames, known for its church.",
+   "named": [
+    "c003-p0020",
+    "c004-p0002",
+    "c009-p0043",
+    "c010-p0010"
+   ],
+   "first": "c003-p0020"
+  },
+  {
+   "id": "cricklade",
+   "name": "Cricklade",
+   "lat": 51.641,
+   "lon": -1.857,
+   "region": "River",
+   "about": "The highest town on the Thames, the far point of the trip.",
+   "named": [
+    "c003-p0020",
+    "c005-p0013",
+    "c009-p0043",
+    "c021-p0004"
+   ],
+   "first": "c003-p0020"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.2578,
+   "region": "Towns",
+   "about": "The university city where Nigel is finishing his studies.",
+   "major": true,
+   "named": [
+    "c003-p0004",
+    "c004-p0002",
+    "c005-p0001",
+    "c006-p0025",
+    "c008-p0035",
+    "c009-p0016",
+    "c010-p0001",
+    "c011-p0023",
+    "c012-p0001",
+    "c014-p0021",
+    "c015-p0011",
+    "c016-p0003",
+    "c017-p0005",
+    "c018-p0001",
+    "c019-p0013",
+    "c020-p0011",
+    "c021-p0004",
+    "c022-p0037",
+    "c023-p0018",
+    "c024-p0005",
+    "c025-p0040",
+    "c026-p0034"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "witney",
+   "name": "Witney",
+   "lat": 51.785,
+   "lon": -1.485,
+   "region": "Towns",
+   "about": "A market town west of Oxford, famous for blankets.",
+   "named": [
+    "c025-p0033",
+    "c026-p0012"
+   ],
+   "first": "c025-p0033"
+  },
+  {
+   "id": "burford",
+   "name": "Burford",
+   "lat": 51.808,
+   "lon": -1.636,
+   "region": "Towns",
+   "about": "A town in the Cotswolds.",
+   "named": [
+    "c012-p0004"
+   ],
+   "first": "c012-p0004"
+  },
+  {
+   "id": "wallingford",
+   "name": "Wallingford",
+   "lat": 51.6,
+   "lon": -1.125,
+   "region": "Towns",
+   "about": "A Thames town below Oxford, where Mrs. Coolman lives.",
+   "named": [
+    "c004-p0002",
+    "c015-p0004",
+    "c018-p0001",
+    "c024-p0006"
+   ],
+   "first": "c003-p0021"
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington Station, London",
+   "lat": 51.5167,
+   "lon": -0.1769,
+   "region": "Towns",
+   "about": "The London end of the Great Western Railway.",
+   "named": [
+    "c011-p0025",
+    "c015-p0011",
+    "c018-p0006",
+    "c019-p0033",
+    "c021-p0026"
+   ],
+   "first": "c011-p0025"
+  },
+  {
+   "id": "swindon",
+   "name": "Swindon",
+   "lat": 51.5656,
+   "lon": -1.7855,
+   "region": "Towns",
+   "about": "A great junction on the Great Western Railway.",
+   "named": [
+    "c011-p0036",
+    "c020-p0005",
+    "c021-p0024"
+   ],
+   "first": "c011-p0036"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.897,
+   "lon": -1.404,
+   "region": "Towns",
+   "about": "An English port for the crossing to France.",
+   "named": [
+    "c026-p0034",
+    "c027-p0006"
+   ],
+   "first": "c026-p0034"
+  },
+  {
+   "id": "havre",
+   "name": "Le Havre",
+   "lat": 49.494,
+   "lon": 0.108,
+   "region": "Abroad",
+   "about": "The French port across the Channel from Southampton.",
+   "named": [
+    "c026-p0034",
+    "c027-p0006"
+   ],
+   "first": "c026-p0034"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "about": "The French capital.",
+   "named": [
+    "c020-p0023",
+    "c027-p0006"
+   ],
+   "first": "c020-p0023"
+  },
+  {
+   "id": "belgium",
+   "name": "A country town in Belgium",
+   "lat": 50.85,
+   "lon": 4.35,
+   "region": "Abroad",
+   "about": "The town is not named.",
+   "approx": true,
+   "named": [
+    "c027-p0003"
+   ],
+   "first": "c027-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "oxford"
+  },
+  {
+   "at": "c003-p0020",
+   "kind": "route",
+   "route": [
+    "oxford",
+    "lechlade",
+    "cricklade"
+   ],
+   "label": "The canoe trip the doctor prescribes"
+  },
+  {
+   "at": "c003-p0021",
+   "kind": "mention",
+   "place": "wallingford"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "shipcote"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "oxford"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c007-p0006",
+   "kind": "scene",
+   "place": "shipcote"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c009-p0044",
+   "kind": "scene",
+   "place": "lechlade"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "oxford"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c011-p0012",
+   "kind": "scene",
+   "place": "millington"
+  },
+  {
+   "at": "c011-p0015",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c013-p0022",
+   "kind": "scene",
+   "place": "millington"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c014-p0025",
+   "kind": "scene",
+   "place": "shipcote"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "wallingford"
+  },
+  {
+   "at": "c017-p0006",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c019-p0011",
+   "kind": "mention",
+   "place": "bracton"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "shipcote"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "millington"
+  },
+  {
+   "at": "c023-p0014",
+   "kind": "scene",
+   "place": "shipcote"
+  },
+  {
+   "at": "c023-p0020",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c025-p0053",
+   "kind": "scene",
+   "place": "witney"
+  },
+  {
+   "at": "c025-p0059",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "eaton"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "belgium"
+  },
+  {
+   "at": "c027-p0006",
+   "kind": "mention",
+   "place": "paris"
+  }
+ ]
+}

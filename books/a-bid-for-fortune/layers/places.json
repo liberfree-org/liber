@@ -1,0 +1,485 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From London and Sydney to Port Said and an island in the South Pacific.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "embankment",
+ "author": "Boothby",
+ "view": {
+  "center": [
+   60,
+   10
+  ],
+  "zoom": 1,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "embankment",
+   "name": "The Imperial Restaurant, Thames Embankment",
+   "lat": 51.509,
+   "lon": -0.1205,
+   "region": "London",
+   "about": "A new riverside restaurant (invented).",
+   "zoom": 13,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c008-p0018"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "museum",
+   "name": "The British Museum",
+   "lat": 51.5194,
+   "lon": -0.127,
+   "region": "London",
+   "about": "The museum in Bloomsbury.",
+   "zoom": 15,
+   "named": [
+    "c004-p0005"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "greensailor",
+   "name": "The Green Sailor, East India Dock Road",
+   "lat": 51.511,
+   "lon": -0.015,
+   "region": "London",
+   "about": "A public house near the docks (invented).",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c001-p0097",
+    "c007-p0067",
+    "c008-p0024",
+    "c013-p0006"
+   ],
+   "first": "c001-p0097"
+  },
+  {
+   "id": "bournemouth",
+   "name": "Bournemouth",
+   "lat": 50.716,
+   "lon": -1.875,
+   "region": "England",
+   "about": "A seaside resort on the south coast.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0092",
+    "c005-p0114",
+    "c006-p0001",
+    "c007-p0038",
+    "c008-p0001",
+    "c017-p0110"
+   ],
+   "first": "c001-p0092"
+  },
+  {
+   "id": "forest",
+   "name": "The New Forest",
+   "lat": 50.876,
+   "lon": -1.575,
+   "region": "England",
+   "about": "Old woodland and heath in Hampshire.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c005-p0010",
+    "c007-p0024",
+    "c018-p0047"
+   ],
+   "first": "c005-p0010"
+  },
+  {
+   "id": "torquay",
+   "name": "Torquay",
+   "lat": 50.462,
+   "lon": -3.525,
+   "region": "England",
+   "about": "A resort on the Devon coast.",
+   "zoom": 7,
+   "named": [
+    "c006-p0011"
+   ],
+   "first": "c006-p0011"
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.371,
+   "lon": -4.143,
+   "region": "England",
+   "about": "A port where liners called.",
+   "zoom": 7,
+   "named": [
+    "c001-p0075",
+    "c008-p0014",
+    "c009-p0002",
+    "c010-p0016",
+    "c011-p0091"
+   ],
+   "first": "c001-p0075"
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.845,
+   "lon": 14.26,
+   "region": "Voyage",
+   "about": "The Italian port.",
+   "zoom": 6,
+   "named": [
+    "c003-p0100",
+    "c004-p0003",
+    "c005-p0001",
+    "c008-p0075",
+    "c009-p0001",
+    "c010-p0019",
+    "c011-p0091"
+   ],
+   "first": "c003-p0072"
+  },
+  {
+   "id": "portsaid",
+   "name": "Port Said",
+   "lat": 31.262,
+   "lon": 32.306,
+   "region": "Voyage",
+   "about": "The port at the northern end of the Suez Canal.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c003-p0099",
+    "c008-p0073",
+    "c009-h",
+    "c010-p0009",
+    "c011-p0093",
+    "c013-p0001",
+    "c017-p0036"
+   ],
+   "first": "c003-p0072"
+  },
+  {
+   "id": "aden",
+   "name": "Aden",
+   "lat": 12.78,
+   "lon": 45.03,
+   "region": "Voyage",
+   "about": "A port of call at the mouth of the Red Sea.",
+   "zoom": 5,
+   "named": [
+    "c003-p0099",
+    "c013-p0001"
+   ],
+   "first": "c003-p0072"
+  },
+  {
+   "id": "colombo",
+   "name": "Colombo",
+   "lat": 6.94,
+   "lon": 79.845,
+   "region": "Voyage",
+   "about": "The chief port of Ceylon, now Sri Lanka.",
+   "zoom": 5,
+   "named": [
+    "c003-p0086"
+   ],
+   "first": "c003-p0072"
+  },
+  {
+   "id": "thursday",
+   "name": "Thursday Island",
+   "lat": -10.58,
+   "lon": 142.22,
+   "region": "Australia",
+   "about": "A pearling center in Torres Strait, Dick’s home.",
+   "zoom": 6,
+   "named": [
+    "c003-p0001",
+    "c006-p0016",
+    "c007-p0049",
+    "c009-p0097",
+    "c013-p0083",
+    "c016-p0175"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.869,
+   "lon": 151.215,
+   "region": "Australia",
+   "about": "The capital of New South Wales.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0075",
+    "c003-h",
+    "c004-p0003",
+    "c008-p0002",
+    "c011-p0031",
+    "c013-p0007",
+    "c014-p0028",
+    "c015-p0033",
+    "c016-p0052",
+    "c017-p0001",
+    "c018-p0039"
+   ],
+   "first": "c001-p0075"
+  },
+  {
+   "id": "pottspoint",
+   "name": "Potts Point",
+   "lat": -33.871,
+   "lon": 151.226,
+   "region": "Australia",
+   "about": "A harborside suburb where the Wetherells live.",
+   "zoom": 7,
+   "named": [
+    "c003-p0065",
+    "c004-p0068",
+    "c013-p0029",
+    "c014-p0006",
+    "c015-p0001",
+    "c016-p0258"
+   ],
+   "first": "c003-p0065"
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.814,
+   "lon": 144.963,
+   "region": "Australia",
+   "about": "The capital of Victoria.",
+   "zoom": 6,
+   "named": [
+    "c011-p0120",
+    "c013-p0001",
+    "c014-p0058",
+    "c015-p0042"
+   ],
+   "first": "c011-p0120"
+  },
+  {
+   "id": "isleofpines",
+   "name": "Isle of Pines",
+   "lat": -22.62,
+   "lon": 167.48,
+   "region": "Pacific",
+   "about": "An island south of New Caledonia.",
+   "zoom": 6,
+   "named": [
+    "c017-p0002"
+   ],
+   "first": "c016-p0265"
+  },
+  {
+   "id": "pipalannu",
+   "name": "Pipa Lannu",
+   "lat": -18.5,
+   "lon": 168.5,
+   "region": "Pacific",
+   "about": "An island in the New Hebrides (invented).",
+   "zoom": 6,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c016-p0146",
+    "c018-p0069"
+   ],
+   "first": "c016-p0146"
+  },
+  {
+   "id": "cuiaba",
+   "name": "Cuiabá",
+   "lat": -15.6,
+   "lon": -56.1,
+   "region": "Voyage",
+   "about": "A town in western Brazil.",
+   "zoom": 5,
+   "named": [
+    "c001-p0008"
+   ],
+   "first": "c001-p0008"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0001",
+   "kind": "scene",
+   "place": "embankment"
+  },
+  {
+   "at": "c001-p0008",
+   "kind": "mention",
+   "place": "cuiaba"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "mention",
+   "place": "thursday"
+  },
+  {
+   "at": "c003-p0008",
+   "kind": "scene",
+   "place": "sydney"
+  },
+  {
+   "at": "c003-p0065",
+   "kind": "scene",
+   "place": "pottspoint"
+  },
+  {
+   "at": "c003-p0072",
+   "kind": "route",
+   "route": [
+    "sydney",
+    "colombo",
+    "aden",
+    "portsaid",
+    "naples"
+   ],
+   "label": "The voyage to Europe"
+  },
+  {
+   "at": "c003-p0086",
+   "kind": "mention",
+   "place": "colombo"
+  },
+  {
+   "at": "c003-p0099",
+   "kind": "mention",
+   "place": "aden"
+  },
+  {
+   "at": "c004-p0011",
+   "kind": "scene",
+   "place": "museum"
+  },
+  {
+   "at": "c005-p0010",
+   "kind": "scene",
+   "place": "forest"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "scene",
+   "place": "bournemouth"
+  },
+  {
+   "at": "c006-p0011",
+   "kind": "mention",
+   "place": "torquay"
+  },
+  {
+   "at": "c008-p0027",
+   "kind": "scene",
+   "place": "greensailor"
+  },
+  {
+   "at": "c008-p0106",
+   "kind": "scene",
+   "place": "plymouth"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "scene",
+   "place": "naples"
+  },
+  {
+   "at": "c009-p0016",
+   "kind": "route",
+   "route": [
+    "naples",
+    "portsaid"
+   ],
+   "label": "Naples to Port Said"
+  },
+  {
+   "at": "c009-p0046",
+   "kind": "scene",
+   "place": "portsaid"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "route",
+   "route": [
+    "portsaid",
+    "aden",
+    "melbourne",
+    "sydney"
+   ],
+   "label": "To Australia"
+  },
+  {
+   "at": "c013-p0007",
+   "kind": "scene",
+   "place": "sydney"
+  },
+  {
+   "at": "c016-p0265",
+   "kind": "route",
+   "route": [
+    "sydney",
+    "isleofpines",
+    "pipalannu"
+   ],
+   "label": "The yacht’s search"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "scene",
+   "place": "pipalannu"
+  },
+  {
+   "at": "c018-p0073",
+   "kind": "scene",
+   "place": "sydney"
+  }
+ ]
+}

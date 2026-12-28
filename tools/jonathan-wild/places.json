@@ -1,0 +1,404 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Fielding",
+ "description": "Wild’s London from Newgate to Tyburn, the coast roads, and the voyages abroad.",
+ "start": "newgate",
+ "trail": false,
+ "today": "world",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "The coast and river",
+   [
+    "England"
+   ]
+  ],
+  [
+   "abroad",
+   "Across the sea",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "covent",
+   "name": "Covent Garden",
+   "lat": 51.5117,
+   "lon": -0.1228,
+   "region": "London",
+   "names": [
+    "Covent-garden",
+    "Covent- garden"
+   ],
+   "about": "The market square and its taverns, a byword for night life.",
+   "zoom": 15
+  },
+  {
+   "id": "oldbailey",
+   "name": "Old Bailey",
+   "lat": 51.5155,
+   "lon": -0.1019,
+   "region": "London",
+   "names": [
+    "Old Bailey"
+   ],
+   "about": "The criminal court where London’s thieves are tried.",
+   "zoom": 15
+  },
+  {
+   "id": "newgate",
+   "name": "Newgate prison",
+   "lat": 51.516,
+   "lon": -0.102,
+   "region": "London",
+   "names": [
+    "Newgate"
+   ],
+   "about": "The great prison, which the author calls a castle.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "fleet",
+   "name": "The Fleet prison",
+   "lat": 51.5152,
+   "lon": -0.1045,
+   "region": "London",
+   "names": [
+    "the Fleet"
+   ],
+   "about": "The debtors’ prison, with its streets of “liberties.”",
+   "zoom": 15
+  },
+  {
+   "id": "drury",
+   "name": "Drury Lane",
+   "lat": 51.5142,
+   "lon": -0.1215,
+   "region": "London",
+   "names": [
+    "Drury-lane",
+    "Drury"
+   ],
+   "about": "The theater and the rough streets around it.",
+   "zoom": 15
+  },
+  {
+   "id": "tower",
+   "name": "The Tower of London",
+   "lat": 51.5081,
+   "lon": -0.0759,
+   "region": "London",
+   "names": [
+    "the Tower"
+   ],
+   "about": "Where a boat from down the river lands.",
+   "zoom": 14
+  },
+  {
+   "id": "tyburn",
+   "name": "Tyburn",
+   "lat": 51.5133,
+   "lon": -0.1589,
+   "region": "London",
+   "names": [
+    "Tyburn"
+   ],
+   "about": "London’s place of public hanging, near today’s Marble Arch.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.444,
+   "lon": 0.368,
+   "region": "England",
+   "names": [
+    "Gravesend"
+   ],
+   "about": "Where ships coming up the Thames first set people ashore.",
+   "zoom": 10
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.1279,
+   "lon": 1.3134,
+   "region": "England",
+   "names": [
+    "Dover"
+   ],
+   "about": "The port for France.",
+   "zoom": 9
+  },
+  {
+   "id": "deal",
+   "name": "Deal",
+   "lat": 51.223,
+   "lon": 1.403,
+   "region": "England",
+   "names": [
+    "into Deal",
+    "at Deal"
+   ],
+   "about": "A fishing town on the Kent coast.",
+   "zoom": 9
+  },
+  {
+   "id": "harwich",
+   "name": "Harwich",
+   "lat": 51.945,
+   "lon": 1.287,
+   "region": "England",
+   "names": [
+    "Harwich"
+   ],
+   "about": "The Essex port for ships to Holland.",
+   "zoom": 9,
+   "major": true
+  },
+  {
+   "id": "rotterdam",
+   "name": "Rotterdam",
+   "lat": 51.9225,
+   "lon": 4.479,
+   "region": "Abroad",
+   "names": [
+    "Rotterdam"
+   ],
+   "about": "The Dutch port a ship from Harwich is bound for.",
+   "zoom": 7
+  },
+  {
+   "id": "dunkirk",
+   "name": "Dunkirk",
+   "lat": 51.0344,
+   "lon": 2.3768,
+   "region": "Abroad",
+   "names": [
+    "Dunkirk"
+   ],
+   "about": "A French port and base for privateers.",
+   "zoom": 7
+  },
+  {
+   "id": "havre",
+   "name": "Havre de Grace",
+   "lat": 49.494,
+   "lon": 0.108,
+   "region": "Abroad",
+   "names": [
+    "Havre de Grace"
+   ],
+   "about": "Le Havre, in Normandy.",
+   "zoom": 7
+  },
+  {
+   "id": "madeira",
+   "name": "Madeira",
+   "lat": 32.76,
+   "lon": -16.96,
+   "region": "Abroad",
+   "names": [
+    "Madeiras"
+   ],
+   "about": "Atlantic islands off the coast of Africa.",
+   "zoom": 6
+  },
+  {
+   "id": "africa",
+   "name": "An African town",
+   "lat": 20.5,
+   "lon": -16.3,
+   "region": "Abroad",
+   "names": [
+    "African chief"
+   ],
+   "about": "A town on the African coast that Fielding never names. Its place here is a guess.",
+   "zoom": 5,
+   "approx": true,
+   "fictional": true
+  },
+  {
+   "id": "america",
+   "name": "America",
+   "lat": 37.3,
+   "lon": -76.7,
+   "region": "Abroad",
+   "names": [
+    "America"
+   ],
+   "about": "The colonies, where young men and convicts are shipped. The spot marked is only a stand-in.",
+   "zoom": 4,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   7,
+   "set out for the American hemisphere",
+   "america"
+  ],
+  [
+   19,
+   "was committed to Newgate",
+   "newgate"
+  ],
+  [
+   24,
+   "When they arrived at Harwich",
+   "harwich"
+  ],
+  [
+   27,
+   "and soon arrived at Deal",
+   "deal"
+  ],
+  [
+   29,
+   "carry him to Newgate",
+   "newgate"
+  ],
+  [
+   36,
+   "liberties of the Fleet",
+   "fleet"
+  ],
+  [
+   39,
+   "resolved to accompany him thither",
+   "newgate"
+  ],
+  [
+   43,
+   "Wild’s old friend and acquaintance",
+   "newgate"
+  ],
+  [
+   49,
+   "Madeiras",
+   "madeira"
+  ],
+  [
+   50,
+   "walked together to his hut",
+   "africa"
+  ],
+  [
+   53,
+   null,
+   "newgate"
+  ],
+  [
+   55,
+   "When he came to the tree",
+   "tyburn"
+  ]
+ ],
+ "routes": [
+  [
+   23,
+   "set forward for Harwich",
+   [
+    "newgate",
+    "harwich"
+   ],
+   "Wild and Mrs. Heartfree set off"
+  ],
+  [
+   30,
+   "in which Mr. Wild travelled from Dover",
+   [
+    "dover",
+    "newgate"
+   ],
+   "The stagecoach to London"
+  ],
+  [
+   52,
+   "my landing at Gravesend",
+   [
+    "gravesend",
+    "tower"
+   ],
+   "Up the river home"
+  ]
+ ],
+ "mentions": [
+  [
+   19,
+   "trial at the Old Bailey",
+   "oldbailey"
+  ],
+  [
+   24,
+   "ready to depart for Rotterdam",
+   "rotterdam"
+  ],
+  [
+   24,
+   "back with to Dunkirk",
+   "dunkirk"
+  ],
+  [
+   27,
+   "bound for Havre de Grace",
+   "havre"
+  ],
+  [
+   38,
+   "that in Drury-lane",
+   "drury"
+  ],
+  [
+   52,
+   "passage to America",
+   "america"
+  ],
+  [
+   55,
+   "hero swung out",
+   "tyburn"
+  ]
+ ]
+}
