@@ -214,6 +214,11 @@
   /* Is this device showing a Sponsor's books? The cookie is set by the store with the Sponsor's pass and only changes what
      the pages say; the store checks its own signed one. */
   function sponsorHere() { return /(?:^|;\s*)bs_level=sponsor(?:;|$)/.test(document.cookie); }
+  /* Is a pass that opens a set of books running on this device? As above: it only changes what the pages say. */
+  function passHere(slug) {
+    var m = document.cookie.match(/(?:^|;\s*)bs_yearly_on=([^;]*)/);
+    return !!m && m[1].split(",").some(function (x) { var i = x.lastIndexOf("."); return (!slug || x.slice(0, i) === slug) && +x.slice(i + 1) > Date.now() / 1000; });
+  }
   /* Give a book as a Sponsor: free, no limit. fields: to_name, from_name, note. Answers the gift's code. */
   function give(slug, fields) {
     return token().then(function (t) {
@@ -297,7 +302,7 @@
      My purchases list, and announced as a "bookstream-owned" event. "held" are books this account bought
      that can't open here (US-ONLY books outside the US). */
   var OWNED = "bookstream:owned";
-  function owned() { var o = load(OWNED, null); return o ? { slugs: o.slugs || [], held: o.held || [], given: o.given || [], t: o.t } : null; }
+  function owned() { var o = load(OWNED, null); return o ? { slugs: o.slugs || [], held: o.held || [], given: o.given || [], passes: o.passes || [], t: o.t } : null; }
   function restorePurchases() {
     return token().then(function (t) {
       if (!t) return [];
@@ -305,7 +310,7 @@
         .then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
           if (!d || !d.slugs) { var o = owned(); return o ? o.slugs : []; }
           /* given: gifts bought with this email for someone else ({ code, slug, to, claimed }). */
-          save(OWNED, { slugs: d.slugs, held: d.unavailable || [], given: d.given || [], t: Date.now() });
+          save(OWNED, { slugs: d.slugs, held: d.unavailable || [], given: d.given || [], passes: d.passes || [], t: Date.now() });
           try { window.dispatchEvent(new CustomEvent("bookstream-owned", { detail: { slugs: d.slugs, held: d.unavailable || [] } })); } catch (e) {}
           return d.slugs;
         });
@@ -463,12 +468,13 @@
     if (!signedIn()) return;
     var before = ownedHere(), last = load(RESTORED, 0);
     /* The Account page lists purchases, so it asks every visit. */
-    var sponsor = sponsorHere();
-    if ((before.length || sponsor) && Date.now() - last < 6 * 3600000 && !document.getElementById("account")) return;
+    var sponsor = sponsorHere(), pass = passHere();
+    if ((before.length || sponsor || pass) && Date.now() - last < 6 * 3600000 && !document.getElementById("account")) return;
     restorePurchases().then(function (slugs) {
       save(RESTORED, Date.now());
       /* The device just became a Sponsor's, or stopped being one: a book page says so. */
       if (sponsorHere() !== sponsor && document.querySelector("[data-owned]")) { location.reload(); return; }
+      if (passHere() !== pass && document.querySelector("[data-owned], #pass")) { location.reload(); return; }
       var fresh = slugs.filter(function (x) { return before.indexOf(x) < 0; });
       if (!fresh.length) return;
       /* A store page still offering Buy for a book this account owns: show it as bought. */
@@ -525,7 +531,7 @@
        On liberfree.org there is no account and the reader keeps them all. */
     membersOnly: ["notes", "bookmarks", "quotes", "shelf", "bookplate"],
     signedIn: signedIn, email: function () { return (load(SESSION, {}) || {}).email || null; },
-    membership: membership, sponsorHere: sponsorHere, offer: offer, redeem: redeem, give: give, sponsorBody: sponsorBody, sponsorCheckout: sponsorCheckout,
+    membership: membership, sponsorHere: sponsorHere, passHere: passHere, offer: offer, redeem: redeem, give: give, sponsorBody: sponsorBody, sponsorCheckout: sponsorCheckout,
     want: function (slug) { save(PENDING_WANT, slug); location.href = ACCOUNT_URL + "?then=" + encodeURIComponent(location.pathname) + "&why=want"; },
     saveQuote: saveQuote, syncNotes: syncNotes, pushNotes: pushNotes, syncBookmarks: syncBookmarks, pushBookmarks: pushBookmarks, shareNotes: shareNotes, sharedNotes: sharedNotes,
     rest: rest, signOut: signOut, restorePurchases: restorePurchases, owned: owned, token: token,

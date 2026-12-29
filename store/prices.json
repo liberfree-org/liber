@@ -1,0 +1,11 @@
+{
+  "about": "What Bookstream's own books and passes cost (store/README.md, \"Prices and passes\"). links: the shared Stripe Payment Link for each book price, in cents. passes: one payment opens every catalog book tagged with the pass's slug for some months; a pass is on sale once its checkoutUrl is set. termsEffective: the day the first book at another price than $0.99, or the first pass, goes on sale, like \"January 8, 2027\". The build refuses either until it is set.",
+  "links": {
+    "99": "https://buy.stripe.com/8x214oclkaYO5nH3D5ebu05",
+    "299": null
+  },
+  "passes": [
+    { "slug": "mastering-claude", "title": "Mastering Claude pass", "series": "Mastering Claude: independent guides by Charles Stack", "books": "Mastering Claude", "path": "mastering-claude", "price": 1999, "months": 12, "checkoutUrl": null }
+  ],
+  "termsEffective": null
+}

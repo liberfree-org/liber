@@ -13,7 +13,7 @@ const seenFrom = await fetch(base + "/cdn-cgi/trace").then((r) => r.text()).then
 const country = seenFrom || "US";
 const usOnlyOpens = usOnly && read("../rights.json").rights[usOnly.rights].includes(country);
 const free = books.find((b) => !b.rights && !(b.price > 0)) || books[0];
-const priced = books.find((b) => !b.rights && b.price > 0 && b.checkoutUrl && (b.preview || []).length);
+const priced = books.find((b) => !b.rights && !b.outside && !b.copyright && b.price > 0 && b.checkoutUrl && (b.preview || []).length);
 const lockedCh = priced && (() => { const m = read(`../../books/${priced.slug}/book.json`); return (m.chapters.map((c) => c.file).find((f) => /^ch-\d+\.html$/.test(f) && !priced.preview.includes(f))); })();
 const tile = Object.keys(read("../../books/tiles/.media.json").files).find((f) => f.endsWith(".pmtiles"));
 

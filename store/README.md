@@ -79,6 +79,47 @@ with the catalog entry and both dates in `outside.json`. `taxReady` is the day s
 
 Authors get a sales statement each quarter: copies, prices and refunds, never buyers.
 
+## Prices and passes
+
+Most books cost $0.99. Our own copyrighted books can cost more, and a pass opens a set of them for some months.
+`prices.json` holds the shared Payment Link for each price and the passes; `prices.mjs` checks them, and the build stops
+with a plain message if something below is missing.
+
+**To add a Mastering Claude book ($2.99, in the pass)**
+
+1. Put the book in the private repository, never in this one: this one is public, so anyone could read it free. Publish it
+   from there first (see "Books by other authors"), and copy its `book.json` to `outside/<slug>.json` here.
+2. Add its row to `public.paid_books` in Supabase: the slug and `price_cents` 299. A sale is recorded only when the row's
+   price matches the Payment Link's.
+3. Add its `catalog.json` entry with these fields, and its cover:
+
+   ```json
+   "price": 299, "sponsor": false, "copyright": "Charles Stack", "pass": "mastering-claude",
+   "checkoutUrl": "<links.299 from prices.json>", "preview": ["ch-001.html"]
+   ```
+
+`"pass": "mastering-claude"` is the whole tag. From the next deploy, everyone holding a pass can open the book, including
+people who bought theirs before it came out. To take a book out of the pass, remove that field.
+
+**How a pass works.** One card payment, no renewal, `months` long; buying again adds to the end. The buyer needs no
+account. On another device they sign in with the email they paid with. Files downloaded while the pass runs are theirs to
+keep. A pass can't be given as a gift or paid for by Lightning. A full refund in Stripe ends it; a device it was already
+opened on keeps it until that reader next signs in or restores.
+
+**To put a price or a pass on sale** (Charlie's yes first): apply `supabase/migrations/20270104_book_passes.sql`, deploy
+the `bookstream-purchases` function, and make the Payment Links in Stripe: card only, redirecting to
+`https://bookstream.global/api/unlock?session_id={CHECKOUT_SESSION_ID}`. Save the $2.99 link's id in
+`public.bookstream_config` as `shared_payment_link_299`, and the pass link's id in `public.book_passes.payment_link`. The pass's
+Stripe product is named "Mastering Claude pass (12 months)", with no picture and no Claude or Anthropic colors or logo, and
+its description, which Stripe shows on the checkout page, is word for word:
+
+> Mastering Claude: independent guides by Charles Stack. Mastering Claude is an independent series by Charles Stack,
+> published by Sideways. It is not affiliated with, authorized, sponsored or approved by Anthropic. Claude is a trademark
+> of Anthropic, PBC. Other trademarks belong to their owners.
+
+The pass page shows the same notice: it is the path's `note` in `paths.json`, and the series line is the pass's `series`. Then
+set the links' addresses and `termsEffective` in `prices.json`. A pass whose `checkoutUrl` is null isn't shown anywhere.
+
 ## Claude connector
 
 `https://bookstream.global/mcp` is a bare-bones MCP server (`worker/mcp.js`, stateless, no sign-in). Its one tool,

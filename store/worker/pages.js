@@ -1,7 +1,7 @@
 // The HTML pages the Worker writes itself: the branded 404, the "not in your country" page (451) and the paywall (402).
 // Ported unchanged from the Vercel middleware (store/middleware.js).
 
-import { isOutside } from "../outside.mjs";
+import { otherPrice } from "../prices.mjs";
 
 export const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const money = (c) => "$" + (c / 100).toFixed(2);
@@ -33,7 +33,8 @@ export function unavailable(b) {
 }
 
 // mine: the book's slug and its retired slugs, any of which on the account opens the book.
-export function paywall(b, path, mine) {
+// set: the pass on sale that opens the book too, or null.
+export function paywall(b, path, mine, set) {
   const t = escHtml(b.title);
   return `<!doctype html>
 <html lang="en">
@@ -56,7 +57,8 @@ export function paywall(b, path, mine) {
 <form class="buy" method="post" action="/api/checkout"><input type="hidden" name="book" value="${b.slug}"><button class="btn primary">Buy · ${money(b.price)}</button></form>
 <a class="btn" href="/books/${b.slug}/">About this edition</a>
 </div>
-${b.sponsor === false ? "" : `<p class="small" data-not-sponsor hidden>${isOutside(b) ? "Included for Sponsors." : "Sponsors read every $0.99 book free."} <a href="/membership/">See membership ›</a></p>`}
+${b.sponsor === false ? "" : `<p class="small" data-not-sponsor hidden>${otherPrice(b) ? "Included for Sponsors." : "Sponsors read every $0.99 book free."} <a href="/membership/">See membership ›</a></p>`}${set ? `
+<p class="small">The ${escHtml(set.title)} opens every ${escHtml(set.books)} book for ${set.months} months: ${money(set.price)}. <a href="/paths/${set.path}/#pass">See the pass ›</a></p>` : ""}
 </article>
 </main>
 <script src="/account.js"></script>
@@ -70,7 +72,7 @@ ${b.sponsor === false ? "" : `<p class="small" data-not-sponsor hidden>${isOutsi
     a.textContent = "Checking your purchases…";
     A.restorePurchases().then(function (s) {
       var tried = false; try { tried = sessionStorage.getItem("bs-reopened") === location.pathname; sessionStorage.setItem("bs-reopened", location.pathname); } catch (e) {}
-      if ((mine.some(function (x) { return s.indexOf(x) >= 0; }) || ${b.sponsor === false ? "false" : "A.sponsorHere()"}) && !tried) { location.reload(); return; }
+      if ((mine.some(function (x) { return s.indexOf(x) >= 0; }) || ${b.sponsor === false ? "false" : "A.sponsorHere()"}${b.pass ? ` || A.passHere(${JSON.stringify(b.pass)})` : ""}) && !tried) { location.reload(); return; }
       a.textContent = "No purchase of this book under " + A.email() + ". Check again";
     });
   }

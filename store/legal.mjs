@@ -122,7 +122,35 @@ export const privacySwaps = [
   ["We never see your card number.", "We never see your card number. If the book is by another author, we tell them how many copies sold, not who bought them."],
 ];
 
+// Our own books at other prices ("prices") and passes ("pass"), prices.json. Used after the swaps above, so each old text
+// must also be there when books by other authors are on sale.
+export const ownSwaps = {
+  // With books by other authors on sale, their wording already covers these two.
+  alone: [
+    termsSwaps[0],
+    ["to buy books and gifts for $0.99 each, plus tax where the law requires it.", "to buy books and gifts. Most cost $0.99 each, and the price is on each book's page. Tax is added where the law requires it."],
+    ["The other $0.99 books lock again.", "The other included books lock again."],
+  ],
+  prices: [["and give those books away, at no charge.", "and give those books away, at no charge. Our books at other prices aren't included, unless the book's page says so."]],
+  pass: [["<h2>Gifts</h2>", `<h2 id="passes">Book passes</h2>
+<p>A pass opens every book in one set for the time shown on the set's page, including books we add to the set in that time. You pay once, by card. Tax is added where the law requires it. A pass doesn't renew.</p>
+<p>You don't need an account to buy a pass. To open the books on another device, sign in with the email you paid with. While your pass is on, you can download the books, and those files stay yours. When it ends, the books lock again, except any you bought or were given. A pass is for one person, and can't be given as a gift. Sponsors buy a pass like anyone else.</p>
+<p>Changed your mind? Ask within 14 days of paying and we'll refund you in full. You don't have to give a reason. Your pass then ends, and anything you downloaded stays good. If we end a pass early, we'll refund the unused part of what you paid.</p>
+<h2>Gifts</h2>`]],
+};
+export const passPrivacySwaps = [
+  ["<h2>If you buy a book or a Sponsor plan</h2>", "<h2>If you buy a book, a pass or a Sponsor plan</h2>"],
+  ["We keep your email address, the book or plan, the date,", "We keep your email address, the book, pass or plan, the date,"],
+  ["that lists the books you own, so they open there. It lasts up to a year.", "that lists the books you own, so they open there. It lasts up to a year. If you have a pass, another cookie opens its books on that device until the pass ends."],
+];
+
 // effective: the date in outside.json once an author book is on sale, else null.
-const dated = (page, from, swaps, effective) => effective ? reword(page, [[`Effective: ${from}`, `Effective: ${effective}`], ...swaps]) : page;
-export const terms = (effective) => dated(termsNow, UPDATED, termsSwaps, effective);
-export const privacy = (effective) => dated(privacyNow, PRIVACY_UPDATED, privacySwaps, effective);
+// own: { on: the date in prices.json once one of our books at another price, or a pass, is on sale, prices, pass }.
+const later = (a, b) => (!a || !b ? a || b : new Date(a) > new Date(b) ? a : b);
+function dated(page, from, swaps, effective, own, ownList) {
+  const date = later(effective, own.on);
+  return date ? reword(page, [[`Effective: ${from}`, `Effective: ${date}`], ...(effective ? swaps : []), ...(own.on ? ownList : [])]) : page;
+}
+export const terms = (effective, own = {}) => dated(termsNow, UPDATED, termsSwaps, effective, own,
+  [...(own.prices && !effective ? ownSwaps.alone : []), ...(own.prices ? ownSwaps.prices : []), ...(own.pass ? ownSwaps.pass : [])]);
+export const privacy = (effective, own = {}) => dated(privacyNow, PRIVACY_UPDATED, privacySwaps, effective, own, own.pass ? passPrivacySwaps : []);

@@ -4,6 +4,8 @@
 //   POST /bookstream-purchases/pass    Called by the store's own API only (x-pass-key header):
 //        { session_id } or { access_token } -> { email, slugs, purchases: [{ slug, country }] } the reader owns.
 //        country is the billing country, so the store can hold back US-ONLY books (store/rights.json).
+//        Both also answer passes: [{ slug, until }], the reader's passes to sets of books (until: null once refunded).
+//        If the session paid for a pass, pass names it.
 //        With { access_token } it also says sponsor_until (an ISO time) while the reader is a Sponsor, else null.
 //   POST /bookstream-purchases/lightning  Called by the store's Worker only (x-pass-key header), for Lightning (Strike):
 //        { receive_request_id } -> { slug } if that receive request is recorded, else 404.
@@ -29,7 +31,7 @@
 //   Gift sales: the Stripe client_reference_id is g_<code>_<slug>. A gift is never the buyer's own book: /pass leaves
 //   gift purchases out of the buyer's books, adds claimed gifts to the claimer's, and lists the buyer's gifts as given.
 // Secrets live in table public.bookstream_config (service role only): stripe_webhook_secret (whsec_...)
-// pass_key (shared with the store's Worker as PASS_KEY), shared_payment_link (plink_... that sells every $0.99 book), and
+// pass_key (shared with the store's Worker as PASS_KEY), shared_payment_link (plink_... that sells every $0.99 book), shared_payment_link_299 (every $2.99 book, and so on), and
 // the Sponsor plans' keys (supabase/migrations/20261228_sponsor_plans.sql).
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -126,6 +128,26 @@ async function sponsorChanged(ev: Obj, o: Obj) {
   return json(data?.length ? { ok: true, updated: data[0].plan } : { ok: true, skipped: "not a Sponsor plan, or old news" });
 }
 
+// The bookstream_config key of the Payment Link that sells every book at this price.
+const sharedLink = (cents: number) => cents === 99 ? "shared_payment_link" : `shared_payment_link_${cents}`;
+
+// ---------- passes: a set of books for some months (supabase/migrations/20270104_book_passes.sql) ----------
+async function passSold(ev: Obj, o: Obj, slug: string) {
+  const email = (o.customer_details?.email || o.customer_email || "").trim().toLowerCase();
+  if (!email) return json({ error: "no email" }, 400);
+  const { data, error } = await db.rpc("pass_pay", {
+    p_session: o.id, p_pass: slug, p_email: email, p_at: at(ev.created), p_intent: idOf(o.payment_intent), p_total: o.amount_total,
+    p_tax: o.total_details?.amount_tax ?? null, p_currency: o.currency, p_livemode: !!ev.livemode,
+  });
+  return error ? json({ error: error.message }, 500) : json({ ok: true, pass: slug, until: data });
+}
+// Not found out: an error here must not read as "no pass", so it is thrown and the store tries again.
+async function passes(email: string): Promise<{ slug: string; until: string | null }[]> {
+  const { data, error } = await db.rpc("pass_until", { p_email: email });
+  if (error) throw new Error(error.message);
+  return data ?? [];
+}
+
 async function onStripe(req: Request) {
   const raw = await req.text();
   if (!(await verifyStripe(raw, req.headers.get("stripe-signature")))) return json({ error: "bad signature" }, 400);
@@ -136,12 +158,18 @@ async function onStripe(req: Request) {
     const plan = await sponsorLink(o.payment_link);
     if (plan) return sponsorStarted(ev, o, plan);
     let { data: book } = await db.from("paid_books").select("slug,price_cents,currency").eq("payment_link", o.payment_link).maybeSingle();
-    // The shared $0.99 Payment Link sells every book: the store puts the book's slug in client_reference_id,
-    // or g_<code>_<slug> for a gift.
+    if (!book) {
+      const { data: set } = await db.from("book_passes").select("slug").eq("payment_link", o.payment_link).maybeSingle();
+      if (set) return passSold(ev, o, set.slug);
+    }
+    // One Payment Link sells every book at the same price: the store puts the book's slug in client_reference_id,
+    // or g_<code>_<slug> for a gift. The buyer could change that id in the address, so the book's price must be the link's.
     const ref = typeof o.client_reference_id === "string" ? o.client_reference_id : "";
     const g = ref.match(/^g_([A-Za-z0-9]{16})_(.+)$/);
-    if (!book && o.payment_link && o.payment_link === (await secret("shared_payment_link")) && ref) {
-      ({ data: book } = await db.from("paid_books").select("slug,price_cents,currency").eq("slug", g ? g[2] : ref).maybeSingle());
+    if (!book && o.payment_link && ref) {
+      const { data } = await db.from("paid_books").select("slug,price_cents,currency").eq("slug", g ? g[2] : ref).maybeSingle();
+      if (data && o.payment_link === (await secret(sharedLink(data.price_cents)))) book = data;
+      else if (data) console.log("paid on another price's link, not recorded", o.id, data.slug);
     }
     if (!book) return json({ ok: true, skipped: "not a book link" });
     // A gift that doesn't match (gone, or another book) is recorded as the buyer's own purchase: they paid for it.
@@ -162,6 +190,7 @@ async function onStripe(req: Request) {
   if (ev.type === "customer.subscription.updated" || ev.type === "customer.subscription.deleted") return sponsorChanged(ev, o);
   if (ev.type === "charge.refunded" && o.refunded && o.payment_intent) {
     await db.from("purchases").update({ refunded_at: new Date().toISOString() }).eq("stripe_payment_intent", o.payment_intent).is("refunded_at", null);
+    await db.from("pass_purchases").update({ refunded_at: new Date().toISOString() }).eq("stripe_payment_intent", o.payment_intent).is("refunded_at", null);
     // A Sponsor payment, if it is one. A full refund takes its time back; it doesn't cancel the plan.
     if (idOf(o.customer)) {
       const { data: ref, error } = await db.rpc("sponsor_refund_charge", { p_customer: idOf(o.customer), p_amount: o.amount, p_at: at(o.created) });
@@ -215,7 +244,11 @@ async function onPass(req: Request) {
   let email = "", gift: string | null = null;
   if (typeof body.session_id === "string" && body.session_id.startsWith("cs_")) {
     const { data } = await db.from("purchases").select("email,refunded_at,gift_code").eq("stripe_session", body.session_id).maybeSingle();
-    if (!data) return json({ pending: true }, 404); // webhook not in yet: the store page retries
+    if (!data) {
+      const { data: set } = await db.from("pass_purchases").select("email,pass").eq("stripe_session", body.session_id).maybeSingle();
+      if (set) return json({ email: set.email, slugs: [], pass: set.pass, passes: await passes(set.email) });
+      return json({ pending: true }, 404); // webhook not in yet: the store page retries
+    }
     email = data.email;
     gift = data.gift_code; // a gift: the store shows the buyer the gift link instead of opening the book
   } else if (typeof body.access_token === "string") {
@@ -223,10 +256,10 @@ async function onPass(req: Request) {
     if (error || !data.user?.email) return json({ error: "not signed in" }, 401);
     email = data.user.email.toLowerCase();
     await db.rpc("sponsor_claim", { p_user: data.user.id }); // paid with this address before the account existed
-    const [books, until, free] = await Promise.all([owned(email), sponsorUntil(data.user.id), sponsorGifts(data.user.id)]);
-    return json({ email, ...books, given: [...books.given, ...free], sponsor_until: until });
+    const [books, until, free, sets] = await Promise.all([owned(email), sponsorUntil(data.user.id), sponsorGifts(data.user.id), passes(email)]);
+    return json({ email, ...books, given: [...books.given, ...free], sponsor_until: until, passes: sets });
   } else return json({ error: "bad request" }, 400);
-  return json({ email, ...(await owned(email)), ...(gift ? { gift } : {}) });
+  return json({ email, ...(await owned(email)), passes: await passes(email), ...(gift ? { gift } : {}) });
 }
 
 // ---------- gifts ----------

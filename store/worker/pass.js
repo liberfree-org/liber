@@ -4,7 +4,9 @@
 import catalog from "../catalog.json";
 import renamed from "../renamed.json";
 import rightsData from "../rights.json";
+import prices from "../prices.json";
 import { isOutside, soldIn } from "../outside.mjs";
+import { passOnSale } from "../prices.mjs";
 
 const YEAR = 365 * 24 * 3600;
 const enc = new TextEncoder();
@@ -75,6 +77,44 @@ export async function sponsorCookies(until, request, env) {
     `bs_level=${on ? "sponsor" : ""}; Path=/; Max-Age=${age}; Secure; ${site}`,
   ];
 }
+
+// ---------- passes ----------
+// A pass (prices.json) opens every book tagged with it until it runs out. The books aren't the reader's to keep, so they
+// aren't on bs_pass: a third cookie, bs_yearly, holds each pass's end and one signature. Unlike the Sponsor's it lasts to
+// the end, because a pass can be bought without an account to refresh it from.
+const YEARLY = /(?:^|;\s*)bs_yearly=([A-Za-z0-9_-]+)\.([0-9a-f]{64})/;
+const yearlyText = (body) => `yearly.${body}`;
+const MAX_AGE = 400 * 24 * 3600; // the longest a browser keeps a cookie
+
+// { "mastering-claude": 1830000000 }: the passes on this device that are still running, and when each ends (seconds).
+export async function heldPasses(request, env) {
+  const m = (request.headers.get("cookie") || "").match(YEARLY);
+  if (!m || !env.PASS_SECRET) return {};
+  const sig = new Uint8Array(m[2].match(/../g).map((h) => parseInt(h, 16)));
+  if (!(await crypto.subtle.verify("HMAC", await key(env.PASS_SECRET, "verify"), sig, enc.encode(yearlyText(m[1]))))) return {};
+  try { return Object.fromEntries(Object.entries(JSON.parse(unb64url(m[1]))).filter(([, exp]) => Number.isInteger(exp) && exp > Date.now() / 1000)); }
+  catch (e) { return {}; }
+}
+
+// passes: [{ slug, until }] from the edge function; until is an ISO time, or null for a pass that was refunded, which comes
+// off the device. Others on the device stay: they may have been bought with another email.
+export async function yearlyCookies(passes, request, env) {
+  const held = await heldPasses(request, env), now = Math.floor(Date.now() / 1000);
+  for (const p of passes || []) {
+    const exp = Math.floor(Date.parse(p.until || "") / 1000) || 0;
+    if (exp > now) held[p.slug] = exp; else delete held[p.slug];
+  }
+  const on = Object.entries(held), site = framed(request) ? "SameSite=None; Partitioned" : "SameSite=Lax";
+  const age = on.length ? Math.min(MAX_AGE, Math.max(...on.map(([, exp]) => exp)) - now) : 0;
+  const body = b64url(JSON.stringify(held));
+  return [
+    `bs_yearly=${on.length ? `${body}.${await sign(yearlyText(body), env.PASS_SECRET)}` : ""}; Path=/; Max-Age=${age}; HttpOnly; Secure; ${site}`,
+    // Readable by the store pages, only to show Read instead of Buy. It unlocks nothing.
+    `bs_yearly_on=${on.map(([slug, exp]) => `${slug}.${exp}`).join(",")}; Path=/; Max-Age=${age}; Secure; ${site}`,
+  ];
+}
+export const passInfo = (slug) => prices.passes.find((p) => p.slug === slug) || null;
+export const passForSale = (slug) => passOnSale(catalog.books, prices, slug);
 
 // Books a Sponsor gets: every priced book, unless its catalog entry says "sponsor": false. The build refuses a book at
 // another price than $0.99 that doesn't say which.
