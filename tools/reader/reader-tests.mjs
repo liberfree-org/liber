@@ -225,6 +225,20 @@ async function readOffline(t) {
   must((await p.evaluate(look)).page === 2, "the place is lost offline");
 }
 
+/** A book on map tiles of its own is drawn in the style it names, not the shared one, which knows nothing of its tiles. */
+async function ownMapStyle(t) {
+  const places = JSON.parse(readFileSync(join(BOOKS, t.book.slug, "layers/places.json"), "utf8")), asked = [];
+  t.page.on("request", (r) => asked.push(new URL(r.url()).pathname.split("/").pop()));
+  await t.page.route("**/layers/places.json", (r) => r.fulfill({ json: { ...places, basemap: { ...places.basemap, style: "map/own-style.json" } } }));
+  await t.page.route("**/map/own-style.json", (r) => r.fulfill({ json: [] }));
+  await open(t, file(t.book));
+  await settings(t);
+  const keep = t.page.locator("[data-follow]");
+  if (!await keep.isChecked()) await press(t, keep);
+  await t.page.waitForSelector(".lx-map .lx-pin", { timeout: 20000 }).catch(() => { throw new Error("no pins on the map"); });
+  must(asked.includes("own-style.json") && !asked.includes("basemap.json"), "the map ignores the style its book names");
+}
+
 async function lines(t) {
   await open(t, file(t.book));
   await press(t, t.page.locator(".lx-share-btn"));
@@ -551,7 +565,7 @@ async function membersOnly(t) {
 const CHECKS = [
   ["page turns", ALL, pageTurns], ["saved place", ALL, savedPlace], ["share link", ALL, shareLink], ["layers", ALL, layers], ["title notes", [TITLED], titleNotes],
   ["settings", ALL, settingsKept], ["search", ALL, search], ["offline", [PLAIN], readOffline],
-  ["lines", [POEMS], lines], ["story map", [MAPPED], storyMap], ["read to me", [HEARD], readToMe], ["narrators", [HEARD], narrators], ["facing pages", [FACING], facing],
+  ["lines", [POEMS], lines], ["story map", [MAPPED], storyMap], ["own map style", [MAPPED], ownMapStyle], ["read to me", [HEARD], readToMe], ["narrators", [HEARD], narrators], ["facing pages", [FACING], facing],
   ["page color", [COLORED], pageColor],
   ["sounds", [TUNED], sounds],
   ["beside", [EDITIONS], beside],
