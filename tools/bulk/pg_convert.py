@@ -51,6 +51,9 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup, NavigableString, Tag, Comment
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import tables
+
 HEADS = ("h1", "h2", "h3", "h4", "h5", "h6")
 INLINE = {"i": "i", "em": "em", "b": "b", "strong": "strong", "cite": "cite", "sup": "sup", "sub": "sub",
           "small": "small", "abbr": "abbr", "q": "q", "u": "i", "var": "i", "dfn": "dfn"}
@@ -446,13 +449,17 @@ class Book:
                 items.append(f'<li id="{self.nid(u)}">{s}</li>')
             return f"<{kind}>" + "".join(items) + f"</{kind}>"
         if kind == "table":
-            rows = []
+            source = []
             for tr in el.find_all("tr"):
-                cells = [self.inline(td, Smart(self.e.get("smart_quotes", True))).strip() for td in tr.find_all(["td", "th"])]
-                cells = [c for c in cells if norm(re.sub(r"<[^>]+>", "", c))]
-                if cells:
-                    self.words(u, " ".join(cells))
-                    rows.append("<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
+                row = []
+                for td in tr.find_all(["td", "th"]):
+                    c = self.inline(td, Smart(self.e.get("smart_quotes", True))).strip()
+                    row.append((c if norm(re.sub(r"<[^>]+>", "", c)) else None, tables.span(td, "colspan"), tables.span(td, "rowspan")))
+                source.append(row)
+            rows = []
+            for row in tables.layout(source):  # blank cells and spans stay, so figures keep their columns
+                self.words(u, " ".join(c for c, _, _ in row if c))
+                rows.append("<tr>" + "".join(f"<td{tables.attrs(cs, rs)}>{c or ''}</td>" for c, cs, rs in row) + "</tr>")
             return f'<table id="{self.nid(u)}">' + "".join(rows) + "</table>" if rows else ""
         self.r.add(f"block:{kind}")
         s = escape(norm(el.get_text(" ")), quote=False)

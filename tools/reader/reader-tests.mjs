@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Reads five books in a real browser, on a phone, a tablet and a laptop, and checks that the reader still works:
+// Reads six books in a real browser, on a phone, a tablet and a laptop, and checks that the reader still works:
 // page turns, saved place, share links, layers, settings, search and reading offline, plus what each book is here
-// for (lines of poetry, the story map, read to me and a choice of narrator, facing pages, page color, tap-to-play sounds, pictures beside
+// for (notes on a chapter's title, lines of poetry, the story map, read to me and a choice of narrator, facing pages, page color, tap-to-play sounds, pictures beside
 // their passage, a translation beside the text, what a store keeps for its members).
 //   node tools/reader/reader-tests.mjs                     every check, with books/read/liber.js
 //   node tools/reader/reader-tests.mjs search phone        only the checks whose name has all of these words
@@ -14,7 +14,7 @@
 import { readFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { join } from "node:path";
-import { ALL, BOOKS, COLORED, EDITIONS, FACING, HEARD, MAPPED, PLAIN, PLATES, POEMS, SIZES, TUNED, chromium, file, look, must, serve, settled, stayHome } from "./lib.mjs";
+import { ALL, BOOKS, COLORED, EDITIONS, FACING, HEARD, MAPPED, PLAIN, PLATES, POEMS, SIZES, TITLED, TUNED, chromium, file, look, must, serve, settled, stayHome } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const prove = args.includes("--prove");
@@ -119,6 +119,34 @@ async function layers(t) {
     must((await t.page.locator(".lx-sheet").innerText()).trim().length > 20, "the note is empty");
     await shut(t);
   }
+}
+
+/** A chapter title is a way in to the chapter list, except on words that carry a note: those open the note. */
+async function titleNotes(t) {
+  const note = t.page.locator("main .chapter > h1 .lx-note").first(), rest = t.page.locator("main .chapter > h1 .label");
+  /* The sheet that opens: the chapter list is fetched first, so it can take a moment. */
+  const opened = async () => {
+    await t.page.waitForSelector(".lx-sheet", { timeout: 5000 }).catch(() => { throw new Error("tapping the title opens nothing"); });
+    return await t.page.locator(".lx-chapters").count() ? "chapter list" : t.page.locator(".lx-sheet").innerText();
+  };
+  await open(t, file(t.book));
+  await press(t, rest);
+  must(await opened() === "chapter list", "the title does not open the chapter list");
+  await shut(t);
+  await settings(t);
+  await press(t, t.page.locator('.lx-settings [data-layer="notes"]'));
+  await note.waitFor();
+  await shut(t);
+  await press(t, note);
+  const got = await opened();
+  must(/Zoological Society/.test(got), `a tap on the title's note opens ${got === "chapter list" ? "the chapter list" : "something else"}`);
+  await shut(t);
+  await note.focus();
+  await t.page.keyboard.press("Enter");
+  must(/Zoological Society/.test(await opened()), "Enter does not open the title's note");
+  await shut(t);
+  await press(t, rest);
+  must(await opened() === "chapter list", "with notes on, the rest of the title does not open the chapter list");
 }
 
 async function settingsKept(t) {
@@ -521,7 +549,7 @@ async function membersOnly(t) {
 }
 
 const CHECKS = [
-  ["page turns", ALL, pageTurns], ["saved place", ALL, savedPlace], ["share link", ALL, shareLink], ["layers", ALL, layers],
+  ["page turns", ALL, pageTurns], ["saved place", ALL, savedPlace], ["share link", ALL, shareLink], ["layers", ALL, layers], ["title notes", [TITLED], titleNotes],
   ["settings", ALL, settingsKept], ["search", ALL, search], ["offline", [PLAIN], readOffline],
   ["lines", [POEMS], lines], ["story map", [MAPPED], storyMap], ["read to me", [HEARD], readToMe], ["narrators", [HEARD], narrators], ["facing pages", [FACING], facing],
   ["page color", [COLORED], pageColor],
@@ -563,6 +591,7 @@ const BREAKS = [
   ["saved place", 'el = document.getElementById(place.id);', "el = null;"],
   ["share link", 'location.origin + location.pathname) + "#" + id;', 'location.origin + location.pathname) + "#" + id.slice(0, -1);'],
   ["layers", 'save(bookKey + "layers", layerOn);\n    return', "return"],
+  ["title notes", "var t = e.target;\n    var plate", 'var t = e.target;\n    if (isChapter && t.closest(".chapter > h1")) { chapterPicker(); return; }\n    var plate'],
   ["settings", 'save("liber:text-scale", SIZES[size]);', ""],
   ["search", "if (want !== page) show(want);", ""],
   ["offline", '  "use strict";', '  "use strict"; if (!navigator.onLine) return;'],
