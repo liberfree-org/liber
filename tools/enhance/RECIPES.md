@@ -44,6 +44,9 @@ The queue's own rules stay where they are: [RUNBOOK.md](../queue/RUNBOOK.md) (or
 
 ### Pictures
 - Look at every picture before writing its caption, and find the line it shows. The caption says what is in the picture.
+- Raw pictures lost? `finish` needs them. Copy the finished ones into `tools/<slug>/plates/` and point `plates.json` at them, or
+  add only the new layers with `notes_layer.py`: then the Rights Page needs its date and its "Made with AI" line done by
+  `rights()` in `tools/queue/upgrade.py`. Try `node tools/media.mjs pull tools/<slug>` first.
 - Sources that answer quickly: illustrated Gutenberg editions, the Met (search is `/v1.1/search`; images redirect, so
   `curl -L`), the Art Institute of Chicago, the Library of Congress, Wellcome, archive.org. Commons soon answers 429.
 - Two illustrators can share a book. Say in `by` and in `rights_pictures` which edition each one comes from.
@@ -54,6 +57,7 @@ The queue's own rules stay where they are: [RUNBOOK.md](../queue/RUNBOOK.md) (or
 - Use the full `https://media.bookstream.cloud/sha256/<first two>/<hash>.mp4` address. Films are never packed, so a path inside
   the book fails libercheck on the `.liber`.
 - Check the writer and the camera operator as well as the director, and who restored the print.
+- A silent film can be free while its restored copy is claimed. Name the restorer before using a copy.
 
 ### Map
 - `scenes` draws a line from place to place. Put places that are only talked about in `mentions`.
@@ -72,6 +76,8 @@ The queue's own rules stay where they are: [RUNBOOK.md](../queue/RUNBOOK.md) (or
   Take that paragraph's line out of `layers/audio/ch-NNN.json`, as the last step, since aligning again puts it back.
 - Claude can't hear. The check's `listen` part has a speech recognizer listen at eight places, which proves the words are
   in step, not that the voice is pleasant. A person listens before the release.
+- Where a canto or a poem is one paragraph, the reader marks all of it and turns pages by estimate (The Divine Comedy).
+- The last seconds of a recording ("end of the book") can be matched to a page of endnotes. The `timings` check finds it.
 
 ### Music and sounds
 - The tune and its arrangement both need to be old enough. Render from sheet music we can point to.
@@ -85,6 +91,17 @@ The queue's own rules stay where they are: [RUNBOOK.md](../queue/RUNBOOK.md) (or
 - An author who revised a book may be the best comparison: get the first edition's plain text from archive.org and compare
   it word for word (Emerson cut 18 good lines from the 1841 *Essays*). For a translation, a dozen famous lines in the
   original work when the whole text is too long to pair (Montaigne).
+- Verse and foreign classics: about a dozen famous lines in the original, each with what English can't do. Use an old printed
+  edition. A modern scholar's edition of an old text can be protected on its own. Dante: only Witte's (Milan, 1864), proofread
+  from the scan at archive.org/details/ladivinacommedi00dantuoft, never corrected from a modern copy. Petrocchi's of 1966,
+  which most free copies online use, is not allowed (Devorah, 28 December 2026).
+- Old money: never MeasuringWorth's rates in a book we sell, even with a credit (Devorah, 28 December 2026). Use the UK Retail
+  Prices Index, long run series CDKO, from the Office for National Statistics: sum x latest index / index for the story's
+  year. Start from the index, not from old MeasuringWorth figures. Round to "about" and name both years. It starts in 1800:
+  ask Devorah about earlier sums. Dollars only from the UK Trade Tariff average rates, if they include US dollars.
+  Rights Page line: "Sums in today's money are our own estimates, worked out from the Retail Prices Index long run series
+  (CDKO), Office for National Statistics. Contains public sector information licensed under the Open Government Licence v3.0."
+- A poem with a plan deserves a page of it: `tools/the-divine-comedy/realms.py` lists every level with a link to its canto.
 - `scenes` in `places.json` are joined by a line. When nobody travels, set `"trail": false`, or the map draws a journey
   that never happened (*On Duties*, Montaigne).
 - `upgrade.json` can hold `more_lines`: extra lines for the store page, such as "Seneca's Latin beside the English".
@@ -99,6 +116,7 @@ Each step wipes something the next one adds, so keep to it.
    layers, Rights Page, end pages, contents, `.liber`, EPUB, and store entry.
 4. The book's own scripts (`extras.py`, `voice_layer.py`), then `tools/end-pages/build.py <slug>` once more.
 5. `node tools/reader-sync.mjs`, then `plan.mjs` and `check.mjs` until both are clean.
+   Run one browser check at a time: two together time out and look like faults.
 6. `node tools/release-check/check.mjs <slug>`, the tests every book has to pass, and the
    [liber-book-review](../../skills/liber-book-review/SKILL.md) skill.
 

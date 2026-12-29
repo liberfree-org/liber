@@ -25,7 +25,8 @@ run = liberq.run
 
 CHECKOUT = "https://buy.stripe.com/8x214oclkaYO5nH3D5ebu05"     # the shared $0.99 payment link
 ORDER = ["plates", "notes", "money", "first-edition", "analysis", "people", "timeline", "places", "glossary"]
-TITLES = {"plates": ("Pictures", None, False, True), "notes": ("Notes", None, True, False),
+TITLES = {"money": ("Money", None, True, False),
+          "plates": ("Pictures", None, False, True), "notes": ("Notes", None, True, False),
           "people": ("Who’s who", None, True, False), "places": ("Story map", None, True, True),
           "glossary": ("Glossary", "wiki", True, False)}   # title, kind, ai, on
 PAGES = [("people.html", "Characters"), ("timeline.html", "Timeline"), ("places.html", "Places"),

@@ -1,0 +1,235 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Denmark and the countries the play reaches.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "elsinore",
+ "trail": false,
+ "author": "William Shakespeare",
+ "view": {
+  "center": [
+   11,
+   53
+  ],
+  "zoom": 4,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "elsinore",
+   "name": "Elsinore",
+   "lat": 56.039,
+   "lon": 12.622,
+   "region": "Denmark",
+   "about": "Helsingør in Danish, the castle town on the narrow strait between Denmark and Sweden. All of the play but one scene happens in or beside the castle.",
+   "zoom": 6,
+   "named": [
+    "c002-p0001",
+    "c003-p0146",
+    "c005-p0084"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "wittenberg",
+   "name": "Wittenberg",
+   "lat": 51.8667,
+   "lon": 12.6433,
+   "region": "Abroad",
+   "about": "The German university town where Hamlet and Horatio studied. Martin Luther taught there.",
+   "zoom": 6,
+   "named": [
+    "c002-p0083"
+   ],
+   "first": "c002-p0083"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "about": "Laertes goes back here, and his father sends a spy after him.",
+   "zoom": 6,
+   "named": [
+    "c002-p0072",
+    "c003-p0007",
+    "c005-p0117",
+    "c006-p0199"
+   ],
+   "first": "c002-p0072"
+  },
+  {
+   "id": "norway",
+   "name": "Norway",
+   "lat": 59.9139,
+   "lon": 10.7522,
+   "region": "The north",
+   "about": "The kingdom that lost land to Hamlet’s father. The play names no town; the pin is on Oslo.",
+   "zoom": 6,
+   "named": [
+    "c001-p0038",
+    "c002-p0048",
+    "c003-p0053",
+    "c005-p0071"
+   ],
+   "first": "c001-p0038"
+  },
+  {
+   "id": "poland",
+   "name": "Poland",
+   "lat": 52.2297,
+   "lon": 21.0122,
+   "region": "The north",
+   "about": "Fortinbras marches here through Denmark, to fight over a patch of ground. The pin is on Warsaw.",
+   "zoom": 6,
+   "named": [
+    "c002-p0048",
+    "c003-p0063",
+    "c005-p0073",
+    "c006-p0265"
+   ],
+   "first": "c002-p0048"
+  },
+  {
+   "id": "england",
+   "name": "England",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "Abroad",
+   "about": "The king sends Hamlet here with a sealed letter. The pin is on London.",
+   "zoom": 6,
+   "named": [
+    "c004-p0047",
+    "c005-p0055",
+    "c006-p0064"
+   ],
+   "first": "c004-p0047"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.2082,
+   "lon": 16.3738,
+   "region": "Abroad",
+   "about": "Where the murder in the play within the play is said to have happened.",
+   "zoom": 6,
+   "named": [
+    "c004-p0130"
+   ],
+   "first": "c004-p0130"
+  },
+  {
+   "id": "normandy",
+   "name": "Normandy",
+   "lat": 49.1829,
+   "lon": -0.3707,
+   "region": "Abroad",
+   "about": "The home of Lamond, the rider who praised Laertes as a swordsman. The pin is on Caen.",
+   "zoom": 6,
+   "named": [
+    "c005-p0208"
+   ],
+   "first": "c005-p0208"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "elsinore"
+  },
+  {
+   "at": "c002-p0048",
+   "kind": "mention",
+   "place": "norway"
+  },
+  {
+   "at": "c002-p0083",
+   "kind": "mention",
+   "place": "wittenberg"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "elsinore"
+  },
+  {
+   "at": "c003-p0007",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c003-p0063",
+   "kind": "mention",
+   "place": "norway"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "elsinore"
+  },
+  {
+   "at": "c004-p0130",
+   "kind": "mention",
+   "place": "vienna"
+  },
+  {
+   "at": "c004-p0280",
+   "kind": "mention",
+   "place": "england"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "elsinore"
+  },
+  {
+   "at": "c005-p0073",
+   "kind": "mention",
+   "place": "poland"
+  },
+  {
+   "at": "c005-p0208",
+   "kind": "mention",
+   "place": "normandy"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "elsinore"
+  },
+  {
+   "at": "c006-p0265",
+   "kind": "mention",
+   "place": "poland"
+  }
+ ]
+}
