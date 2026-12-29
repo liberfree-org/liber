@@ -28,6 +28,7 @@ Licence: MIT (see LICENSE).
 import html
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -415,7 +416,12 @@ def build_places(book, src, chapters, book_title):
         if src.get(k):
             data[k] = src[k]
     if src.get("basemap"):
-        data["basemap"] = src["basemap"]
+        data["basemap"] = dict(src["basemap"])
+        if data["basemap"].get("pmtiles", "").endswith("/homer-vector.pmtiles"):
+            # The ancient coast has its own tile layers, so it needs its own style. It can't go in map/basemap.json:
+            # that file is shared, and publishing replaces it with the modern map's style.
+            data["basemap"] = {"pmtiles": src["basemap"]["pmtiles"], "style": "map/homer-basemap.json", **src["basemap"]}
+            shutil.copy(Path(__file__).resolve().parent / "homer/map/basemap.json", book / "map/homer-basemap.json")
     if src.get("period"):
         data["period"] = src["period"]
     today = today_basemaps(src)
