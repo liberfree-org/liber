@@ -9,7 +9,8 @@ Usage:
 
 The writer adds people.json, timeline.json, places.json, glossary.json, plates.json (WRITER.md) and upgrade.json:
   {"abouts": {"notes": "...", "people": "...", "places": "...", "glossary": "...", "plates": "..."},
-   "notes_line": "Notes on ...", "map_line": "from X to Y", "pictures_line": "...", "rights_pictures": "..."}
+   "notes_line": "Notes on ...", "map_line": "from X to Y", "pictures_line": "...", "rights_pictures": "...",
+   "more_lines": ["other lines for the store page"]}
 Unlike `liberq.py finish` this edits book.json, contents and the Rights Page in place, so the dedication, the audio layer and
 the ending pages of a live book stay. Licence: MIT.
 """
@@ -89,22 +90,27 @@ def store(slug, book, up, counts):
     e = next(b for b in cat["books"] if b["slug"] == slug)
     had = e["features"]
     e["features"] = [f for f in ("pictures", "map", "audio") if f in had or (f == "pictures" and counts.get("plates")) or (f == "map" and counts.get("places"))]
-    keep = [h for h in e["highlights"] if not re.search(
-        r"^\d+ .*(illustrations|pictures|drawings|etchings|plates)|^Notes on|^\d+ notes|story map|Story map|Who’s who|who’s who|[Gg]lossary|^Characters, timeline", h)]
+    # The notes line the book already has says what they are about: keep its words unless upgrade.json has new ones.
+    told = next((m.group(1) for h in e["highlights"] if (m := re.match(r"(Notes on .+?), one tap away", h))), "Notes")
+    more = up.get("more_lines") or []
+    keep = [h for h in e["highlights"] if h not in more and not re.search(
+        r"^\d+ .*(illustrations|pictures|drawings|etchings|plates)|^Notes on|^Notes, one tap|^\d+ notes|story map|Story map|^A map |Who’s who|who’s who|[Gg]lossary|^Characters, timeline", h)]
     new = []
     if counts.get("plates"):
         new.append(up.get("pictures_line") or f"{counts['plates']} pictures beside the moments they show")
+    # The same for the map line, for books that already have a map.
+    drawn = next((h for h in e["highlights"] if re.match(r"A (story )?map ", h)), None)
     if counts.get("places"):
-        new.append("A story map that follows the book as you read" + (f", {up['map_line']}" if up.get("map_line") else "") + " (written by AI and labeled)")
+        new.append(drawn if drawn and not up.get("map_line") else "A story map that follows the book as you read" + (f", {up['map_line']}" if up.get("map_line") else "") + " (written by AI and labeled)")
     if counts.get("notes"):
-        new.append(f"{up.get('notes_line') or 'Notes'}, one tap away ({counts['notes']} notes, written by AI and labeled)")
+        new.append(f"{up.get('notes_line') or told}, one tap away ({counts['notes']} notes, written by AI and labeled)")
     g = f"A glossary of {counts['glossary']} old words, a who’s who" if counts.get("glossary") else "A who’s who"
     if counts.get("people"):
         new.append(g + (", and a timeline" if counts.get("timeline") and counts.get("glossary") else " and a timeline" if counts.get("timeline") else "")
                    + ", spoiler-safe: nothing past the page you have reached")
     # "25 1837–39 illustrations by X, ..." reads better as "25 illustrations by X (1837–39), ..."
     new = [re.sub(r"^(\d+) (\d{4}(?:–\d+)?) (\w+) by ([^,]+)", r"\1 \3 by \4 (\2)", h) for h in new]
-    e["highlights"] = new + keep
+    e["highlights"] = new + more + keep
     save("store/catalog.json", cat, 2)
 
 
@@ -141,12 +147,15 @@ def finish(slug):
         man.setdefault("layout", "facing")
     man["edition"] = datetime.date.today().isoformat()
     ref = {f for f, _ in PAGES}
-    man["extras"] = [e for e in man["extras"] if e["file"] not in ref] + [{"file": f, "title": t} for f, t in PAGES if (book / f).exists()]
+    # A book of history says "Who’s who" where a novel says "Characters": keep the name each page already has.
+    named = {e["file"]: e["title"] for e in man["extras"]}
+    pages = [{"file": f, "title": named.get(f, t)} for f, t in PAGES if (book / f).exists()]
+    man["extras"] = [e for e in man["extras"] if e["file"] not in ref] + pages
     save(book / "book.json", man, 2)
     rights(book, man, up)
     run(["python3", "tools/end-pages/build.py", slug])
     run(["node", "tools/toc-numbers.mjs", slug])
-    save(src / "book.json", {"layers": layers, "extras": [{"file": f, "title": t} for f, t in PAGES if (book / f).exists()]})
+    save(src / "book.json", {"layers": layers, "extras": pages})
     n = lambda i, k="items": len(load(book / f"layers/{i}.json")[k]) if (book / f"layers/{i}.json").exists() else 0
     counts = {"plates": n("plates"), "notes": n("notes"), "people": n("people"), "timeline": n("timeline"),
               "places": n("places", "places"), "glossary": n("glossary")}

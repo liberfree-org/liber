@@ -14,7 +14,7 @@
   ],
   "language": "en-GB",
   "published": "1877",
-  "edition": "2026-12-26",
+  "edition": "2026-12-28",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/epictetus/short-works/george-long",
   "cover": "images/cover.jpg",
@@ -49,10 +49,27 @@
   "fiction": false,
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Fifteen ancient objects, paintings, and prints of the people and comparisons in the book, each beside the line it shows.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "The people, customs, and arguments behind the handbook, and what the untranslated Latin says.",
+      "about": "Short notes on the people, customs, and arguments behind the handbook and the fragments.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "analysis",
+      "file": "layers/analysis.json",
+      "title": "Analysis",
+      "kind": "notes",
+      "about": "How Epictetus builds his advice: the turns, the pictures, the jokes, and the ideas that come back. Tap the underlined words.",
       "ai": true,
       "on": false
     },
@@ -76,10 +93,30 @@
       "id": "glossary",
       "file": "layers/glossary.json",
       "title": "Glossary",
-      "about": "Stoic terms and ancient words (appearance, externals, ruling faculty), explained where they first appear on a page.",
+      "about": "Words of Stoic ethics and ancient life, in the sense this translation gives them.",
       "ai": true,
       "on": false,
       "kind": "wiki"
+    },
+    {
+      "id": "comparison",
+      "file": "layers/comparison.json",
+      "title": "Another translation",
+      "kind": "notes",
+      "about": "Ten famous lines as Thomas Wentworth Higginson put them, beside George Long’s version here.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "original",
+      "file": "layers/original.json",
+      "title": "The Greek",
+      "badge": "Greek",
+      "lang": "grc",
+      "kind": "translation",
+      "about": "The handbook in the Greek that Arrian wrote down, beside the English. The fragments have no Greek here.",
+      "ai": false,
+      "on": false
     }
   ],
   "extras": [
@@ -102,6 +139,10 @@
     {
       "file": "media-text.html",
       "title": "Text"
+    },
+    {
+      "file": "media-pictures.html",
+      "title": "Pictures"
     },
     {
       "file": "media-maps.html",
@@ -132,6 +173,10 @@
       "title": "Glossary"
     },
     {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -143,5 +188,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

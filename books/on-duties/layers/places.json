@@ -1,0 +1,361 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Where Cicero’s examples happened, from Spain to Egypt.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "rome",
+ "trail": false,
+ "author": "Cicero",
+ "view": {
+  "center": [
+   16,
+   39
+  ],
+  "zoom": 4,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.893,
+   "lon": 12.483,
+   "region": "Italy",
+   "about": "Cicero’s city, which he left in 44 BC when Antony took control. Most of his examples happen here.",
+   "zoom": 6,
+   "named": [
+    "c001-p0002",
+    "c002-p0078",
+    "c003-p0053",
+    "c004-p0083",
+    "c005-p0079"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.984,
+   "lon": 23.728,
+   "region": "Greece",
+   "about": "Where his son Marcus was studying when Cicero wrote him this book.",
+   "zoom": 6,
+   "named": [
+    "c001-p0006",
+    "c002-p0002",
+    "c003-p0127",
+    "c004-p0007"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "carthage",
+   "name": "Carthage",
+   "lat": 36.853,
+   "lon": 10.323,
+   "region": "North Africa",
+   "about": "Rome’s great rival. Regulus went back here to be killed, to keep his oath.",
+   "zoom": 6,
+   "named": [
+    "c002-p0076",
+    "c003-p0154",
+    "c004-p0214"
+   ],
+   "first": "c002-p0076"
+  },
+  {
+   "id": "arpinum",
+   "name": "Arpinum",
+   "lat": 41.647,
+   "lon": 13.61,
+   "region": "Italy",
+   "about": "The hill town where Cicero was born, now Arpino.",
+   "zoom": 6,
+   "named": [
+    "c002-p0045"
+   ],
+   "first": "c002-p0045"
+  },
+  {
+   "id": "cannae",
+   "name": "Cannae",
+   "lat": 41.306,
+   "lon": 16.133,
+   "region": "Italy",
+   "about": "Where Hannibal destroyed a Roman army in 216 BC.",
+   "zoom": 6,
+   "named": [
+    "c002-p0089",
+    "c004-p0083"
+   ],
+   "first": "c002-p0089"
+  },
+  {
+   "id": "caudine-forks",
+   "name": "The Caudine Forks",
+   "lat": 41.14,
+   "lon": 14.55,
+   "region": "Italy",
+   "about": "The mountain pass where a trapped Roman army surrendered in 321 BC. The exact valley is still argued over.",
+   "zoom": 6,
+   "named": [
+    "c004-p0250"
+   ],
+   "first": "c004-p0250"
+  },
+  {
+   "id": "syracuse",
+   "name": "Syracuse",
+   "lat": 37.075,
+   "lon": 15.287,
+   "region": "Sicily",
+   "about": "The city of the tyrant Dionysius, of Damon and Phintias, and of the banker with the hired fishermen.",
+   "zoom": 6,
+   "named": [
+    "c002-p0349",
+    "c004-p0104"
+   ],
+   "first": "c002-p0349"
+  },
+  {
+   "id": "rhodes",
+   "name": "Rhodes",
+   "lat": 36.443,
+   "lon": 28.227,
+   "region": "Greece",
+   "about": "The hungry island in the puzzle of the grain merchant, and home of the Stoic Panaetius, whose book Cicero follows.",
+   "zoom": 6,
+   "named": [
+    "c001-p0006",
+    "c004-p0087"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.919,
+   "region": "Egypt",
+   "about": "Where the grain ships sail from.",
+   "zoom": 6,
+   "named": [
+    "c003-p0162",
+    "c004-p0087"
+   ],
+   "first": "c003-p0162"
+  },
+  {
+   "id": "corinth",
+   "name": "Corinth",
+   "lat": 37.906,
+   "lon": 22.879,
+   "region": "Greece",
+   "about": "Burned by a Roman army in 146 BC. “I wish they had not,” Cicero writes.",
+   "zoom": 6,
+   "named": [
+    "c002-p0076",
+    "c004-p0081"
+   ],
+   "first": "c002-p0076"
+  },
+  {
+   "id": "numantia",
+   "name": "Numantia",
+   "lat": 41.809,
+   "lon": -2.444,
+   "region": "Spain",
+   "about": "A Spanish hill town starved out by Scipio in 133 BC.",
+   "zoom": 6,
+   "named": [
+    "c002-p0076"
+   ],
+   "first": "c002-p0076"
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.296,
+   "lon": 5.37,
+   "region": "Gaul",
+   "about": "A Greek city, long loyal to Rome. A model of it was carried in Caesar’s triumph.",
+   "zoom": 6,
+   "named": [
+    "c003-p0054",
+    "c005-p0069"
+   ],
+   "first": "c003-p0054"
+  },
+  {
+   "id": "sicyon",
+   "name": "Sicyon",
+   "lat": 37.984,
+   "lon": 22.711,
+   "region": "Greece",
+   "about": "Freed by Aratus, who then found a fair way to give the exiles back their land.",
+   "zoom": 6,
+   "named": [
+    "c003-p0161"
+   ],
+   "first": "c003-p0161"
+  },
+  {
+   "id": "gytheum",
+   "name": "Gytheum",
+   "lat": 36.761,
+   "lon": 22.564,
+   "region": "Greece",
+   "about": "Sparta’s harbor. The Athenians turned down a plan to burn the fleet there because it was dishonorable.",
+   "zoom": 6,
+   "named": [
+    "c004-p0085"
+   ],
+   "first": "c004-p0085"
+  },
+  {
+   "id": "aegina",
+   "name": "Aegina",
+   "lat": 37.747,
+   "lon": 23.427,
+   "region": "Greece",
+   "about": "The island whose people the Athenians voted to maim, Cicero’s example of cruelty that looked useful.",
+   "zoom": 6,
+   "named": [
+    "c004-p0081"
+   ],
+   "first": "c004-p0081"
+  },
+  {
+   "id": "salamis",
+   "name": "Salamis",
+   "lat": 37.94,
+   "lon": 23.5,
+   "region": "Greece",
+   "about": "The sea battle where the Greeks beat the Persian fleet in 480 BC.",
+   "zoom": 6,
+   "named": [
+    "c002-p0143"
+   ],
+   "first": "c002-p0143"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0002",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "scene",
+   "place": "athens"
+  },
+  {
+   "at": "c002-p0045",
+   "kind": "scene",
+   "place": "arpinum"
+  },
+  {
+   "at": "c002-p0076",
+   "kind": "mention",
+   "place": "numantia"
+  },
+  {
+   "at": "c002-p0087",
+   "kind": "scene",
+   "place": "carthage"
+  },
+  {
+   "at": "c002-p0089",
+   "kind": "scene",
+   "place": "cannae"
+  },
+  {
+   "at": "c002-p0143",
+   "kind": "mention",
+   "place": "salamis"
+  },
+  {
+   "at": "c002-p0349",
+   "kind": "mention",
+   "place": "syracuse"
+  },
+  {
+   "at": "c003-p0054",
+   "kind": "scene",
+   "place": "marseilles"
+  },
+  {
+   "at": "c003-p0162",
+   "kind": "scene",
+   "place": "sicyon"
+  },
+  {
+   "at": "c003-p0162",
+   "kind": "mention",
+   "place": "alexandria"
+  },
+  {
+   "at": "c004-p0081",
+   "kind": "scene",
+   "place": "corinth"
+  },
+  {
+   "at": "c004-p0081",
+   "kind": "scene",
+   "place": "aegina"
+  },
+  {
+   "at": "c004-p0085",
+   "kind": "scene",
+   "place": "gytheum"
+  },
+  {
+   "at": "c004-p0087",
+   "kind": "scene",
+   "place": "rhodes"
+  },
+  {
+   "at": "c004-p0104",
+   "kind": "scene",
+   "place": "syracuse"
+  },
+  {
+   "at": "c004-p0214",
+   "kind": "scene",
+   "place": "carthage"
+  },
+  {
+   "at": "c004-p0250",
+   "kind": "scene",
+   "place": "caudine-forks"
+  }
+ ]
+}

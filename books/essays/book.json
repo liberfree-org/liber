@@ -10,7 +10,7 @@
   ],
   "language": "en-US",
   "published": "1841",
-  "edition": "2026-12-13",
+  "edition": "2026-12-28",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/ralph-waldo-emerson/essays",
   "cover": "images/cover.jpg",
@@ -139,10 +139,27 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "15 pictures: Emerson, his New England, and the art and people he names, each beside its sentence.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "The myths, philosophers, reformers, and period references Emerson takes for granted, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "analysis",
+      "file": "layers/analysis.json",
+      "title": "Analysis",
+      "kind": "notes",
+      "about": "How Emerson works: the sentence built to be carried away, the images that return, and the place where his confidence cracks. Tap the underlined words.",
       "ai": true,
       "on": false
     },
@@ -160,6 +177,15 @@
       "file": "layers/glossary.json",
       "title": "Glossary",
       "about": "Tap an underlined word to see what Emerson’s key terms, old words, and learned words mean.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "comparison",
+      "file": "layers/comparison.json",
+      "title": "What Emerson cut",
+      "kind": "notes",
+      "about": "18 places in the First Series where the first edition of 1841 says something else. He came back later and took out jokes, shouts, and widows.",
       "ai": true,
       "on": false
     },
@@ -193,6 +219,10 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
     },
@@ -217,6 +247,10 @@
       "title": "Glossary"
     },
     {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -229,5 +263,6 @@
       "title": "Bookstream"
     }
   ],
-  "fiction": false
+  "fiction": false,
+  "layout": "facing"
 }

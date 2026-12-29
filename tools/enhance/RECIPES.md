@@ -82,6 +82,12 @@ The queue's own rules stay where they are: [RUNBOOK.md](../queue/RUNBOOK.md) (or
 - `python3 tools/enhance/notes_layer.py <slug> analysis` builds `tools/<slug>/analysis.json` into the book.
 - About 30 closer looks for a whole book. Say what the line does, not that it is great.
 - A comparison quotes the other version and says where that text is printed.
+- An author who revised a book may be the best comparison: get the first edition's plain text from archive.org and compare
+  it word for word (Emerson cut 18 good lines from the 1841 *Essays*). For a translation, a dozen famous lines in the
+  original work when the whole text is too long to pair (Montaigne).
+- `scenes` in `places.json` are joined by a line. When nobody travels, set `"trail": false`, or the map draws a journey
+  that never happened (*On Duties*, Montaigne).
+- `upgrade.json` can hold `more_lines`: extra lines for the store page, such as "Seneca's Latin beside the English".
 
 ## Order
 
