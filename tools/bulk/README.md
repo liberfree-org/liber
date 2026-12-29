@@ -177,3 +177,9 @@ because their first-publication date is unclear) and **The Rime of the Ancient M
 1834 text with his glosses, from the poem in PG 11101 only, without the school edition's introduction
 and notes; 20 engravings by Noel Paton, 1863, from the 1875 Tompkins printing). No scan of Doré's
 Mariner was reachable from the cloud (Wikimedia is blocked), so Paton's plates stand in.
+
+## Tables
+
+Both converters keep blank cells and merged cells (`colspan`, `rowspan`), so figures stay under their own headings. Books made
+before 29 December 2026 were repaired with `tables.py`: `restore` reads the shape back from the Project Gutenberg page, and
+`spans` applies the merged cells listed in `table-spans.json` (Standard Ebooks books). Neither changes a word or an ID.

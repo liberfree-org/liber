@@ -305,6 +305,8 @@ class Book:
             self.note_ids[el.get("id")] = attrs[0][1]  # note-12 -> c034-p0021
         if t == "time" and el.get("datetime"):
             attrs.append(("datetime", el.get("datetime")))
+        if t in ("td", "th"):  # a cell across several columns or down several rows
+            attrs += [(k, el.get(k)) for k in ("colspan", "rowspan") if (el.get(k) or "1") != "1"]
         open_tag = "<" + t + "".join(f' {k}="{escape(v)}"' for k, v in attrs) + ">"
         if t in BLOCK and t not in ("p", "li", "td", "th", "dt", "dd") and any(tag(c) in BLOCK | {"section", "figure", "header"} for c in el):
             inner = "".join("\n  " + self.render(u, c, drama) for c in el)
