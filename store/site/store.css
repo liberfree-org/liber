@@ -126,6 +126,11 @@ main, .foot { overflow-wrap: break-word; }
 .acct .acct-form, .xmas .acct-form { display: grid; gap: 0.6rem; max-width: 26rem; margin: 1rem 0; }
 .acct .acct-form input, .xmas .acct-form input { font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 0.5rem; width: 100%; box-sizing: border-box; }
 .acct .acct-form label, .xmas .acct-form label { display: grid; gap: 0.3rem; }
+.acct .acct-form textarea { font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 0.5rem; width: 100%; box-sizing: border-box; background: var(--bg); color: var(--ink); }
+.submit .acct-form { max-width: 34rem; } .submit progress { width: 100%; height: 0.8rem; accent-color: var(--accent); }
+.submit .me-check { display: flex; gap: 0.6rem; align-items: flex-start; } .submit .me-check input { flex: none; margin: 0.3rem 0 0; }
+.submit .sent { list-style: none; padding: 0; } .submit .sent li { border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.8rem 1rem; margin: 0.7rem 0; overflow-wrap: anywhere; }
+.submit .sent p { margin: 0.3rem 0; } .submit .said { white-space: pre-line; }
 .acct .note { color: var(--muted, #666); }
 .acct .err { color: #b3261e; }
 .acct .perks li { margin: 0.35rem 0; }
