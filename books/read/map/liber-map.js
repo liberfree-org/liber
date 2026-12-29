@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   var here = document.currentScript ? document.currentScript.src.replace(/[^\/]*$/, "") : "map/";
-  var libPromise = null, extrasPromise = null;
+  var libPromise = null, extrasPromises = {};
 
   function css(href) {
     if (document.querySelector('link[href="' + href + '"]')) return;
@@ -33,13 +33,16 @@
   /* The plain coastline (1 MB) is the whole basemap for a map without tiles, and the fallback when the tiles
      do not load (offline). Under working tiles it is never seen, so it is not fetched. */
   function coastline() { return fetch(here + "coast.geojson").then(function (r) { return r.json(); }).catch(function () { return null; }); }
-  function extras(withCoast) {
-    if (extrasPromise) return extrasPromise;
-    extrasPromise = Promise.all([
-      fetch(here + "basemap.json").then(function (r) { return r.json(); }).catch(function () { return []; }),
-      withCoast ? coastline() : null
-    ]);
-    return extrasPromise;
+  /* The basemap's style, and the plain coastline when the map needs it. A book on tiles of its own names its own
+     style ("basemap": {"style": "map/homer-basemap.json"}); it can't be basemap.json, because publishing and the
+     shelf put the newest shared copy of that file in every book. If the named style is missing, the plain coastline stands in. */
+  function extras(tiles, style) {
+    var own = (/^map\/([\w-]+\.json)$/.exec(style || "") || [])[1], key = (own || "") + "|" + !!tiles;
+    if (extrasPromises[key]) return extrasPromises[key];
+    var layers = fetch(here + (own || "basemap.json")).then(function (r) { return r.json(); }).catch(function () { return own ? null : []; });
+    extrasPromises[key] = Promise.all([layers, tiles ? layers.then(function (l) { return l ? null : coastline(); }) : coastline()])
+      .then(function (r) { return [r[0] || [], r[1]]; });
+    return extrasPromises[key];
   }
   function fullCss() {
     if (document.getElementById("lx-map-full-css")) return;
@@ -79,7 +82,7 @@
     var d = opts.data, view = d.view || {}, inventor = d.author || "Austen", map = null, markers = {}, popup = null, ml = null, last = null, destroyed = false, coastAsked = false, colours = null;
     box.classList.add("lx-map");
     box.innerHTML = '<div class="lx-map-wait">Loading the map…</div>';
-    var ready = Promise.all([lib(), extras(!(d.basemap && d.basemap.pmtiles))]).then(function (r) {
+    var ready = Promise.all([lib(), extras(d.basemap && d.basemap.pmtiles, d.basemap && d.basemap.style)]).then(function (r) {
       if (destroyed) return;
       ml = r[0];
       var basemap = r[1][0], coast = r[1][1];
@@ -148,7 +151,7 @@
       return new Promise(function (ok) { map.on("load", ok); }).then(function () { if (periodOn()) setPeriod(true); if (d.today && todayPick() !== "book") setToday(todayPick()); });
     }).catch(function () {
       /* Never leave "Loading the map…" up for ever: say so, and let the next open try again. */
-      libPromise = null; extrasPromise = null;
+      libPromise = null; extrasPromises = {};
       if (!destroyed && !map) box.innerHTML = '<div class="lx-map-wait">The map didn’t load. Close it and open it again to retry.</div>';
     });
 

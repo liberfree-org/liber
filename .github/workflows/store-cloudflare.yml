@@ -53,7 +53,7 @@ jobs:
       - name: Add the reader to every book
         run: node tools/reader-sync.mjs
       - name: Hold back books whose files aren't uploaded yet
-        run: node --test store/test/ready.test.mjs store/test/outside.test.mjs store/test/gate.test.mjs store/test/publish-outside.test.mjs store/test/prices.test.mjs && node store/ready.mjs
+        run: node --test store/test/ready.test.mjs store/test/outside.test.mjs store/test/gate.test.mjs store/test/publish-outside.test.mjs store/test/reading-time.test.mjs store/test/prices.test.mjs && node store/ready.mjs
       - name: Build the store (production)
         working-directory: store
         env:
@@ -96,7 +96,7 @@ jobs:
       - name: Add the reader to every book
         run: node tools/reader-sync.mjs
       - name: Test the hold on new books, and the rules for books by other authors
-        run: node --test store/test/ready.test.mjs store/test/outside.test.mjs store/test/gate.test.mjs store/test/publish-outside.test.mjs store/test/prices.test.mjs
+        run: node --test store/test/ready.test.mjs store/test/outside.test.mjs store/test/gate.test.mjs store/test/publish-outside.test.mjs store/test/reading-time.test.mjs store/test/prices.test.mjs
       - name: Build the store (preview)
         working-directory: store
         env:

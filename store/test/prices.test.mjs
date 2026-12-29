@@ -66,3 +66,9 @@ test("terms and privacy change only when a pass or another price is on sale, alo
   for (const x of [p, pBoth]) assert.match(x, /book, pass or plan/);
   assert.doesNotMatch(terms(null, { ...own, pass: false }), /id="passes"/);
 });
+
+test("the pass page can show the series line and the notice, word for word", () => {
+  const pass = prices.passes.find((p) => p.slug === "mastering-claude");
+  assert.equal(pass.series, "Mastering Claude: independent guides by Charles Stack");
+  assert.equal(read("../paths.json").paths.find((p) => p.slug === pass.path).note, "Mastering Claude is an independent series by Charles Stack, published by Sideways. It is not affiliated with, authorized, sponsored or approved by Anthropic. Claude is a trademark of Anthropic, PBC. Other trademarks belong to their owners.");
+});

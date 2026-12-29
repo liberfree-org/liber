@@ -607,14 +607,19 @@ writeFileSync(join(dist, "paths", "index.html"), page({
 const linked = (t) => esc(t).replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener"><cite>$1</cite></a>');
 // The time a pass on this device runs out, in seconds, or 0: script text for the pages (cookie bs_yearly_on, worker/pass.js).
 const passUntil = (slug) => `(function () { var m = document.cookie.match(/(?:^|;\\s*)bs_yearly_on=(?:[^;]*,)?${slug}\\.(\\d+)/); return m && +m[1] > Date.now() / 1000 ? +m[1] : 0; })()`;
-const passBox = (x) => {
+// notice: the path's note, such as who the series is by and that it isn't the product maker's. It shows beside the Buy
+// button and stays when the pass is on.
+const passBox = (x, notice) => {
   const n = passBooks(cat.books, x.slug).length;
   return `<section class="pass-box" id="pass">
-<div data-pass-buy><h2>All of them for ${x.months} months: ${money(x.price)}</h2>
+<h2>${esc(x.title)}</h2>
+${x.series ? `<p class="series-line">${esc(x.series)}</p>` : ""}
+<div data-pass-buy><p><strong>All of them for ${x.months} months: ${money(x.price)}</strong></p>
 <p>The ${esc(x.title)} opens every ${esc(x.books)} book: ${n === 1 ? "the one that's out now" : `the ${n} that are out now`}, and each new one as it comes out. Download them while your pass is on, and the files are yours to keep.</p>
 <form class="buy" method="post" action="/api/checkout"><input type="hidden" name="pass" value="${esc(x.slug)}"><button class="btn primary">Buy the pass · ${money(x.price)}</button></form>
 <p class="small">One payment by card, plus tax where the law requires it. It doesn't renew. Full refund within 14 days: see the <a href="../../terms/#passes">terms</a>. Already have one? <a href="../../account/?then=${encodeURIComponent(`/paths/${x.path}/`)}">Sign in</a> with the email you paid with.</p></div>
-<div data-pass-on hidden><h2>Your pass is on</h2><p><span data-pass-thanks hidden>Thank you! Your receipt is on its way by email. </span>Every ${esc(x.books)} book opens on this device until <span data-until></span>. On another device, sign in with the email you paid with.</p></div>
+<div data-pass-on hidden><p><strong>Your pass is on</strong></p><p><span data-pass-thanks hidden>Thank you! Your receipt is on its way by email. </span>Every ${esc(x.books)} book opens on this device until <span data-until></span>. On another device, sign in with the email you paid with.</p></div>
+${notice ? `<p class="small pass-notice">${esc(notice)}</p>` : ""}
 <script>(function () {
   var until = ${passUntil(x.slug)}, box = document.getElementById("pass");
   if (!until) return;
@@ -624,6 +629,7 @@ const passBox = (x) => {
 })();</script></section>`;
 };
 for (const p of pathsData.paths) {
+  const passes = prices.passes.filter((x) => x.path === p.slug && passSold(x.slug));
   const dir = join(dist, "paths", p.slug);
   mkdirSync(dir, { recursive: true });
   const steps = p.steps.map((s, i) => {
@@ -644,12 +650,12 @@ ${pathCount(p.slug)}
 <p class="crumbs"><a href="../">Reading paths</a></p>
 <h1>${esc(p.title)}</h1>
 ${p.goal ? `<p class="lede goal">${esc(p.goal)}</p>` : ""}
-${prices.passes.filter((x) => x.path === p.slug && passSold(x.slug)).map(passBox).join("")}
+${passes.map((x) => passBox(x, p.note)).join("")}
 <p class="small">${p.steps.length} books, in the order to read them${p.filling ? ". This path is still filling in: a new book joins it every day." : "."}</p>
 <div class="pg-top" data-pg-top data-books="${esc(pathBooks(p))}" hidden><p role="status"></p><div class="me-bar" aria-hidden="true"><i></i></div><a class="small" href="../../journey/">My reading journey ›</a></div>
 <p class="small" data-pg-out hidden><a href="../../account/?then=${encodeURIComponent(`/paths/${p.slug}/`)}">Join free or sign in</a> to tick off the books you finish.</p>
 <ol class="steps">${steps}</ol>
-${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p>' : ""}${p.note ? `<p class="small path-note">${esc(p.note)}</p>` : ""}
+${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p>' : ""}${p.note && !passes.length ? `<p class="small path-note">${esc(p.note)}</p>` : ""}
 <script defer src="../../account.js"></script>
 <script defer src="../../progress.js"></script>`,
   }));

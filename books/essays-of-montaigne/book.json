@@ -18,7 +18,7 @@
   ],
   "language": "en-GB",
   "published": "1877",
-  "edition": "2026-12-13",
+  "edition": "2026-12-28",
   "rights": "public-domain",
   "source": "https://www.gutenberg.org/ebooks/3600",
   "cover": "images/cover.jpg",
@@ -568,10 +568,27 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "16 pictures: Montaigne, the rulers of his time, and the people and animals of his stories, each beside its passage.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "The ancient world, the Wars of Religion, coins, customs, and Montaigne’s life, in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "analysis",
+      "file": "layers/analysis.json",
+      "title": "Analysis",
+      "kind": "notes",
+      "about": "How Montaigne writes: the jokes, the swerves, the homely pictures, and the changes of mind from the first book to the last. Tap the underlined words.",
       "ai": true,
       "on": false
     },
@@ -584,11 +601,28 @@
       "on": false
     },
     {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "Montaigne’s France and his journey to Rome; the map follows as you read.",
+      "ai": true,
+      "on": true
+    },
+    {
       "id": "glossary",
       "kind": "wiki",
       "file": "layers/glossary.json",
       "title": "Glossary",
       "about": "Cotton’s old words, school names, and medical terms (peradventure, complexion, physic), explained where they first appear on a page.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "comparison",
+      "file": "layers/comparison.json",
+      "title": "Montaigne’s own words",
+      "kind": "notes",
+      "about": "14 famous lines in Montaigne’s French, beside Charles Cotton’s English. The old spelling uses u for v and i for j, so “ie” is “je.”",
       "ai": true,
       "on": false
     }
@@ -615,6 +649,14 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
+    },
+    {
       "file": "media-bookmarks.html",
       "title": "Bookmarks"
     },
@@ -631,8 +673,16 @@
       "title": "Timeline"
     },
     {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
       "file": "glossary.html",
       "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -647,5 +697,6 @@
       "title": "Bookstream"
     }
   ],
-  "fiction": false
+  "fiction": false,
+  "layout": "facing"
 }

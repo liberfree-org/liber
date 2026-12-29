@@ -1,10 +1,27 @@
 {
  "layers": [
   {
+   "id": "plates",
+   "file": "layers/plates.json",
+   "title": "Pictures",
+   "about": "15 pictures: Emerson, his New England, and the art and people he names, each beside its sentence.",
+   "ai": false,
+   "on": true
+  },
+  {
    "id": "notes",
    "file": "layers/notes.json",
    "title": "Notes",
    "about": "The myths, philosophers, reformers, and period references Emerson takes for granted, explained in a line or two.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "analysis",
+   "file": "layers/analysis.json",
+   "title": "Analysis",
+   "kind": "notes",
+   "about": "How Emerson works: the sentence built to be carried away, the images that return, and the place where his confidence cracks. Tap the underlined words.",
    "ai": true,
    "on": false
   },
@@ -24,6 +41,22 @@
    "about": "Tap an underlined word to see what Emerson’s key terms, old words, and learned words mean.",
    "ai": true,
    "on": false
+  },
+  {
+   "id": "comparison",
+   "file": "layers/comparison.json",
+   "title": "What Emerson cut",
+   "kind": "notes",
+   "about": "18 places in the First Series where the first edition of 1841 says something else. He came back later and took out jokes, shouts, and widows.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "audio",
+   "file": "layers/audio.json",
+   "title": "Read to me",
+   "about": "Bob Neufeld’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+   "kind": "audio"
   }
  ],
  "extras": [
@@ -38,13 +71,10 @@
   {
    "file": "glossary.html",
    "title": "Glossary"
+  },
+  {
+   "file": "illustrations.html",
+   "title": "Pictures"
   }
- ],
- "_about": [
-  "This is a Liber book: plain web pages you can read in any browser, keep forever, and share freely. No app, no account, no DRM.",
-  "<strong>Text.</strong> Ralph Waldo Emerson, <cite>Essays</cite>, first published 1841. The transcription comes from <a href=\"https://standardebooks.org/ebooks/ralph-waldo-emerson/essays\">Standard Ebooks</a>, who dedicate their work to the public domain (CC0). Only the text and metadata were used.",
-  "<strong>Layers.</strong> Everything extra sits on top of the text in separate files and never changes it. Turn layers on and off with the settings button. The notes and who’s who were written by Claude, an AI, and are labelled as such (CC BY 4.0).",
-  "<strong>Rights.</strong> The text is in the public domain. The cover, layout and styling of this edition are by the Liber contributors, licensed <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
-  "<strong>Share.</strong> Every paragraph has a permanent address. Tap <strong>Share</strong> while reading, or select a few words, to send a link that opens the book at that exact line, or a picture of the quote. Learn more at <a href=\"https://liberfree.org\">liberfree.org</a>."
  ]
 }

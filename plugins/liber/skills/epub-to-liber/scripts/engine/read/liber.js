@@ -3425,10 +3425,11 @@
   /* ---------- input ---------- */
   main.addEventListener("click", function (e) {
     var t = e.target;
-    if (isChapter && t.closest(".chapter > h1")) { chapterPicker(); return; }
     var plate = t.closest("[data-plate]"), hit = t.closest(".lx-note, .lx-name, .lx-money, .lx-wiki, .lx-mynote");
     if (plate) { e.preventDefault(); showPlate(plate); return; }
     if (hit) { if (hit.classList.contains("lx-note")) showNote(hit); else if (hit.classList.contains("lx-money")) showMoney(hit); else if (hit.classList.contains("lx-wiki")) showWiki(hit); else if (hit.classList.contains("lx-mynote")) showMyNote(hit); else showPerson(hit); return; }
+    /* After the marked words: a note on a word of the title opens; the rest of the title is the way to the chapter list. */
+    if (isChapter && t.closest(".chapter > h1")) { chapterPicker(); return; }
     if (openSheet) { closeSheet(); return; }
     if (t.closest("a, button, input, label, .lx-map") || String(window.getSelection())) return;
     /* Listening: tap the middle of a paragraph to read from there; the side thirds still turn pages.

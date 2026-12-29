@@ -14,7 +14,7 @@
   ],
   "language": "en-GB",
   "published": "1862",
-  "edition": "2026-12-13",
+  "edition": "2026-12-28",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/marcus-aurelius/meditations/george-long",
   "cover": "images/cover.jpg",
@@ -97,10 +97,27 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "18 pictures: ancient portraits of Marcus’s family and the people he names, and scenes that show his comparisons, each beside its line.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Stoic ideas, Roman names, the teachers Marcus thanks in Book I, and the thinkers and emperors he mentions are explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "analysis",
+      "file": "layers/analysis.json",
+      "title": "Analysis",
+      "kind": "notes",
+      "about": "How Marcus talks to himself: the images he returns to, the arguments, and the changes of tone. Tap the underlined words.",
       "ai": true,
       "on": false
     },
@@ -127,6 +144,26 @@
       "title": "Glossary",
       "about": "Stoic terms and older English words, such as ruling faculty, daemon, and perturbation, are explained where they first appear on a page.",
       "ai": true,
+      "on": false
+    },
+    {
+      "id": "comparison",
+      "file": "layers/comparison.json",
+      "title": "The first English version",
+      "kind": "notes",
+      "about": "Ten passages as Meric Casaubon put them in 1634, in the first translation of this book into English from the Greek, beside George Long’s.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "original",
+      "file": "layers/original.json",
+      "title": "Marcus’s Greek",
+      "badge": "Greek",
+      "lang": "grc",
+      "kind": "translation",
+      "about": "The words Marcus wrote. A Roman emperor kept his private notebook in Greek, the language of philosophy.",
+      "ai": false,
       "on": false
     },
     {
@@ -157,6 +194,10 @@
     {
       "file": "media-text.html",
       "title": "Text"
+    },
+    {
+      "file": "media-pictures.html",
+      "title": "Pictures"
     },
     {
       "file": "media-audio.html",
@@ -191,6 +232,10 @@
       "title": "Glossary"
     },
     {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -203,5 +248,6 @@
       "title": "Bookstream"
     }
   ],
-  "fiction": false
+  "fiction": false,
+  "layout": "facing"
 }

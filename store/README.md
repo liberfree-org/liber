@@ -109,7 +109,15 @@ opened on keeps it until that reader next signs in or restores.
 **To put a price or a pass on sale** (Charlie's yes first): apply `supabase/migrations/20270104_book_passes.sql`, deploy
 the `bookstream-purchases` function, and make the Payment Links in Stripe: card only, redirecting to
 `https://bookstream.global/api/unlock?session_id={CHECKOUT_SESSION_ID}`. Save the $2.99 link's id in
-`public.bookstream_config` as `shared_payment_link_299`, and the pass link's id in `public.book_passes.payment_link`. Then
+`public.bookstream_config` as `shared_payment_link_299`, and the pass link's id in `public.book_passes.payment_link`. The pass's
+Stripe product is named "Mastering Claude pass (12 months)", with no picture and no Claude or Anthropic colors or logo, and
+its description, which Stripe shows on the checkout page, is word for word:
+
+> Mastering Claude: independent guides by Charles Stack. Mastering Claude is an independent series by Charles Stack,
+> published by Sideways. It is not affiliated with, authorized, sponsored or approved by Anthropic. Claude is a trademark
+> of Anthropic, PBC. Other trademarks belong to their owners.
+
+The pass page shows the same notice: it is the path's `note` in `paths.json`, and the series line is the pass's `series`. Then
 set the links' addresses and `termsEffective` in `prices.json`. A pass whose `checkoutUrl` is null isn't shown anywhere.
 
 ## Claude connector

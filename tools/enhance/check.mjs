@@ -5,6 +5,7 @@
 //   taps         every note, name, and glossary word opens and says what its layer says; the author's words never change
 //   glossary     meanings are short, plain, and not on words everyone knows
 //   pictures     each picture faces its passage (tools/facing-check.mjs)
+//   tables       no row has lost a cell, and columns line up on a Boox-size e-ink screen
 //   map          each move of the story puts the map's marker on the right place; old map and today's map switch on
 //   positions    each real place is where Wikidata has it (needs the internet)
 //   voice        read to me plays, keeps to the paragraph it is reading, and turns the page
@@ -18,7 +19,7 @@
 // Exits 0 when all passed, 1 when something is broken, 3 when nothing broke but a part could not run here.
 // Run tools/reader-sync.mjs and `node tools/media.mjs pull <slug>` first. Licence: MIT, The Liber contributors.
 import { spawn } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { BOOKS, SIZES, chromium, look, serve, settled, stayHome } from "../reader/lib.mjs";
 
@@ -36,9 +37,10 @@ const plain = (s) => String(s).replace(/\s+/g, " ").trim(), solid = (s) => Strin
 const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
 const site = await serve(readFileSync(join(BOOKS, "read/liber.js"), "utf8"));
 
+const BOOX = { viewport: { width: 632, height: 840 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true };   // a Boox Note's page
 /** Opens a page of the book on a fresh device, with these things already chosen. */
 async function open(size, path, saved = {}, before) {
-  const context = await browser.newContext({ ...SIZES[size], serviceWorkers: "block", reducedMotion: "reduce" });
+  const context = await browser.newContext({ ...(SIZES[size] || BOOX), serviceWorkers: "block", reducedMotion: "reduce" });
   await stayHome(context, site);
   const page = await context.newPage(), errors = [];
   page.setDefaultTimeout(15000);
@@ -143,6 +145,64 @@ async function pictures() {
   return { bad: code ? lines.slice(0, 12) : [], look: code ? [] : lines.filter((l) => /pages late/.test(l)).map((l) => l.trim()), says: lines[0].replace(/^\S+\s+\S+: /, "") };
 }
 
+/* Runs in the page. A lost cell is found from the table's shape: what a row's cells, with their colspans and the rowspans
+   above, add up to. A lone cell of words may stand short (a heading or a remark); a lone sum lower down, or two cells and more, may not:
+   something in that row stands under the wrong heading. */
+const inTables = (reviewed) => [...document.querySelectorAll("main table")].filter((t) => t.rows.length > 1 && !t.closest(".lx-pop, [hidden]")).map((t) => {
+  const rows = [...t.rows], down = [], starts = [], clean = (e) => e.textContent.replace(/\s+/g, " ").trim(), short = [], cut = [];
+  const widths = rows.map((r, y) => {
+    let x = 0;
+    for (const c of r.cells) {
+      while (down[x] > y) x++;
+      if (r.getClientRects().length === 1) (starts[x] ||= []).push(c.getBoundingClientRect().left - r.getBoundingClientRect().left);
+      for (let n = 0; n < c.colSpan; n++, x++) down[x] = y + (c.rowSpan || rows.length);
+    }
+    while (down[x] > y) x++;
+    return x;
+  }), wide = Math.max(...widths);
+  const sum = /^[£$]?\s*\d[\d,.½¼¾]*$/;
+  rows.forEach((r, y) => { if (widths[y] < wide && r.cells.length && (r.cells.length > 1 || (y && sum.test(clean(r))))) short.push(`row ${y + 1} fills ${widths[y]} of ${wide} columns: ${[...r.cells].map(clean).join(" | ").slice(0, 60)}`); });
+  const page = t.parentElement.clientWidth, real = getComputedStyle(rows[0]).display === "table-row";
+  let wrapped = false;
+  for (const r of rows) {
+    const box = r.getBoundingClientRect();
+    if (!box.width || r.getClientRects().length > 1) continue;   // a row that runs over the page has no one edge to measure
+    for (const c of r.cells) {
+      const b = c.getBoundingClientRect();
+      if (c.scrollWidth > c.clientWidth + 2 || b.right > box.left + page + 2) cut.push(clean(c).slice(0, 40));
+      if (!real && b.top >= r.cells[0].getBoundingClientRect().bottom - 1 && c !== r.cells[0] && b.height) wrapped = true;
+    }
+  }
+  const crooked = starts.some((s) => s && Math.max(...s) - Math.min(...s) > 4);
+  return { id: t.id, short: reviewed.includes(t.id) ? [] : short, cut, real, crooked: crooked || wrapped };
+});
+
+async function tables() {
+  const files = [...new Set([...chapters, ...readdirSync(dir).filter((f) => f.endsWith(".html"))])].filter((f) => readFileSync(join(dir, f), "utf8").includes("<table"));
+  if (!files.length) return null;
+  /* Tables a person has read and found right as they are: { slug: { table id: why } }. */
+  const reviewed = Object.keys(JSON.parse(readFileSync(join(BOOKS, "../tools/enhance/tables-read.json"), "utf8"))[slug] || {});
+  const bad = [], waits = [];
+  let count = 0;
+  await pool(files, async (file) => {
+    const { page, close } = await open("boox", file);
+    await settled(page);
+    for (const t of await page.evaluate(inTables, reviewed)) {
+      const at = `${file} ${t.id ? `#${t.id}` : "(a table with no id)"}`;
+      count++;
+      if (t.short.length) bad.push(`${at}: ${t.short[0]}${t.short.length > 1 ? ` (and ${t.short.length - 1} more rows)` : ""}`);
+      if (t.real && t.cut.length) bad.push(`${at}: does not fit its place: ${t.cut[0]}`);
+      if (t.real && t.crooked) bad.push(`${at}: its columns don't line up`);
+      if (!t.real && (t.cut.length || t.crooked)) waits.push(at);
+    }
+    await close();
+  });
+  if (!count) return null;
+  /* Until the reader lays tables out as real tables, every row spaces its own cells, and no book can fix that. From that
+     day on (each row a table-row) crooked and squeezed columns fail here with no change to this file. */
+  return { bad, look: waits.length ? [`${waits.length} of them have squeezed columns or columns that don't line up: that waits for the reader's own table layout, not for the book`] : [], says: `${count} tables on a Boox-size screen` };
+}
+
 async function map() {
   const d = layer("places");
   if (!d) return null;
@@ -211,8 +271,8 @@ const VOICES = () => { const d = layer("audio"); return d ? [["", d], ...(d.voic
 async function voice() {
   const d = layer("audio");
   if (!d) return null;
-  const bad = [], fits = Object.keys(d.chapters).map((f) => [f, timesOf(d, f)]).filter(([, t]) => t.items.length > 4).sort((a, b) => Math.abs(a[1].items.length - 25) - Math.abs(b[1].items.length - 25));
-  if (!fits.length) return { bad: ["no chapter has times for more than four paragraphs"], look: [], says: "" };
+  const bad = [], fits = Object.keys(d.chapters).map((f) => [f, timesOf(d, f)]).filter(([, t]) => t.items.length > 2).sort((a, b) => Math.abs(a[1].items.length - 25) - Math.abs(b[1].items.length - 25));
+  if (!fits.length) return { bad: ["no chapter has times for its paragraphs"], look: [], says: "" };
   const [file, times] = fits[0];
   /* The site plays 40 minutes of silence for every recording. A chapter that starts later in its file starts at 0 here. */
   const squeeze = Math.min(1, 2300 / times.end), chapter = { ...d.chapters[file], src: "/recording.mp3", segments: [{ src: "/recording.mp3", from: 0, to: times.end * squeeze }] };
@@ -220,7 +280,7 @@ async function voice() {
     await page.route("**/layers/audio.json", (r) => r.fulfill({ json: { ...d, chapters: { ...d.chapters, [file]: chapter } } }));
     await page.route(`**/${chapter.file}`, (r) => r.fulfill({ json: { ...times, items: times.items.map((i) => ({ ...i, t: i.t * squeeze })), end: times.end * squeeze } }));
   };
-  const steps = Math.min(12, times.items.length - 2);
+  const steps = Math.min(12, times.items.length > 4 ? times.items.length - 2 : times.items.length - 1);   // a canto can be one long paragraph
   await pool(["phone", "laptop"], async (size) => {
     const { page, errors, close } = await open(size, file, {}, quiet);
     try {
@@ -236,7 +296,7 @@ async function voice() {
       for (let i = 0; i < steps; i++) await page.locator('.lx-player [data-p="1"]').click();
       await page.waitForTimeout(1200);
       const at = await now(), n = times.items.findIndex((i) => i.at === at), here = await page.evaluate(look);
-      if (n < from + steps - 2) bad.push(`${size}: ${steps} paragraphs on, it reads ${at || "nothing"}`);
+      if (n < from + steps - Math.min(2, steps - 1)) bad.push(`${size}: ${steps} paragraphs on, it reads ${at || "nothing"}`);
       else if (!here.seen.includes(at) && !/-h/.test(at)) bad.push(`${size}: it reads ${at}, which is not on screen`);
       if (errors.length) bad.push(`${size}: script error: ${errors[0]}`);
     } catch (e) { bad.push(`${size}: ${e.message.split("\n")[0]}`); } finally { await close(); }
@@ -335,12 +395,15 @@ async function pages() {
       if (errors.length) bad.push(`${file}: script error: ${errors[0]}`);
     } catch (e) { bad.push(`${file}: ${e.message.split("\n")[0]}`); } finally { await close(); }
   });
+  /* The Rights Page names every extra notes layer made by AI. */
+  const said = existsSync(join(dir, "rights.html")) ? readFileSync(join(dir, "rights.html"), "utf8").replace(/&amp;/g, "&") : "";
+  for (const l of book.layers || []) if (l.ai && ["analysis", "comparison", "money"].includes(l.id) && said && !said.includes(l.title)) bad.push(`rights.html doesn't name the layer "${l.title}", made with AI`);
   return { bad, look: [], says: `${list.length} pages` };
 }
 
 /* ---------- running them ---------- */
 
-const PARTS = { taps, glossary, pictures, map, positions, voice, timings, listen, translation, sounds, pages };
+const PARTS = { taps, glossary, pictures, tables, map, positions, voice, timings, listen, translation, sounds, pages };
 const unknown = only.filter((p) => !PARTS[p]);
 if (unknown.length) { console.error(`no such part: ${unknown.join(", ")}. There are: ${Object.keys(PARTS).join(", ")}`); process.exit(2); }
 const started = Date.now(), end = { ok: 0, bad: 0, not: 0 };

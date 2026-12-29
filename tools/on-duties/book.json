@@ -1,10 +1,27 @@
 {
  "layers": [
   {
+   "id": "plates",
+   "file": "layers/plates.json",
+   "title": "Pictures",
+   "about": "14 pictures: Cicero, and the heroes, tyrants, and friends he uses as examples, each beside its story.",
+   "ai": false,
+   "on": true
+  },
+  {
    "id": "notes",
    "file": "layers/notes.json",
    "title": "Notes",
    "about": "Roman offices, Stoic and Greek thinkers, and the people and events of the Late Republic, explained in a line or two.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "analysis",
+   "file": "layers/analysis.json",
+   "title": "Analysis",
+   "kind": "notes",
+   "about": "How Cicero argues: the test cases, the old lines of poetry, the flashes of anger at Caesar, and the letter to his son underneath. Tap the underlined words.",
    "ai": true,
    "on": false
   },
@@ -17,6 +34,14 @@
    "on": false
   },
   {
+   "id": "places",
+   "file": "layers/places.json",
+   "title": "Story map",
+   "about": "The cities and battlefields of Cicero’s examples; the map follows as you read.",
+   "ai": true,
+   "on": true
+  },
+  {
    "id": "glossary",
    "kind": "wiki",
    "file": "layers/glossary.json",
@@ -24,6 +49,24 @@
    "about": "Roman offices, Stoic terms, and the key words of Cicero’s argument, such as expediency, propriety, and mean duty; tap an underlined word to see its meaning.",
    "ai": true,
    "on": false
+  },
+  {
+   "id": "original",
+   "file": "layers/original.json",
+   "title": "Cicero’s Latin",
+   "badge": "Latin",
+   "lang": "la",
+   "kind": "translation",
+   "about": "Cicero’s own Latin, section by section, beside the English made from it.",
+   "ai": false,
+   "on": false
+  },
+  {
+   "id": "audio",
+   "file": "layers/audio.json",
+   "title": "Read to me",
+   "about": "Geoffrey Edwards’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+   "kind": "audio"
   }
  ],
  "extras": [
@@ -36,15 +79,16 @@
    "title": "Timeline"
   },
   {
+   "file": "places.html",
+   "title": "Places"
+  },
+  {
    "file": "glossary.html",
    "title": "Glossary"
+  },
+  {
+   "file": "illustrations.html",
+   "title": "Pictures"
   }
- ],
- "_about": [
-  "This is a Liber book: plain web pages you can read in any browser, keep forever, and share freely. No app, no account, no DRM.",
-  "<strong>Text.</strong> Marcus Tullius Cicero, <cite>On Duties (De Officiis)</cite>, first published 1913, translated by Walter Miller. Text from <a href=\"https://www.gutenberg.org/ebooks/47001\">Project Gutenberg</a>. Only the public-domain text was used: the transcribers’ header, licence and added matter are left out. Walter Miller’s English translation from the Loeb Classical Library edition of 1913, with his introduction, his marginal summaries (shown as glosses beside the text) and his explanatory notes, which are collected in a last chapter, Notes, keyed by the bracketed letters in the text. The Loeb edition prints Cicero’s Latin on the facing pages; this edition gives the English only, so the Latin text, its textual notes, the bibliography and the index are left out. The numbers at the start of paragraphs are the standard section numbers.",
-  "<strong>Layers.</strong> Everything extra sits on top of the text in separate files and never changes it. Turn layers on and off with the settings button. The notes, who’s who and timeline were written by Claude, an AI, and are labelled as such (CC BY 4.0).",
-  "<strong>Rights.</strong> The text is in the public domain. The cover, layout and styling of this edition are by the Liber contributors, licensed <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
-  "<strong>Share.</strong> Every paragraph has a permanent address. Tap <strong>Share</strong> while reading, or select a few words, to send a link that opens the book at that exact line, or a picture of the quote. Learn more at <a href=\"https://liberfree.org\">liberfree.org</a>."
  ]
 }

@@ -14,7 +14,7 @@
   ],
   "language": "en-GB",
   "published": "1917",
-  "edition": "2026-12-13",
+  "edition": "2026-12-28",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/seneca/moral-letters-to-lucilius/richard-m-gummere",
   "cover": "images/cover.jpg",
@@ -801,10 +801,27 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "22 pictures: the people Seneca names, the Bay of Naples he travels, and the scenes he sets, each beside its line.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Stoic and Epicurean ideas, Roman customs and money, and the people and places the letters mention, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "analysis",
+      "file": "layers/analysis.json",
+      "title": "Analysis",
+      "kind": "notes",
+      "about": "How the letters work: the voice, the jokes against himself, the turns from a small scene to a large idea, and the lines made to be remembered. Tap the underlined words.",
       "ai": true,
       "on": false
     },
@@ -831,6 +848,17 @@
       "title": "Glossary",
       "about": "Stoic ideas and Roman ranks, money, and customs, explained where they first appear on a page.",
       "ai": true,
+      "on": false
+    },
+    {
+      "id": "original",
+      "file": "layers/original.json",
+      "title": "Seneca’s Latin",
+      "badge": "Latin",
+      "lang": "la",
+      "kind": "translation",
+      "about": "Seneca’s own Latin, letter by letter, beside the English made from it.",
+      "ai": false,
       "on": false
     },
     {
@@ -861,6 +889,10 @@
     {
       "file": "media-text.html",
       "title": "Text"
+    },
+    {
+      "file": "media-pictures.html",
+      "title": "Pictures"
     },
     {
       "file": "media-audio.html",
@@ -895,6 +927,10 @@
       "title": "Glossary"
     },
     {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -907,5 +943,6 @@
       "title": "Bookstream"
     }
   ],
-  "fiction": false
+  "fiction": false,
+  "layout": "facing"
 }

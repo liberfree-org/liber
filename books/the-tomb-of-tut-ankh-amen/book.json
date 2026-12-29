@@ -114,10 +114,26 @@
   "coverAuthor": "Carter & Mace",
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "The eighty photographs of the 1923 edition, each shown beside the passage it pictures. The picture button lights up when a page has one.",
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "The people, the objects, and what has been learned since 1923, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "analysis",
+      "file": "layers/analysis.json",
+      "title": "Analysis",
+      "kind": "notes",
+      "about": "How Carter builds the most famous discovery in archaeology into a story: the dates, the doubts, the pauses, and the dry jokes. Tap the underlined words.",
       "ai": true,
       "on": false
     },
@@ -135,13 +151,6 @@
       "title": "The Valley of the Kings and beyond",
       "about": "The tomb, the Valley, ancient Thebes, and the journeys down the Nile to Cairo. The map button lights up when the story moves or names a place.",
       "ai": true,
-      "on": true
-    },
-    {
-      "id": "plates",
-      "file": "layers/plates.json",
-      "title": "Pictures",
-      "about": "The eighty photographs of the 1923 edition, each shown beside the passage it pictures. The picture button lights up when a page has one.",
       "on": true
     },
     {

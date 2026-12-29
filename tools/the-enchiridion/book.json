@@ -1,10 +1,27 @@
 {
  "layers": [
   {
+   "id": "plates",
+   "file": "layers/plates.json",
+   "title": "Pictures",
+   "about": "Fifteen ancient objects, paintings, and prints of the people and comparisons in the book, each beside the line it shows.",
+   "ai": false,
+   "on": true
+  },
+  {
    "id": "notes",
    "file": "layers/notes.json",
    "title": "Notes",
-   "about": "The people, customs, and arguments behind the handbook, and what the untranslated Latin says.",
+   "about": "Short notes on the people, customs, and arguments behind the handbook and the fragments.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "analysis",
+   "file": "layers/analysis.json",
+   "title": "Analysis",
+   "kind": "notes",
+   "about": "How Epictetus builds his advice: the turns, the pictures, the jokes, and the ideas that come back. Tap the underlined words.",
    "ai": true,
    "on": false
   },
@@ -28,10 +45,30 @@
    "id": "glossary",
    "file": "layers/glossary.json",
    "title": "Glossary",
-   "about": "Stoic terms and ancient words (appearance, externals, ruling faculty), explained where they first appear on a page.",
+   "about": "Words of Stoic ethics and ancient life, in the sense this translation gives them.",
    "ai": true,
    "on": false,
    "kind": "wiki"
+  },
+  {
+   "id": "comparison",
+   "file": "layers/comparison.json",
+   "title": "Another translation",
+   "kind": "notes",
+   "about": "Ten famous lines as Thomas Wentworth Higginson put them, beside George Long’s version here.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "original",
+   "file": "layers/original.json",
+   "title": "The Greek",
+   "badge": "Greek",
+   "lang": "grc",
+   "kind": "translation",
+   "about": "The handbook in the Greek that Arrian wrote down, beside the English. The fragments have no Greek here.",
+   "ai": false,
+   "on": false
   }
  ],
  "extras": [
@@ -50,13 +87,10 @@
   {
    "file": "glossary.html",
    "title": "Glossary"
+  },
+  {
+   "file": "illustrations.html",
+   "title": "Pictures"
   }
- ],
- "_about": [
-  "This is a Liber book: plain web pages you can read in any browser, keep forever, and share freely. No app, no account, no DRM.",
-  "<strong>Text.</strong> Epictetus, <cite>The Enchiridion and Fragments</cite>, first published 1877, translated by George Long. The transcription comes from <a href=\"https://standardebooks.org/ebooks/epictetus/short-works/george-long\">Standard Ebooks</a>, who dedicate their work to the public domain (CC0). Only the text and metadata were used.",
-  "<strong>Layers.</strong> Everything extra sits on top of the text in separate files and never changes it. Turn layers on and off with the settings button. The notes, who’s who, timeline and story map were written by Claude, an AI, and are labelled as such (CC BY 4.0). The story map draws OpenStreetMap data (© OpenStreetMap contributors, ODbL) via Protomaps, over a Natural Earth coastline (public domain).",
-  "<strong>Rights.</strong> The text is in the public domain. The cover, layout and styling of this edition are by the Liber contributors, licensed <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
-  "<strong>Share.</strong> Every paragraph has a permanent address. Tap <strong>Share</strong> while reading, or select a few words, to send a link that opens the book at that exact line, or a picture of the quote. Learn more at <a href=\"https://liberfree.org\">liberfree.org</a>."
  ]
 }

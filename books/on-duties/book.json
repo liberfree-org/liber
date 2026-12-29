@@ -14,7 +14,7 @@
   ],
   "language": "en-GB",
   "published": "1913",
-  "edition": "2026-12-13",
+  "edition": "2026-12-28",
   "rights": "public-domain",
   "source": "https://www.gutenberg.org/ebooks/47001",
   "cover": "images/cover.jpg",
@@ -49,10 +49,27 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "14 pictures: Cicero, and the heroes, tyrants, and friends he uses as examples, each beside its story.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Roman offices, Stoic and Greek thinkers, and the people and events of the Late Republic, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "analysis",
+      "file": "layers/analysis.json",
+      "title": "Analysis",
+      "kind": "notes",
+      "about": "How Cicero argues: the test cases, the old lines of poetry, the flashes of anger at Caesar, and the letter to his son underneath. Tap the underlined words.",
       "ai": true,
       "on": false
     },
@@ -65,12 +82,31 @@
       "on": false
     },
     {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "The cities and battlefields of Cicero’s examples; the map follows as you read.",
+      "ai": true,
+      "on": true
+    },
+    {
       "id": "glossary",
       "kind": "wiki",
       "file": "layers/glossary.json",
       "title": "Glossary",
       "about": "Roman offices, Stoic terms, and the key words of Cicero’s argument, such as expediency, propriety, and mean duty; tap an underlined word to see its meaning.",
       "ai": true,
+      "on": false
+    },
+    {
+      "id": "original",
+      "file": "layers/original.json",
+      "title": "Cicero’s Latin",
+      "badge": "Latin",
+      "lang": "la",
+      "kind": "translation",
+      "about": "Cicero’s own Latin, section by section, beside the English made from it.",
+      "ai": false,
       "on": false
     },
     {
@@ -103,8 +139,16 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
     },
     {
       "file": "media-bookmarks.html",
@@ -123,8 +167,16 @@
       "title": "Timeline"
     },
     {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
       "file": "glossary.html",
       "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -139,5 +191,6 @@
       "title": "Bookstream"
     }
   ],
-  "fiction": false
+  "fiction": false,
+  "layout": "facing"
 }
