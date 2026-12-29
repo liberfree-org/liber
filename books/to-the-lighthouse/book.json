@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1927",
-  "edition": "2026-12-27",
+  "edition": "2026-12-28",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/virginia-woolf/to-the-lighthouse",
   "cover": "images/cover.jpg",
@@ -252,10 +252,27 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "10 paintings of sea, garden, lamplight, and an empty room.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "The poems, painters, philosophers, and household details behind the Ramsays’ talk.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "analysis",
+      "file": "layers/analysis.json",
+      "title": "Analysis",
+      "kind": "notes",
+      "about": "How Woolf does it: whose mind we’re in, what goes into brackets, and the shapes that come back ten years later. Tap the underlined words.",
       "ai": true,
       "on": false
     },
@@ -266,6 +283,14 @@
       "about": "Tap a name to see who they are.",
       "ai": true,
       "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "Everything happens on one island. The map button lights up when somebody’s mind goes elsewhere.",
+      "ai": true,
+      "on": true
     },
     {
       "id": "glossary",
@@ -306,8 +331,16 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
     },
     {
       "file": "media-bookmarks.html",
@@ -326,8 +359,16 @@
       "title": "Timeline"
     },
     {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
       "file": "glossary.html",
       "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -341,5 +382,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

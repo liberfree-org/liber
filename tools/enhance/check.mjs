@@ -211,8 +211,8 @@ const VOICES = () => { const d = layer("audio"); return d ? [["", d], ...(d.voic
 async function voice() {
   const d = layer("audio");
   if (!d) return null;
-  const bad = [], fits = Object.keys(d.chapters).map((f) => [f, timesOf(d, f)]).filter(([, t]) => t.items.length > 4).sort((a, b) => Math.abs(a[1].items.length - 25) - Math.abs(b[1].items.length - 25));
-  if (!fits.length) return { bad: ["no chapter has times for more than four paragraphs"], look: [], says: "" };
+  const bad = [], fits = Object.keys(d.chapters).map((f) => [f, timesOf(d, f)]).filter(([, t]) => t.items.length > 2).sort((a, b) => Math.abs(a[1].items.length - 25) - Math.abs(b[1].items.length - 25));
+  if (!fits.length) return { bad: ["no chapter has times for its paragraphs"], look: [], says: "" };
   const [file, times] = fits[0];
   /* The site plays 40 minutes of silence for every recording. A chapter that starts later in its file starts at 0 here. */
   const squeeze = Math.min(1, 2300 / times.end), chapter = { ...d.chapters[file], src: "/recording.mp3", segments: [{ src: "/recording.mp3", from: 0, to: times.end * squeeze }] };
@@ -220,7 +220,7 @@ async function voice() {
     await page.route("**/layers/audio.json", (r) => r.fulfill({ json: { ...d, chapters: { ...d.chapters, [file]: chapter } } }));
     await page.route(`**/${chapter.file}`, (r) => r.fulfill({ json: { ...times, items: times.items.map((i) => ({ ...i, t: i.t * squeeze })), end: times.end * squeeze } }));
   };
-  const steps = Math.min(12, times.items.length - 2);
+  const steps = Math.min(12, times.items.length > 4 ? times.items.length - 2 : times.items.length - 1);   // a canto can be one long paragraph
   await pool(["phone", "laptop"], async (size) => {
     const { page, errors, close } = await open(size, file, {}, quiet);
     try {
@@ -236,7 +236,7 @@ async function voice() {
       for (let i = 0; i < steps; i++) await page.locator('.lx-player [data-p="1"]').click();
       await page.waitForTimeout(1200);
       const at = await now(), n = times.items.findIndex((i) => i.at === at), here = await page.evaluate(look);
-      if (n < from + steps - 2) bad.push(`${size}: ${steps} paragraphs on, it reads ${at || "nothing"}`);
+      if (n < from + steps - Math.min(2, steps - 1)) bad.push(`${size}: ${steps} paragraphs on, it reads ${at || "nothing"}`);
       else if (!here.seen.includes(at) && !/-h/.test(at)) bad.push(`${size}: it reads ${at}, which is not on screen`);
       if (errors.length) bad.push(`${size}: script error: ${errors[0]}`);
     } catch (e) { bad.push(`${size}: ${e.message.split("\n")[0]}`); } finally { await close(); }
@@ -335,6 +335,9 @@ async function pages() {
       if (errors.length) bad.push(`${file}: script error: ${errors[0]}`);
     } catch (e) { bad.push(`${file}: ${e.message.split("\n")[0]}`); } finally { await close(); }
   });
+  /* The Rights Page names every extra notes layer made by AI. */
+  const said = existsSync(join(dir, "rights.html")) ? readFileSync(join(dir, "rights.html"), "utf8").replace(/&amp;/g, "&") : "";
+  for (const l of book.layers || []) if (l.ai && ["analysis", "comparison", "money"].includes(l.id) && said && !said.includes(l.title)) bad.push(`rights.html doesn't name the layer "${l.title}", made with AI`);
   return { bad, look: [], says: `${list.length} pages` };
 }
 
