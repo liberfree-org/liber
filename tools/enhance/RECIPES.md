@@ -1,10 +1,11 @@
 # Fully enhanced books
 
-Two commands decide whether a book has everything it can have, and whether it all works for a reader:
+Three commands decide whether a book has everything it can have, and whether it all works for a reader:
 
 ```
 node tools/enhance/plan.mjs <slug>                 # have, skip (with a reason), or TODO, for 20 enhancements
 node tools/enhance/check.mjs <slug> [part…]        # opens the book and tries each one
+node tools/enhance/live.mjs <slug>                 # after the release: the story map has land on the live page
 ```
 
 The build itself uses the queue's tools. This file says what each enhancement needs and what went wrong before.
@@ -22,7 +23,6 @@ The queue's own rules stay where they are: [RUNBOOK.md](../queue/RUNBOOK.md) (or
   arrangement can carry its own rights.
 - **Phrases.** A phrase has to sit in one paragraph, once, inside one run of text: a line of verse, italics, or a
   dash (which has hidden characters beside it) breaks it. The builders name each phrase they can't find.
-- **Never put a note on a chapter's title.** Tapping the title opens the chapter list, so the note can't be read.
 - **A reason is a sentence about this book.** `enhance.json` says `{"skip": {"map": "all of it happens in one house"}}`.
   "No time" is not a reason. Something worth doing later is: say what is missing.
 
@@ -63,6 +63,17 @@ The queue's own rules stay where they are: [RUNBOOK.md](../queue/RUNBOOK.md) (or
 - `scenes` draws a line from place to place. Put places that are only talked about in `mentions`.
 - The Places page fits every place on one map: one far-off place shrinks the rest to a dot, so leave it out.
 - The check's `positions` part compares each place with Wikidata. Its "look" lines need a person: two places can share a name.
+
+- Tiles of the book's own (`/tiles/homer-vector.pmtiles`) need a map style of their own, named in `basemap.style`. Publishing puts
+  the shared `map/basemap.json` in every book, and that style draws nothing from other tiles: 20 ancient books showed bare sea.
+  Only the live page shows it, so run `live.mjs` after every release.
+
+### Tables
+- A blank cell counts: without it a total slides under the wrong heading. The `tables` part names the row. Put back an empty `<td></td>`
+  or a `colspan`, from the source page (`tools/bulk/tables.py restore`), never a word.
+- When a short row is right as printed, read the table on the page, then list it in `tables-read.json` with the reason.
+- Squeezed or crooked columns are a "look" until the reader lays tables out as real tables (Liber's, due 12 January 2027).
+  From then on they fail with no change to the check.
 
 ### Recording
 - Same translator as our text? Check that first: a different translation matches under 60%.
@@ -119,11 +130,12 @@ Each step wipes something the next one adds, so keep to it.
    Run one browser check at a time: two together time out and look like faults.
 6. `node tools/release-check/check.mjs <slug>`, the tests every book has to pass, and the
    [liber-book-review](../../skills/liber-book-review/SKILL.md) skill.
+7. After the merge: `node tools/release-check/live.mjs <slug>`, then `node tools/enhance/live.mjs <slug>`.
 
 ## What check.mjs tries
 
 `taps` every note, name, and word opens and says the right thing. `glossary` meanings. `pictures` face their passage. `map` follows the
-story. `positions` of places. `voice` plays and turns the page. `timings` could be spoken by a person. `listen` hears the page's words in the
+story. `tables` keep every cell, on a Boox-size screen. `positions` of places. `voice` plays and turns the page. `timings` could be spoken by a person. `listen` hears the page's words in the
 recording. `translation` shows and goes away again. `sounds` and films play. `pages` have something on them.
 
 FAIL means a reader would notice. "look" is a question for whoever runs it. It exits 0 when all works, 1 when something is
