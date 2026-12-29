@@ -31,7 +31,16 @@
   <p>The Liber plugin teaches Claude to turn an EPUB into a Liber book: chapters as plain HTML, a stable ID on every paragraph so readers can link to any line, and one <code>.liber</code> file that opens anywhere. It also reads Word (.docx) and Markdown manuscripts.</p>
   <p>It runs the same code as <a href="../write/">Liber Studio</a>, on your computer. Nothing is uploaded. Claude adds what a converter can’t: it suggests which store pages to leave out, fills in missing details, describes pictures that have no description, and fixes what the checker finds.</p>
   <a class="btn primary" href="liber.plugin" download>Download liber.plugin</a>
-  <p class="small">Free and open source (MIT). Version 0.2.0. <a href="https://github.com/liberfree-org/liber/tree/main/plugins/liber">See the code on GitHub</a>.</p>
+  <p class="small">Free and open source (MIT). Version 0.3.0. <a href="https://github.com/liberfree-org/liber/tree/main/plugins/liber">See the code on GitHub</a>.</p>
+
+  <h2 id="enhanced">New: enhanced editions</h2>
+  <p>The plugin now has a second skill, <strong>enhanced-book</strong>. It adds what suits your book: notes, a who’s who, a timeline, a glossary, a map that follows the story, pictures beside the passage they show, and translations. Your text is never changed, everything Claude writes is labeled as AI, and each extra is tried before you get the book.</p>
+  <p>Then you choose where it goes:</p>
+  <ul>
+    <li><strong>Bookstream:</strong> with your own free <a href="https://bookstream.global/account/">Bookstream account</a>. Claude prepares the submission, and you approve it before it is sent. Bookstream reviews every book.</li>
+    <li><strong>Files, anywhere:</strong> a folder, a cloud drive, your own website, or another bookstore. You can have a <code>.liber</code>, a website, a copy that opens with a double-click, and an EPUB.</li>
+  </ul>
+  <p>Say <em>“Make an enhanced edition of this book.”</em></p>
 
   <h2 id="what">What it does</h2>
   <ul>
@@ -48,11 +57,12 @@
     <tbody>
       <tr><td>Claude desktop app (Cowork)</td><td>Yes, tested</td><td><a href="#cowork">Upload the plugin file</a> or <a href="#cowork-github">add it from GitHub</a></td></tr>
       <tr><td>Claude Code (terminal, desktop or web)</td><td>Yes, tested</td><td><a href="#code">Two commands</a></td></tr>
+      <tr><td>Claude on the web (claude.ai)</td><td>Should work, not yet tested there</td><td><a href="#web">Upload the skill</a></td></tr>
       <tr><td>Other assistants that read Agent Skills (Cursor, GitHub Copilot, Gemini CLI, Codex)</td><td>Should work, not yet tested</td><td><a href="#other">Copy the skill folder</a></td></tr>
       <tr><td>No AI at all</td><td>Yes</td><td>Use <a href="../write/">Liber Studio</a> in your browser: same converter, no install</td></tr>
     </tbody>
   </table>
-  <p class="small">The plugin runs a small Node program on your computer, so the tool needs to be able to run commands. Claude on the web (claude.ai chats) is not supported yet.</p>
+  <p class="small">The plugin runs a small Node program on your computer, so the tool needs to be able to run commands.</p>
 
   <h2 id="cowork">Install in the Claude desktop app: upload the file</h2>
   <ol>
@@ -69,6 +79,15 @@
     <li>Find <strong>liber</strong> in the list and choose <strong>Install</strong>.</li>
   </ol>
   <p class="small">Menu names can differ a little between app versions. Anthropic’s help: <a href="https://support.claude.com/en/articles/13837440">Use plugins in Claude</a> and <a href="https://claude.com/docs/cowork/guide/plugins">Cowork plugins guide</a>.</p>
+
+  <h2 id="web">Install in Claude on the web</h2>
+  <ol>
+    <li>Download <a href="enhanced-book.zip" download>enhanced-book.zip</a>. Leave it zipped.</li>
+    <li>In <a href="https://claude.ai/">Claude</a>, open <strong>Settings</strong>, then <strong>Capabilities</strong>, and turn on code execution.</li>
+    <li>Open <strong>Customize</strong>, then <strong>Skills</strong>, choose <strong>+</strong>, <strong>Create skill</strong>, <strong>Upload a skill</strong>, and pick the file.</li>
+    <li>Start a chat, attach your book, and say <em>“Make an enhanced edition of this book.”</em></li>
+  </ol>
+  <p class="small">Every Claude plan can add skills, though a long book can use up a free plan’s limit. Anthropic’s help: <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Use skills in Claude</a>.</p>
 
   <h2 id="code">Install in Claude Code</h2>
   <pre>/plugin marketplace add liberfree-org/plugins
