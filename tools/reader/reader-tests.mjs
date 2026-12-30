@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Reads six books in a real browser, on a phone, a tablet and a laptop, and checks that the reader still works:
 // page turns, saved place, share links, layers, settings, search and reading offline, plus what each book is here
-// for (notes on a chapter's title, lines of poetry, the story map, read to me and a choice of narrator, facing pages, page color, tap-to-play sounds, pictures beside
+// for (notes on a chapter's title, lines of poetry, the story map, read to me and a choice of narrator, page turns that follow the voice, facing pages, page color, tap-to-play sounds, pictures beside
 // their passage, a translation beside the text, what a store keeps for its members).
 //   node tools/reader/reader-tests.mjs                     every check, with books/read/liber.js
 //   node tools/reader/reader-tests.mjs search phone        only the checks whose name has all of these words
@@ -260,7 +260,7 @@ async function backupCoast(t) {
     await page.locator('.lx-fp [data-fp="map"]').click();
     await page.waitForSelector(".lx-fp .lx-pin", { timeout: 20000 });
     let land = false;
-    for (let n = 0; n < 12 && !(land && wanted); n++) {   /* 3 seconds: the coastline is a 1 MB file */
+    for (let n = 0; n < (wanted ? 60 : 12) && !(land && wanted); n++) {   /* the coastline is a 1 MB file, slow to draw on a busy computer: up to 15 seconds for it to come, 3 to see that it does not stay */
       await page.waitForTimeout(250);
       const shot = (await page.locator(".lx-fp .lx-map").first().screenshot()).toString("base64");
       land = await page.evaluate(async (src) => {
@@ -336,6 +336,47 @@ async function readToMe(t) {
   must(now.page > 1, "the page does not follow the voice");
   await press(t, t.page.locator(".lx-pclose"));
   must(!await t.page.locator(".lx-player, .lx-reading").count(), "it does not stop");
+}
+
+/** A paragraph that runs over two pages: the page turns when the voice gets to the words on the next one, not at half its time. */
+async function voiceTurns(t) {
+  const LONG = 20;   /* seconds given to every paragraph, so a share of its time is easy to jump to */
+  const layer = JSON.parse(readFileSync(join(BOOKS, t.book.slug, "layers/audio.json"), "utf8")), here = layer.chapters[file(t.book)];
+  const times = JSON.parse(readFileSync(join(BOOKS, t.book.slug, here.file), "utf8")), end = times.items.length * LONG;
+  layer.chapters = { [file(t.book)]: { file: here.file, segments: [{ src: "/recording.mp3", from: 0, to: end }] } };
+  await t.page.route("**/layers/audio.json", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify(layer) }));
+  await t.page.route("**/" + here.file, (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify({ items: times.items.map((x, i) => ({ ...x, t: i * LONG })), end }) }));
+  await t.page.addInitScript(() => { const A = window.Audio; window.Audio = function (...a) { return (window.tape = new A(...a)); }; });
+  await open(t, file(t.book));
+  await t.page.waitForTimeout(500);
+  await press(t, t.page.locator(".lx-listen"));
+  await t.page.waitForSelector('.lx-pp[aria-label="Pause"]', { timeout: 10000 }).catch(() => { throw new Error("the recording does not play"); });
+  await press(t, t.page.locator(".lx-player .lx-pp"));
+  /* Where each paragraph's letters move to another page, as a share of its text; the lopsided ones tell most. */
+  const splits = await t.page.evaluate((ids) => ids.map((id, i) => {
+    const p = document.getElementById(id), wide = document.querySelector("main").clientWidth, left = document.querySelector("main .chapter, main .flow").getBoundingClientRect().left;
+    const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), r = document.createRange(), on = [];
+    for (let n; (n = walk.nextNode());) for (let k = 0; k < n.length; k++) {
+      r.setStart(n, k); r.setEnd(n, k + 1);
+      const b = r.getClientRects()[0];
+      on.push(b && b.width ? Math.floor((b.left - left + 2) / wide) : on[on.length - 1]);
+    }
+    const cut = on.findIndex((x) => x !== on[0] && x != null);
+    return { id, i, cut: cut < 0 ? 0 : cut / on.length };
+  }).filter((x) => x.cut > 0.06 && x.cut < 0.94 && Math.abs(x.cut - 0.5) > 0.1).slice(0, 4), times.items.map((x) => x.at));
+  must(splits.length, "no paragraph runs unevenly over two pages, so this checks nothing");
+  const pageAt = async (s, share) => {
+    await t.page.evaluate((at) => { window.tape.currentTime = at; }, (s.i + share) * LONG - 0.15);
+    await t.page.waitForTimeout(700);
+    const now = await t.page.evaluate(look);
+    must(now.seen.includes(s.id), `it reads ${s.id}, which is not on screen`);
+    return now.page;
+  };
+  for (const s of splits) {
+    const first = await pageAt(s, 0.01), before = await pageAt(s, s.cut - 0.04), after = await pageAt(s, s.cut + 0.04), where = `${s.id} goes over the page ${Math.round(s.cut * 100)}% of the way through`;
+    must(before === first, `${where}, but the page turns before that`);
+    must(after > first, `${where}, but the page has not turned`);
+  }
 }
 
 /** A book with two human readers: the pick in Settings plays from the same paragraph and is kept for the book. */
@@ -602,7 +643,7 @@ async function membersOnly(t) {
 const CHECKS = [
   ["page turns", ALL, pageTurns], ["saved place", ALL, savedPlace], ["share link", ALL, shareLink], ["layers", ALL, layers], ["title notes", [TITLED], titleNotes],
   ["settings", ALL, settingsKept], ["search", ALL, search], ["offline", [PLAIN], readOffline],
-  ["lines", [POEMS], lines], ["story map", [MAPPED], storyMap], ["own map style", [MAPPED], ownMapStyle], ["backup coast", [MAPPED], backupCoast], ["read to me", [HEARD], readToMe], ["narrators", [HEARD], narrators], ["facing pages", [FACING], facing],
+  ["lines", [POEMS], lines], ["story map", [MAPPED], storyMap], ["own map style", [MAPPED], ownMapStyle], ["backup coast", [MAPPED], backupCoast], ["read to me", [HEARD], readToMe], ["voice turns", [HEARD], voiceTurns], ["narrators", [HEARD], narrators], ["facing pages", [FACING], facing],
   ["page color", [COLORED], pageColor],
   ["sounds", [TUNED], sounds],
   ["beside", [EDITIONS], beside],
@@ -650,6 +691,7 @@ const BREAKS = [
   ["story map", "dockMap.sceneAt(here.at)", "null"],
   ["story map", 'if (facing) facingShow("map"); else openDock();', "openDock();"],
   ["read to me", "if (target !== page) { listen.turning", "if (false) { listen.turning"],
+  ["voice turns", "Math.floor(frac * total)", "Math.floor(0.5 * total)"],
   ["narrators", "useVoice(voiceFor(file));\n      if (goOn)", "if (goOn)"],
   ["facing pages", '"html.lx-facing body{padding-right:50%}', '"html.lx-facing body{padding-right:0}'],
   ["own picture", "return x.from === pg; })[0]", "return x.from <= pg; })[0]"],
