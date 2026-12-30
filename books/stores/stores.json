@@ -1,17 +1,16 @@
 {
   "about": "Stores that sell or give away Liber books, and how an author submits a book to each. Every listed store keeps the Liber promise: download, no DRM, opens anywhere. Read by the Liber plugin for Claude. To be listed, use https://liberfree.org/stores/. Order is alphabetical; no store is favoured.",
-  "updated": "2026-12-15",
+  "updated": "2026-12-30",
   "stores": [
     {
       "name": "Bookstream",
       "url": "https://bookstream.global/",
       "about": "A store and publisher of Liber books. It publishes and sells the books it takes on, and reviews every submission.",
       "submit": {
-        "how": "email",
-        "to": "cs@coworkers.global",
-        "subject": "Liber book submission: {title}",
+        "how": "account",
+        "url": "https://bookstream.global/submit/",
         "attach": "liber",
-        "note": "Interim address until Bookstream's own submission page is live."
+        "note": "Sign in with a free Bookstream account and upload the .liber file (up to 400 MB) with a cover note. That sends the book for review. It doesn't publish it or put it on sale."
       }
     }
   ]

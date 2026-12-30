@@ -26,8 +26,14 @@
   },
 
   "r2_buckets": [
-    { "binding": "BOOKS", "bucket_name": "bookstream-books" }
+    { "binding": "BOOKS", "bucket_name": "bookstream-books" },
+    // Books members send for review (worker/submit.js). Private: no public address, and no page serves it. Not on
+    // Previews, so uploads are off there. The bucket must exist before a deploy, or the deploy fails.
+    { "binding": "SUBMISSIONS", "bucket_name": "bookstream-submissions" }
   ],
+
+  // Daily at 09:20 UTC: delete the files of withdrawn books (worker/submit.js, cleanUp).
+  "triggers": { "crons": ["20 9 * * *"] },
 
   "vars": {
     "STORE_ENV": "production",

@@ -5,8 +5,8 @@ import { reword } from "./outside.mjs";
 // build when the first such book is on sale, with the date in outside.json. Until then the pages stay as they are.
 // Wording changes need Charlie's yes. Change UPDATED with them, and keep both pages true to what the store does:
 // a new thing we store, a new service that sees reader data or a new price belongs here in the same pull request.
-const UPDATED = "December 24, 2026"; // terms
-const PRIVACY_UPDATED = "December 28, 2026";
+const UPDATED = "December 30, 2026"; // terms
+const PRIVACY_UPDATED = "December 30, 2026";
 const MAIL = '<a href="mailto:cs@coworkers.global">cs@coworkers.global</a>';
 const ADDRESS = "548 Market Street PMB 72296, San Francisco, CA 94104";
 
@@ -54,6 +54,8 @@ const termsNow = `
 <p>Email ${MAIL} within 14 days of buying it. We'll fix it, or refund you.</p>
 <h2>Notes you write</h2>
 <p>Your notes and quotes are yours. They are private unless you make a share link, and you can turn the link off. Don't use notes, gift messages or share links to break the law or to harm anyone.</p>
+<h2>Books you send us</h2>
+<p>A Member can send us a book for review, if they have the right to publish it. The book stays yours. Sending it lets us store the file and open it to review it, and nothing more. We don't publish it or sell it unless you and we agree on terms first. We may say no. You can withdraw a book at any time until we accept it.</p>
 <h2>Fair use of the site</h2>
 <p>Don't try to break into the site, get around the US-only limit, or open accounts in bulk. If someone does, we may close their account. Anything they bought stays theirs.</p>
 <h2>What we promise, and what we don't</h2>
@@ -82,8 +84,10 @@ const privacyNow = `
 <li>the date you joined, your level, when your Sponsor time ends and how you got it, whether you used the coupon, and whether you came from a gift page</li>
 <li>your library lists (the books you want to read, are reading or have finished, with the date of the last change), and your notes, bookmarks and saved quotes</li>
 <li>the kind of device and browser you sign in with, such as "iPhone, Safari", and when you last used it</li>
+<li>any book you send us for review: the file, its title and author, your cover note, our answer, and the dates</li>
 </ul>
 <p>Your notes and quotes are private. If you make a share link for a book's notes, anyone with the link can read them until you turn it off. A signed-in Sponsor also has a cookie that opens the Sponsor books on that device. It lasts up to seven days at a time.</p>
+<p>A book you send us is private. We open it only to review it. If you withdraw it, we delete it, and its file is gone within two days.</p>
 <h2>If you give or open a gift</h2>
 <p>We keep the book, the dates, and any names and message the giver types. Everyone who has the gift link can see those, so please don't put anything private in them. If you're signed in when you give a gift as a Sponsor, we link it to your account. If you're signed in when you open one, we keep your email with it, so the book stays yours on every device. The giver's device also gets a cookie that remembers which gifts were made there. It lasts up to a year.</p>
 <h2>If you sync without an account, or write to us</h2>
@@ -91,8 +95,8 @@ const privacyNow = `
 <h2>Who helps us run Bookstream</h2>
 <p>Supabase (accounts and database), Resend (sign-in emails), Cloudflare (website, book files and visit counts), Stripe (cards), Strike (bitcoin) and Google Workspace (our email). They handle your data only to do that job. We share it with others only if the law requires it. Our database is in the United States.</p>
 <h2 id="your-data">Download or delete your data</h2>
-<p><strong>Download.</strong> On <a href="../account/">your account page</a>, under My data, tap <strong>Download my data</strong>. You get your library, notes, bookmarks, quotes, reading history and membership details. For a copy of your purchases, gifts and device list, email us.</p>
-<p><strong>Delete.</strong> On the same page, tap <strong>Delete my account</strong>. That deletes your sign-in, membership, library lists, notes, bookmarks, quotes and device list right away, and ends any Sponsor time. If you pay for a Sponsor plan by card, cancel it first. Download first if you want a copy. What is saved in your browser stays until you clear it there.</p>
+<p><strong>Download.</strong> On <a href="../account/">your account page</a>, under My data, tap <strong>Download my data</strong>. You get your library, notes, bookmarks, quotes, reading history and membership details. For a copy of your purchases, gifts, device list and the books you sent us, email us.</p>
+<p><strong>Delete.</strong> On the same page, tap <strong>Delete my account</strong>. That deletes your sign-in, membership, library lists, notes, bookmarks, quotes, device list and the books you sent us for review, and ends any Sponsor time. It happens right away, except that the files of those books can take up to two days. If you pay for a Sponsor plan by card, cancel it first. Download first if you want a copy. What is saved in your browser stays until you clear it there.</p>
 <p><strong>What stays.</strong> We keep purchase records, including payments for Sponsor plans, for as long as tax and accounting rules require. Gifts you gave keep working, so we keep the gift. A free gift from a Sponsor is no longer linked to the account. Feedback you sent stays too. To remove your feedback, the names and message from a gift, or your email from one you opened, email us. A book you opened as a gift may then stop following your email to new devices, so download it first.</p>
 <h2>Your choices</h2>
 <p>You can ask to see, correct or delete anything we hold about you, wherever you live. Email ${MAIL} from the address you used, and we'll answer within 30 days. If you live in the EU or the UK, you can also complain to your data protection authority.</p>

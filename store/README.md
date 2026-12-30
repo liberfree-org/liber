@@ -79,6 +79,27 @@ with the catalog entry and both dates in `outside.json`. `taxReady` is the day s
 
 Authors get a sales statement each quarter: copies, prices and refunds, never buyers.
 
+## Books members send us
+
+A signed-in member uploads a `.liber` file (up to 400 MB) with a cover note at `/submit/` and sees its state there. liberfree.org's
+store list (`books/stores/stores.json`) sends authors and the Liber plugin to that page; the store's menus don't.
+
+- The file goes to the private R2 bucket `bookstream-submissions` as `<id>.liber` (`worker/submit.js`). No address serves it, and it never goes in git.
+- The row is in Supabase, `book_submissions`. `cs@coworkers.global` gets an email with the title, size and id only (`supabase/functions/bookstream-upload-notify`).
+- Limits: 5 books waiting per member, 10 uploads begun a day per member, 200 a day in all. Withdrawn files are deleted at once, or by the daily run.
+- **An upload never publishes or sells a book.** It still has to pass libercheck and be released like any other. A living author's book also needs the steps in "Books by other authors".
+
+To review one: open the bucket in the Cloudflare dashboard, download `<id>.liber`, and treat it as a stranger's file: run libercheck
+on it, and read any scripts before opening it. Then set the state, which the member sees on `/submit/` (nothing is emailed to them):
+
+```sql
+-- status: question (we need something), accepted, declined, or review again. message: our words to the member, or null.
+update public.book_submissions set status = 'question', message = '...' where id = '...';
+```
+
+First go-live, in this order: create the bucket (no public access), run `20270104_book_submissions.sql`, deploy the edge function
+(verify_jwt off) in the coworkers-global project, then merge. A deploy fails while the bucket is missing.
+
 ## Claude connector
 
 `https://bookstream.global/mcp` is a bare-bones MCP server (`worker/mcp.js`, stateless, no sign-in). Its one tool,

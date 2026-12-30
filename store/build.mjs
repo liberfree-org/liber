@@ -885,6 +885,21 @@ writeFileSync(join(dist, "journey", "index.html"), page({
 <script src="../journey.js"></script>`,
 }));
 
+// ---------- send us a book (site/submit.js, worker/submit.js): a member uploads a .liber file for review ----------
+// Not linked from the store's menus and kept out of search: people get here from liberfree.org's store list
+// (books/stores/stores.json) and the Liber plugin. An upload never publishes a book.
+mkdirSync(join(dist, "submit"), { recursive: true });
+writeFileSync(join(dist, "submit", "index.html"), page({
+  title: "Send us a book · Bookstream", desc: "Upload a Liber book you have the rights to, and Bookstream will review it.",
+  depth: "../", path: "submit/", noindex: true,
+  body: `<article class="about acct submit"><h1>Send us a book</h1>
+<p class="lede">Have a book in the Liber format, and the right to publish it? Upload it here and we’ll review it.</p>
+<p>Your book stays private. Uploading doesn’t publish it or put it on sale. Bookstream doesn’t sell outside authors’ books today. We’re working on it.</p>
+<div id="submit"><p>Loading…</p></div></article>
+<script src="../account.js"></script>
+<script src="../submit.js"></script>`,
+}));
+
 // ---------- the feed's own page: what it is and how to add it ----------
 mkdirSync(join(dist, "opds"), { recursive: true });
 writeFileSync(join(dist, "opds", "index.html"), page({
