@@ -5,6 +5,7 @@ import { lightning } from "./lightning.js";
 import { makeGift, giftClaim, give, gaveCookie } from "./gift.js";
 import { sponsor } from "./sponsor.js";
 import { count } from "./count.js";
+import { submit } from "./submit.js";
 import opdsIndex from "../api/_opds-index.json";
 
 const withCookies = (headers, cookies) => { for (const c of cookies) headers.append("set-cookie", c); return headers; };
@@ -145,7 +146,7 @@ ${hits.map((b) => opdsIndex.entries[b.s]).join("")}</feed>
   return new Response(JSON.stringify(feed), { headers: { ...headers, "content-type": OPDS2 + "; charset=utf-8" } });
 }
 
-const ROUTES = { checkout, unlock, restore, lightning, gift: giftClaim, give, sponsor, count, "opds-search": opdsSearch };
+const ROUTES = { checkout, unlock, restore, lightning, gift: giftClaim, give, sponsor, count, submit, "opds-search": opdsSearch };
 
 export function api(request, env, url, ctx) {
   const name = url.pathname.replace(/^\/api\/|\/$/g, "");

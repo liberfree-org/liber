@@ -726,9 +726,10 @@
   function drawData() {
     var el = document.getElementById("me-data");
     if (!el) return;
-    el.innerHTML = '<p>Your reading is yours. Download all of it, any time.' + (A.signedIn() ? " Delete your account, with its library, notes, bookmarks and quotes, any time. Records of purchases and gifts stay: <a href=\"/privacy/#your-data\">what we keep</a>." : "") + "</p>" +
+    el.innerHTML = '<p>Your reading is yours. Download all of it, any time.' + (A.signedIn() ? " Delete your account, with its library, notes, bookmarks, quotes and any books you sent us, any time. Records of purchases and gifts stay: <a href=\"/privacy/#your-data\">what we keep</a>." : "") + "</p>" +
       '<p class="me-row"><button class="btn small" id="export" type="button">Download my data (JSON)</button>' +
-      (A.signedIn() ? '<button class="btn small" id="out" type="button">Sign out</button><button class="btn small" id="del" type="button">Delete my account</button>' : "") + "</p>";
+      (A.signedIn() ? '<button class="btn small" id="out" type="button">Sign out</button><button class="btn small" id="del" type="button">Delete my account</button>' : "") + "</p>" +
+      (A.signedIn() ? '<p class="note">Sent us a book to review? <a href="/submit/">See where it stands</a>.</p>' : "");
     document.getElementById("export").addEventListener("click", function () {
       var L = localData(), d = books();
       download("my-bookstream-data.json", "application/json", JSON.stringify({
@@ -740,7 +741,7 @@
     var out = document.getElementById("out"), del = document.getElementById("del");
     if (out) out.addEventListener("click", function () { A.signOut().then(render); });
     if (del) del.addEventListener("click", function () {
-      if (!window.confirm("Delete your account, quotes, book lists and backed-up notes and bookmarks? A Sponsor year ends with the account. Records of purchases and gifts stay.")) return;
+      if (!window.confirm("Delete your account, quotes, book lists and backed-up notes and bookmarks, and any books you sent us? A Sponsor year ends with the account. Records of purchases and gifts stay.")) return;
       A.deleteAccount().then(render).catch(function (x) { err(x.message); });
     });
   }

@@ -6,12 +6,14 @@
 //
 // Bindings (store/wrangler.jsonc): ASSETS (store/dist, run_worker_first, html_handling and not_found_handling "none"),
 // BOOKS (R2 bucket bookstream-books). Vars: STORE_ENV ("production" or "preview"; unset on a local run), PURCHASES_URL.
+// SUBMISSIONS (private R2 bucket bookstream-submissions: books members send for review, worker/submit.js; never served).
 // Secrets: PASS_SECRET, PASS_KEY, STRIKE_API_KEY (Lightning, worker/lightning.js).
 import { gate } from "./gate.js";
 import { api } from "./api.js";
 import { fromAssets, fromR2 } from "./files.js";
 import { notFound } from "./pages.js";
 import { giftPage } from "./gift.js";
+import { cleanUp } from "./submit.js";
 import { mcp, resume, remember } from "./mcp.js";
 
 // vercel.json "redirects".
@@ -83,4 +85,6 @@ function finish(response) {
 export default {
   // Pages opened inside the Books view (a frame) note where the reader is, so the next open resumes there.
   fetch: async (request, env, ctx) => remember(request, finish(await handle(request, env, ctx))),
+  // Once a day (wrangler.jsonc, triggers): delete the files of withdrawn books.
+  scheduled: (event, env) => cleanUp(env),
 };
