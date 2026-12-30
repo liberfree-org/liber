@@ -76,8 +76,9 @@ export async function drawPathPictures(items) {
     console.warn(`::warning::Path pictures: ${done.size} of ${items.length} drawn, then: ${e.message}. The others show the first book's cover.`);
   } finally {
     ws?.close();
-    if (child.exitCode === null) { const gone = new Promise((r) => child.once("exit", r)); child.kill("SIGKILL"); await gone; }
-    rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
+    if (child.exitCode === null && child.signalCode === null) { const gone = new Promise((r) => child.once("exit", r)); child.kill("SIGKILL"); await gone; }
+    // Chrome's helper processes can still be writing here for a moment. A temporary folder left behind is harmless.
+    try { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch (e) { console.log(`Path pictures: left ${dir} behind (${e.code})`); }
   }
   return done;
 }
