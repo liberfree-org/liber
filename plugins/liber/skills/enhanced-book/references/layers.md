@@ -1,6 +1,6 @@
 # The sources: one JSON file for each extra
 
-Put them in the sources folder. UTF-8, with curly quotes in the words readers see. Only the files you need.
+Put them in the work folder's `extras` (or any sources folder, for a book that didn't come from a folder). UTF-8, with curly quotes in the words readers see. Only the files you need.
 
 **Chapter numbers** are the ones `enhance.mjs text <book>` prints. **A phrase** is copied exactly from one paragraph of that chapter, 3 to 8 words that appear there only once. A paragraph's ID (`"c002-p0014"`) works in place of a phrase, except in notes, which need words to underline. `null` means the start of the chapter.
 
@@ -85,6 +85,27 @@ The word, every spelling the book uses, and the meaning here, in a few plain wor
 - Look at every picture before writing its caption, and put it at the passage it shows.
 - Use only the user's own pictures, ones they have permission for, or public-domain ones with a known maker and date. Good places to look: the Metropolitan Museum, the Art Institute of Chicago, the Library of Congress, Wikimedia Commons. If a date or a maker is missing, leave it out. Finding it on the web is not permission.
 - Pictures made by AI: `"ai": true`, and say so in `by`.
+
+- A film is an `.mp4` with a still picture beside it of the same name: `storm.mp4` and `storm.jpg`.
+- Pictures and films that the author has go in the author's own folder, not here: `folder.mjs` places them. This file is for ones you found.
+
+## clips.json
+
+```json
+{ "by": "Played by Jane Doe, 2026.", "licence": "all-rights-reserved",
+  "clips": [[3, "struck up a waltz", "waltz.mp3", "The waltz", "As the band might have played it."]] }
+```
+
+Chapter, phrase or `null`, file (MP3 or M4A), its name, and a line about it. A ♪ after the paragraph plays it when tapped. Nothing plays by itself. One for each paragraph at most. A recording has its own rights, apart from the music's.
+
+## narration.json
+
+```json
+{ "reader": "Jane Doe", "licence": "all-rights-reserved", "source": "",
+  "chapters": [[1, "one.mp3"], [[2, 3], "two-and-three.mp3"]] }
+```
+
+A person reading the book, one file for a chapter, or for several in order. The tool listens for the pauses and works out when each paragraph starts, so the page can follow the voice. That is an estimate: most paragraphs land within a second or two, and a few are further off, mostly where the reader adds an introduction or leaves something out. Needs ffmpeg. A computer voice is not a reader: say so in `reader`, and set `"ai": true`.
 
 ## translation-es.json
 

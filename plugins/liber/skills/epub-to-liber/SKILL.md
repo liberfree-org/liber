@@ -5,6 +5,8 @@ description: Converts a DRM-free EPUB (also a Word .docx or Markdown manuscript)
 
 # EPUB to Liber
 
+This is for one finished file. When the user has a folder of parts (several chapters, pictures, recordings, films), wants to see the book and change it as they go, or wants notes and other extras, use the `enhanced-book` skill instead.
+
 Turn the user's EPUB into a valid Liber book with the bundled converter, which runs the same engine as Liber Studio (liberfree.org/write) and libercheck. Work in plain language: the user is usually an author, not a developer. Never show them command lines unless they ask.
 
 The converter is `scripts/epub2liber.mjs` in this skill's folder (the base directory given when the skill loads). It needs Node 18+ and no network. Run it with `node`.
