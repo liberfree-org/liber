@@ -1,6 +1,6 @@
 # Publish: Bookstream, or files anywhere
 
-Pack only a book that passed the check. Packing runs libercheck again and refuses a book that fails.
+`<book>` is the folder that `folder.mjs build` names. Pack only a book that passed the check and has no open questions for the author. Packing runs libercheck again and refuses a book that fails.
 
 `node <skill>/scripts/enhance.mjs pack <book> --to "<folder>" --as liber,website,offline,epub`
 
@@ -45,4 +45,6 @@ After saving, confirm that each file is there and its size, and name the one to 
 
 ## A new edition later
 
-Change the sources, build, check, and pack again with `--replace` once the user agrees. When the text itself changes, convert the new manuscript with `--previous old.liber`, so links to paragraphs keep working, then build from the same sources: the tool names every phrase that is no longer there.
+The author changes the files in their folder, and you run `folder.mjs build` again. After `folder.mjs released`, paragraphs keep their IDs from one edition to the next, so shared links still work, and the build names anything in the extras that no longer fits. Check it, and pack again with `--replace` once the user agrees.
+
+For a book that didn't start from a folder: change the sources, build, check, and pack again. When the text itself changes, convert the new manuscript with `--previous old.liber`, so links to paragraphs keep working, then build from the same sources: the tool names every phrase that is no longer there.

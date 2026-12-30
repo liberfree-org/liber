@@ -21,53 +21,16 @@ import { check as libercheck, formatText, memorySource } from "./engine/check/li
 import { readZip } from "./engine/check/zip.mjs";
 import { packFolder, packLiber, writeZip } from "./engine/write/lib/zipwrite.mjs";
 import { buildEpubEntries } from "./engine/write/lib/epub-core.mjs";
+import { Stop, json, openBook, placer } from "./book.mjs";
+import { lengthOf, pausesOf, timesOf } from "./timing.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-class Stop extends Error { constructor(m, code = 1) { super(m); this.code = code; } }
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const json = (f) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch (e) { throw new Stop(`${f}: ${e.message}`); } };
 const save = (f, data) => { mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, typeof data === "string" ? data : JSON.stringify(data, null, 1) + "\n"); };
 const MARK = "enhanced-book";   // on every entry this tool puts in book.json, so a rebuild replaces its own work and nothing else
 
 /* ---------- the book ---------- */
 
-const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0", mdash: "—", ndash: "–", hellip: "…", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“" };
-const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => (e[0] !== "#" ? NAMED[e.toLowerCase()] ?? m : String.fromCodePoint(/^#x/i.test(e) ? parseInt(e.slice(2), 16) : +e.slice(1))));
-
-function openBook(dir) {
-  if (!dir || !existsSync(join(dir, "book.json"))) throw new Stop(`${dir || "(nothing)"} is not a Liber book's folder: it has no book.json.`, 2);
-  const book = json(join(dir, "book.json"));
-  const chapters = book.chapters.filter((c) => /^ch-\d{3}\.html$/.test(c.file)).map((c) => {
-    const html = readFileSync(join(dir, c.file), "utf8"), n = +c.file.slice(3, 6), blocks = [];
-    for (const m of html.matchAll(/<(p|h[1-6]|li|blockquote|figure|table)\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g)) {
-      const runs = m[3].split(/<[^>]+>/).map(decode);
-      blocks.push({ id: m[2], tag: m[1], runs, text: runs.join("") });
-    }
-    return { n, file: c.file, title: c.title, blocks };
-  });
-  return { dir, book, chapters, chapter: (n) => chapters.find((c) => c.n === n) };
-}
-
-/** The paragraph that holds a phrase. It has to be in the chapter once; a note's phrase also inside one run of text. */
-function placer(b, bad) {
-  return (what, n, phrase, whole = false) => {
-    const c = b.chapter(n);
-    if (!c) { bad.push(`${what}: there is no chapter ${n}`); return null; }
-    if (phrase == null) return { at: `c${String(n).padStart(3, "0")}-h` };
-    if (!phrase.trim()) { bad.push(`${what}, chapter ${n}: the phrase is empty`); return null; }
-    const id = c.blocks.find((x) => x.id === phrase);
-    if (id) return { at: id.id };
-    const count = (s, p) => s.split(p).length - 1;
-    for (const p of [phrase, phrase.replace(/'/g, "’")]) {
-      const hits = c.blocks.flatMap((x) => { const k = whole ? x.runs.reduce((s, r) => s + count(r, p), 0) : count(x.text, p); return Array(k).fill(x); });
-      if (hits.length === 1) return { at: hits[0].id, quote: p };
-      if (hits.length > 1) { bad.push(`${what}, chapter ${n}: “${phrase}” is there ${hits.length} times; use more of the sentence`); return null; }
-    }
-    const split = whole && c.blocks.some((x) => x.text.includes(phrase));
-    bad.push(`${what}, chapter ${n}: “${phrase}” ${split ? "runs across italics or another tag; use words on one side of it" : "is not there"}`);
-    return null;
-  };
-}
 const wordsOf = (names) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+")).join("|")})(?![\\p{L}\\p{N}])`, "u");
 const slugOf = (s) => String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "x";
 function firstUse(b, names) {
@@ -82,22 +45,27 @@ const KINDS = [
   ["notes", "What would a reader stumble on?"], ["analysis", "Which moments repay a closer look?"],
   ["people", "Who is who?"], ["timeline", "What happens when?"], ["glossary", "Which words need a meaning?"],
   ["pictures", "Which pictures belong beside which passages?"], ["places", "Does it name five or more real places?"],
+  ["clips", "Is there music, a sound, or a voice to play at one moment?"], ["narration", "Is there a recording of someone reading it?"],
   ["translation", "Is another language worth adding?"],
 ];
+const ROWS = { pictures: "pictures", clips: "clips", narration: "chapters" };
 const sourcesOf = (dir) => {
   if (!dir || !existsSync(dir)) throw new Stop(`${dir || "(nothing)"}: no such sources folder.`, 2);
   const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
-  return { dir, has: (id) => (id === "translation" ? files.some((f) => /^translation-[\w-]+\.json$/.test(f)) : files.includes(`${id}.json`)),
-    get: (id) => (files.includes(`${id}.json`) ? json(join(dir, `${id}.json`)) : null), translations: files.filter((f) => /^translation-[\w-]+\.json$/.test(f)).sort() };
+  /* from-folder.json is written by folder.mjs: the author's own pictures, films, and recordings. */
+  const theirs = files.includes("from-folder.json") ? json(join(dir, "from-folder.json")) : {};
+  return { dir, has: (id) => (id === "translation" ? files.some((f) => /^translation-[\w-]+\.json$/.test(f)) : files.includes(`${id}.json`) || !!theirs[id]),
+    get: (id) => { const own = files.includes(`${id}.json`) ? json(join(dir, `${id}.json`)) : null, k = ROWS[id];
+      return own && theirs[id] ? { ...theirs[id], ...own, [k]: [...theirs[id][k], ...(own[k] || [])] } : own || theirs[id] || null; }, translations: files.filter((f) => /^translation-[\w-]+\.json$/.test(f)).sort() };
 };
 
 function plan(dir, srcDir) {
   const b = openBook(dir), s = sourcesOf(srcDir), skip = (s.get("settings") || {}).skip || {};
   let open = 0;
   for (const [id, ask] of KINDS) {
-    const why = String(skip[id] || "").trim(), made = s.has(id);
-    if (!made && !why) open++;
-    console.log(`  ${made ? "made" : why ? "skip" : "TODO"}  ${id.padEnd(12)} ${made ? "" : why || ask}`);
+    const why = String(skip[id] || "").trim(), made = s.has(id), only = ["clips", "narration"].includes(id);   // these two need a recording: without one there is nothing to decide
+    if (!made && !why && !only) open++;
+    console.log(`  ${made ? "made" : why ? "skip" : only ? "-   " : "TODO"}  ${id.padEnd(12)} ${made ? "" : why || ask}`);
   }
   console.log(`${b.book.title}: ${open ? `${open} undecided` : "every enhancement is made or left out for a reason"}.`);
   return open ? 1 : 0;
@@ -109,7 +77,9 @@ const COAST = " Coastline: Natural Earth, public domain.";
 const ABOUT = {   // the line readers see in Settings when the source gives none
   notes: "Short notes on the text. Tap an underlined phrase to read one.", people: "Who everyone is. Tap a name to see.",
   timeline: "What happens when, in order.", places: "Where the story goes, on a map that moves as you read.",
-  wiki: "What the unusual words mean. Tap a dotted word to see.", translation: "The same text in another language, beside the original.",
+  wiki: "What the unusual words mean. Tap a dotted word to see.",
+  music: "Music and sounds at their moment. Tap a ♪ to play one; nothing plays by itself.",
+  audio: "Listen while you read. The page keeps up with the voice; its timing is an estimate.", translation: "The same text in another language, beside the original.",
 };
 const AI = "Written by Claude (AI). Not yet reviewed by a person.";
 function pictureSize(buf, name) {
@@ -131,7 +101,8 @@ function build(dir, srcDir) {
   const layers = [], pages = [], out = new Map(), copies = [];
   const label = (n) => b.chapter(n)?.title || `Chapter ${n}`;
   const late = (n) => (story ? ` data-ch="${n}"` : "");   // hidden until the reader gets there
-  const chapterOf = (at) => +at.slice(1, 4), link = (at) => `${`ch-${at.slice(1, 4)}.html`}#${at}`;
+  /* A paragraph keeps its ID when a new edition moves it, so its chapter is looked up, not read from the ID. */
+  const home = new Map(b.chapters.flatMap((c) => c.blocks.map((x) => [x.id, c.n]))), chapterOf = (at) => home.get(at) || +at.slice(1, 4), link = (at) => `ch-${String(chapterOf(at)).padStart(3, "0")}.html#${at}`;
   const byLine = (src, id) => { const ai = src.ai !== false, by = src.by || (ai ? AI : "");
     if (!by) bad.push(`${id}: say who made it ("by")`);
     if (ai && !/\b(AI|Claude)\b/.test(by)) bad.push(`${id}: "by" has to say that AI wrote it, or set "ai": false if a person did`);
@@ -166,19 +137,61 @@ function build(dir, srcDir) {
       const [n, phrase, file, caption, credit] = r, hit = place("pictures", n, phrase), from = resolve(srcDir, file);
       if (!existsSync(from)) { bad.push(`pictures: ${file} is not in ${srcDir}`); continue; }
       if (!caption?.trim() || !credit?.trim()) { bad.push(`pictures: ${file} needs a caption and a credit (who made it, when, and why it may be used)`); continue; }
-      const bytes = readFileSync(from), [w, h] = pictureSize(bytes, file);
+      /* A film is shown by its still, a picture of the same name beside it, and plays when tapped. */
+      const film = /\.mp4$/i.test(file) ? from : null, still = film ? from.replace(/\.mp4$/i, ".jpg") : from;
+      if (!existsSync(still)) { bad.push(`pictures: ${file} needs a still picture beside it called ${basename(still)}`); continue; }
+      const bytes = readFileSync(still), [w, h] = pictureSize(bytes, file);
       let name = slugOf(basename(file, extname(file))); while (used.has(name)) name += "-b"; used.add(name);
       const to = `images/plates/${name}${bytes[0] === 0xff ? ".jpg" : ".png"}`;
       if (bytes.length > 1.5e6) say.push(`(${file} is ${(bytes.length / 1e6).toFixed(1)} MB: shrink it to about 1600 pixels)`);
-      copies.push([from, to]);
-      if (hit) items.push({ at: hit.at, ch: n, full: to, thumb: to, w, h, caption, credit });
+      copies.push([still, to]);
+      if (film) copies.push([film, `media/${name}.mp4`]);
+      if (hit) items.push({ at: hit.at, ch: n, full: to, thumb: to, w, h, caption, credit, ...(film ? { video: `media/${name}.mp4` } : {}) });
     }
     const order = new Map(b.chapters.flatMap((c) => [`c${String(c.n).padStart(3, "0")}-h`, ...c.blocks.map((x) => x.id)]).map((id, i) => [id, i]));
     items.sort((x, y) => x.ch - y.ch || (order.get(x.at) ?? 0) - (order.get(y.at) ?? 0));   // the reader shows them in this order
     add("plates", "plates", "Pictures", { ai: false, ...src }, { items }, true);
     page("illustrations.html", "Pictures", `Every picture in <cite>${esc(title)}</cite>. Tap one to see it full size, or tap its chapter to read that moment.${story ? " Pictures from chapters you have not reached stay hidden." : ""}`,
-      `<div class="gallery">\n${items.map((it, i) => `<figure class="pic"${late(it.ch)}><a href="${it.full}" data-plate="${i}"><img src="${it.thumb}" alt="${esc(it.caption)}" loading="lazy" width="${it.w}" height="${it.h}"></a><figcaption>${esc(it.caption)} <a class="ch" href="${link(it.at)}">${esc(label(it.ch))} ›</a></figcaption></figure>`).join("\n")}\n</div>`, src.by);
-    say.push(`${items.length} pictures`);
+      `<div class="gallery">\n${items.map((it, i) => `<figure class="pic"${late(it.ch)}><a href="${it.video || it.full}" data-plate="${i}"><img src="${it.thumb}" alt="${esc(it.caption)}" loading="lazy" width="${it.w}" height="${it.h}"></a><figcaption>${esc(it.caption)} <a class="ch" href="${link(it.at)}">${esc(label(it.ch))} ›</a></figcaption></figure>`).join("\n")}\n</div>`, src.by);
+    const films = items.filter((i) => i.video).length;
+    say.push(`${items.length - films} pictures${films ? `, ${films} films` : ""}`);
+  }
+  if ((src = s.get("clips"))) {
+    const items = [], tracks = {}, seen = new Set();
+    for (const r of src.clips || []) { if (!row("clips", r, 4)) continue;
+      const [n, phrase, file, name, about = ""] = r, from = resolve(srcDir, file);
+      if (!existsSync(from) || !/\.(mp3|m4a)$/i.test(file)) { bad.push(`clips: ${file} is not an MP3 or M4A file in ${srcDir}`); continue; }
+      const c = b.chapter(n), hit = phrase == null && c?.blocks.find((x) => x.tag === "p") ? { at: c.blocks.find((x) => x.tag === "p").id } : place("clips", n, phrase); if (!hit) continue;
+      if (seen.has(hit.at)) { bad.push(`clips, chapter ${n}: only one clip can sit beside a paragraph, and ${file} is the second`); continue; }
+      let id = slugOf(name); while (tracks[id]) id += "-b"; seen.add(hit.at);
+      const to = `media/${id}${extname(file).toLowerCase()}`;
+      copies.push([from, to]); tracks[id] = { title: name, about, duration: Math.round(lengthOf(from) || 0), src: to }; items.push({ at: hit.at, ...(hit.quote ? { quote: hit.quote } : {}), track: id }); }
+    items.sort((x, y) => (x.at < y.at ? -1 : 1));
+    add("music", "music", "Music and sounds", { ai: false, ...src }, { tracks, items }, true); say.push(`${items.length} clips to play`);
+  }
+  if ((src = s.get("narration"))) {
+    if (!src.reader) bad.push('narration: say who reads ("reader")');
+    if (!src.licence) bad.push('narration: give a "licence" for the recording');
+    const chapters = {}; let guessed = 0, at = 0;
+    for (const r of src.chapters || []) { if (!row("narration", r, 2)) continue;
+      const list = (Array.isArray(r[0]) ? r[0] : [r[0]]).map((n) => b.chapter(n) || (bad.push(`narration: there is no chapter ${n}`), null)).filter(Boolean), from = resolve(srcDir, r[1]);
+      if (!existsSync(from) || !/\.(mp3|m4a)$/i.test(from)) { bad.push(`narration: ${r[1]} is not an MP3 or M4A file in ${srcDir}`); continue; }
+      const long = lengthOf(from); if (!long) { bad.push(`narration: ${r[1]} can't be measured. That needs ffmpeg, or the file is damaged`); continue; }
+      if (!list.length) continue;
+      const said = list.flatMap((c) => [{ c, id: `c${String(c.n).padStart(3, "0")}-h`, text: c.title }, ...c.blocks.filter((x) => x.text.trim() && x.tag !== "figure").map((x) => ({ c, id: x.id, text: x.text }))]);
+      const pauses = pausesOf(from), when = timesOf(said.map((x) => x.text), long, pauses), to = `media/reading-${String(++at).padStart(2, "0")}${extname(from).toLowerCase()}`;
+      if (!pauses) guessed++;
+      copies.push([from, to]);
+      list.forEach((c, i) => {
+        const mine = said.map((x, k) => [x, when[k]]).filter(([x]) => x.c === c), start = i ? mine[0][1] : 0, next = list[i + 1], end = next ? when[said.findIndex((x) => x.c === next)] : long;
+        if (chapters[c.file]) bad.push(`narration: chapter ${c.n} has two recordings`);
+        chapters[c.file] = { src: to, segments: [{ src: to, from: +start.toFixed(2), to: +end.toFixed(2) }], duration: Math.round(end - start), file: `layers/audio/${c.file.replace(".html", ".json")}` };
+        out.set(chapters[c.file].file, { items: mine.map(([x, t]) => ({ at: x.id, t: +(t - start).toFixed(2) })), end: +(end - start).toFixed(2) });
+      }); }
+    const name = src.title || "Read to me", about = src.about || ABOUT.audio, by = src.by || `Read by ${src.reader}.`;
+    out.set("layers/audio.json", { "liber-layer": "0.1", kind: "recording", id: "audio", title: name, description: about, by, ai: !!src.ai, reader: src.reader, licence: src.licence, source: src.source || "", aligned: "estimated", chapters });
+    layers.push({ id: "audio", file: "layers/audio.json", title: name, kind: "audio", about, ai: !!src.ai, madeWith: MARK });
+    say.push(`a recording of ${Object.keys(chapters).length} of ${b.chapters.length} chapters${guessed ? " (timed by length alone: ffmpeg is needed to hear the pauses)" : ""}`);
   }
   if ((src = s.get("notes"))) notes(theirs.has("notes") ? "explained" : "notes", theirs.has("notes") ? "Explanations" : "Notes", src);
   if ((src = s.get("analysis"))) notes("analysis", "A closer look", src);
@@ -365,7 +378,7 @@ async function pack(dir, to, as, web, replace) {
 
 /* ---------- check ---------- */
 
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".geojson": "application/geo+json", ".jpg": "image/jpeg", ".png": "image/png" };
+const TYPES = { ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".mp4": "video/mp4", ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".geojson": "application/geo+json", ".jpg": "image/jpeg", ".png": "image/png" };
 async function browser() {
   for (const from of [import.meta.url, join(process.cwd(), "x.js")]) {
     try { const { chromium } = createRequire(from)("playwright"); return await chromium.launch(); } catch { /* try the next place */ }
@@ -431,6 +444,13 @@ async function check(dir, wantBrowser) {
     }));
     const plates = layers.find((l) => l.id === "plates")?.data.items || [];
     for (const f of new Set(plates.map((p) => p.full))) jobs.push(() => visit("index.html", {}, PHONE, async (page) => { if (!await page.evaluate((s) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i.naturalWidth > 0); i.onerror = () => ok(false); i.src = s; }), f)) bad.push(`${f} does not open`); }));
+    /* Films, clips, and recordings: the browser has to be able to open each file. (Chromium without MP4 support says so.) */
+    const media = [...plates.filter((p) => p.video).map((p) => p.video), ...layers.filter((l) => l.data.tracks).flatMap((l) => Object.values(l.data.tracks).map((t) => t.src)), ...layers.filter((l) => l.data.kind === "recording").flatMap((l) => Object.values(l.data.chapters).map((c) => c.src))];
+    let deaf = 0;
+    for (const f of new Set(media)) jobs.push(() => visit("index.html", {}, PHONE, async (page) => {
+      const r = await page.evaluate((s) => new Promise((ok) => { const m = document.createElement(/mp4$/.test(s) ? "video" : "audio"); if (/m4a|mp4$/.test(s) && !m.canPlayType('video/mp4; codecs="avc1.42E01E"')) return ok("deaf"); m.onloadedmetadata = () => ok(m.duration > 0 ? "" : "no length"); m.onerror = () => ok("does not open"); m.src = s; }), f);
+      if (r === "deaf") deaf++; else if (r) bad.push(`${f} ${r}`); }));
+    for (const l of layers.filter((x) => kind(x) === "music")) for (const file of [...new Set(l.data.items.map((i) => `ch-${i.at.slice(1, 4)}.html`))].slice(0, 5)) jobs.push(() => visit(file, { [l.id]: true }, PHONE, async (page) => { await page.waitForSelector(".lx-music").catch(() => { throw new Error("the ♪ never shows"); }); }));
     for (const l of layers.filter((x) => kind(x) === "translation")) for (const file of [...new Set(l.data.items.map((i) => `ch-${i.at.slice(1, 4)}.html`))].slice(0, 3)) jobs.push(() => visit(file, { [l.id]: true }, PHONE, async (page) => {
       await page.waitForFunction(() => document.documentElement.classList.contains("lx-translated")).catch(() => { throw new Error(`${l.title} never shows`); });
       const it = l.data.items.find((i) => i.at.startsWith(`c${file.slice(3, 6)}-p`));
@@ -439,7 +459,8 @@ async function check(dir, wantBrowser) {
     await Promise.all(Array.from({ length: 4 }, async () => { while (jobs.length) await jobs.shift()(); }));
     if (some.length === every.length) for (const l of tap.filter((x) => kind(x) !== "notes")) { const never = l.data.items.filter((i) => !tapped.get(l.id).has(i)); if (never.length) look.push(`${l.title}: only on its page, not tappable in the text (used only in a list, or inside something else to tap): ${never.map((i) => i.name).join(", ")}`); }
     await br.close(); server.close();
-    console.log(`Tried in a browser: ${opened} words tapped in ${some.length} of ${every.length} chapters, ${(b.book.extras || []).length} pages, ${plates.length} pictures.`);
+    console.log(`Tried in a browser: ${opened} words tapped in ${some.length} of ${every.length} chapters, ${(b.book.extras || []).length} pages, ${plates.length} pictures and films, ${new Set(media).size - deaf} recordings and films opened.`);
+    if (deaf) look.push(`${deaf} MP4 or M4A files could not be tried: the browser here can't play that format. Play one yourself.`);
   }
   for (const x of look) console.log(`look  ${x}`);
   for (const x of bad.slice(0, 40)) console.log(`FAIL  ${x}`);

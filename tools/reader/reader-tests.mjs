@@ -260,7 +260,7 @@ async function backupCoast(t) {
     await page.locator('.lx-fp [data-fp="map"]').click();
     await page.waitForSelector(".lx-fp .lx-pin", { timeout: 20000 });
     let land = false;
-    for (let n = 0; n < 12 && !(land && wanted); n++) {   /* 3 seconds: the coastline is a 1 MB file */
+    for (let n = 0; n < (wanted ? 60 : 12) && !(land && wanted); n++) {   /* the coastline is a 1 MB file, slow to draw on a busy computer: up to 15 seconds for it to come, 3 to see that it does not stay */
       await page.waitForTimeout(250);
       const shot = (await page.locator(".lx-fp .lx-map").first().screenshot()).toString("base64");
       land = await page.evaluate(async (src) => {

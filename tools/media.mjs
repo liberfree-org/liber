@@ -225,10 +225,15 @@ export function index(folders) {
   return changed;
 }
 
-/** Thousands of requests: retry a dropped connection ("fetch failed") a few times before calling it a problem. */
+/** Thousands of requests: retry a dropped connection ("fetch failed") or a server error (5xx) a few times before calling
+ *  it a problem. Anything else, such as a 404 for a missing file, is an answer and comes back at once. */
 async function patientFetch(url, options) {
   for (let i = 0; ; i++) {
-    try { return await fetch(url, options); }
+    try {
+      const r = await fetch(url, options);
+      if (r.status >= 500) throw new Error(String(r.status));
+      return r;
+    }
     catch (e) { if (i >= 3) throw e; await new Promise((ok) => setTimeout(ok, 1000 * 2 ** i)); }
   }
 }
@@ -267,7 +272,7 @@ export async function verify(folders, { remote = false } = {}) {
     // time, in up to three rounds with a pause between. A file that is really missing answers 404 and is a problem at once.
     let left = dropped, last = new Map();
     for (let round = 1; left.length && round <= 3; round++) {
-      console.log(`verify: ${left.length} files asked for again after dropped connections`);
+      console.log(`verify: ${left.length} files asked for again after dropped connections or server errors`);
       if (round > 1) await new Promise((ok) => setTimeout(ok, 15000));
       const again = [];
       await pool(left, 3, (f) => check(f).catch((e) => { again.push(f); last.set(f, e); }));
