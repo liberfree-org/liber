@@ -79,9 +79,15 @@
 
   /* create(container, {data, at, all, onReady, compact}) -> {update(at, pageIds), destroy()} */
   function create(box, opts) {
-    var d = opts.data, view = d.view || {}, inventor = d.author || "Austen", map = null, markers = {}, popup = null, ml = null, last = null, destroyed = false, coastAsked = false, colours = null;
+    var d = opts.data, view = d.view || {}, inventor = d.author || "Austen", map = null, markers = {}, popup = null, ml = null, last = null, destroyed = false, tilesDrawn = false, coastOn = false, colours = null;
     box.classList.add("lx-map");
     box.innerHTML = '<div class="lx-map-wait">Loading the map…</div>';
+    function roughCoast(on) {
+      if (on === coastOn) return;
+      coastOn = on;
+      if (!on) map.getSource("coast").setData({ type: "FeatureCollection", features: [] });
+      else coastline().then(function (c) { if (c && map && coastOn) map.getSource("coast").setData(c); });
+    }
     var ready = Promise.all([lib(), extras(d.basemap && d.basemap.pmtiles, d.basemap && d.basemap.style)]).then(function (r) {
       if (destroyed) return;
       ml = r[0];
@@ -135,11 +141,16 @@
         box.innerHTML = '<div class="lx-map-wait">This browser cannot draw the map (it needs WebGL).</div>';
         return;
       }
-      if (tiles) map.on("error", function (e) {
-        if (coastAsked || !e || e.sourceId !== "protomaps") return;
-        coastAsked = true;
-        coastline().then(function (c) { if (c && map) map.getSource("coast").setData(c); });
-      });
+      if (tiles) {
+        /* One failed request does not mean the tiles are down (a cancelled one can take its neighbour with it). Once any
+           tile arrives, the rough coastline goes, or its blocky edges show in the bays. With no signal it stays: some
+           tiles can still come from the browser's cache, and the rest of the map would be empty sea. */
+        map.on("error", function (e) { if (e && e.sourceId === "protomaps" && (!tilesDrawn || navigator.onLine === false)) roughCoast(true); });
+        map.on("sourcedata", function (e) {
+          if (e.sourceId !== "protomaps" || !e.tile || e.tile.state !== "loaded" || navigator.onLine === false) return;
+          tilesDrawn = true; roughCoast(false);
+        });
+      }
       map.touchZoomRotate.disableRotation();
       /* Zoomed out, only the big places and the highlighted ones keep their names. */
       var zoomClass = function () { box.classList.toggle("lx-z-low", map.getZoom() < 9.6); };
