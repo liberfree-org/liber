@@ -24,6 +24,8 @@ const checks = [
   ["/about", 308, { location: /\/about\/$/ }],
   ["/browse/", 200, { type: /text\/html/ }],
   ["/paths/mastering-claude/", 200, { type: /text\/html/, body: /"kind":"path"/ }], // counts its opens
+  ["/paths/steady-your-mind-stoicism/", 200, { body: /og:image" content="[^"]+\/picture\.jpg/ }], // the build drew the path pictures
+  ["/paths/steady-your-mind-stoicism/picture.jpg", 200, { type: /image\/jpeg/ }],
   ["/store.css", 200, { type: /text\/css/ }],
   ["/extensions/", 307, { location: /liberfree\.org\/extensions\/$/ }],
   [`/${free.slug}/`, 200, { type: /text\/html/ }],
