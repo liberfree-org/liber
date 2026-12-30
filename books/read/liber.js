@@ -2402,7 +2402,7 @@
     if ("mediaSession" in navigator) navigator.mediaSession.playbackState = on ? "playing" : "paused";
   }
   /* Highlight the paragraph and keep it on screen. frac = how far through it the voice is,
-     so a paragraph that runs over a page turns the page halfway through. */
+     so a paragraph that runs over a page turns the page when the voice gets to the words on the next one. */
   function setReading(i, frac) {
     var list = listen.mode === "audio" ? audioTimes.map(function (x) { return x.el; }) : blocks();
     var p = list[i];
@@ -2423,15 +2423,23 @@
     var target = pageAt(p, frac || 0);
     if (target !== page) { listen.turning = true; show(target); listen.turning = false; }
   }
+  /* The page that holds the word the voice has reached: the letter frac of the way through the paragraph's text.
+     (The paragraph's own boxes can't tell: there is one per column, all equally wide however few lines they hold.) */
   function pageAt(p, frac) {
-    var rects = [].slice.call(p.getClientRects()), base = section.getBoundingClientRect().left;
-    if (rects.length < 2) return pageOf(p);
-    var total = 0;
-    rects.forEach(function (r) { total += r.width; });
-    var want = frac * total, run = 0;
-    for (var k = 0; k < rects.length; k++) {
-      run += rects[k].width;
-      if (run >= want) return Math.max(0, Math.floor((rects[k].left - base + 2) / width));
+    if (p.getClientRects().length < 2) return pageOf(p);
+    var walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodes = [], total = 0, n, r = document.createRange();
+    while ((n = walk.nextNode())) {
+      r.selectNodeContents(n);
+      if (r.getClientRects().length) { nodes.push(n); total += n.length; }   /* not what is hidden */
+    }
+    var at = Math.min(total - 1, Math.floor(frac * total)), base = section.getBoundingClientRect().left, k = 0;
+    while (k < nodes.length - 1 && at >= nodes[k].length) at -= nodes[k++].length;
+    for (; k >= 0 && k < nodes.length; at = k ? nodes[k - 1].length - 1 : -1, k--) {
+      for (; at >= 0; at--) {   /* a space at a line's end has no box: use the letter before it, in the words before if need be */
+        r.setStart(nodes[k], at); r.setEnd(nodes[k], at + 1);
+        var box = r.getClientRects()[0];
+        if (box && box.width) return Math.max(0, Math.floor((box.left - base + 2) / width));
+      }
     }
     return pageOf(p);
   }
