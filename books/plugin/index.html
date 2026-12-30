@@ -30,8 +30,30 @@
   <h1>Make a Liber book in Claude</h1>
   <p>The Liber plugin teaches Claude to turn an EPUB into a Liber book: chapters as plain HTML, a stable ID on every paragraph so readers can link to any line, and one <code>.liber</code> file that opens anywhere. It also makes a book from a whole folder of files.</p>
   <p>It runs the same code as <a href="../write/">Liber Studio</a>, on your computer. Nothing is uploaded. Claude adds what a converter can’t: it suggests which store pages to leave out, fills in missing details, describes pictures that have no description, and fixes what the checker finds.</p>
-  <a class="btn primary" href="liber.plugin" download>Download liber.plugin</a>
+  <a class="btn primary" href="#install">Install the plugin</a>
   <p class="small">Free and open source (MIT). Version 0.4.0. <a href="https://github.com/liberfree-org/liber/tree/main/plugins/liber">See the code on GitHub</a>.</p>
+
+  <h2 id="install">Install it</h2>
+  <p>Do this once, in your browser or in the Claude desktop app. The plugin is saved to your Claude account, so you also get it in Cowork and in Claude Code.</p>
+  <ol>
+    <li>Open <a href="https://claude.ai/customize/plugins">claude.ai/customize/plugins</a>. In the desktop app, choose <strong>Plugins</strong> in the sidebar, or <strong>Customize</strong> and then <strong>Plugins</strong>.</li>
+    <li>Choose <strong>Add</strong>, then <strong>Add marketplace</strong>. If you are asked where from, choose <strong>Add from a repository</strong>.</li>
+    <li>Enter <code>liberfree-org/plugins</code>.</li>
+    <li>Find <strong>liber</strong> in the list and add it.</li>
+    <li>Start a new chat or task, and say <em>“Make a book from this folder.”</em></li>
+  </ol>
+  <p>Claude picks up new versions by itself. To get one right away, choose <strong>Check for updates</strong> on the marketplace.</p>
+  <p>To start from a folder, use the desktop app. A chat on the web can’t see the folders on your computer: turn on code execution (<strong>Settings</strong>, then <strong>Capabilities</strong>), attach your files, and save what Claude makes.</p>
+  <p class="small">Every Claude plan has plugins, though a long book can use up a free plan’s limit. On a Team or Enterprise plan, an owner decides whether members can add their own. Menu names can differ a little. Anthropic’s help: <a href="https://claude.com/docs/plugins/overview">Plugins</a>.</p>
+
+  <h3 id="code">Only use Claude Code?</h3>
+  <p>Type these two commands. It needs Node 18 or later.</p>
+  <pre>/plugin marketplace add liberfree-org/plugins
+/plugin install liber@liber</pre>
+
+  <h3 id="upload">If you can’t add a marketplace</h3>
+  <p>Download <a href="liber.plugin" download>liber.plugin</a>. On the same page, choose <strong>Add</strong>, then <strong>Upload plugin</strong>, and pick the file. A plugin you upload doesn’t update by itself, so come back here for new versions.</p>
+  <p class="small">For an app that takes a single skill and not a plugin, there is <a href="enhanced-book.zip" download>enhanced-book.zip</a>.</p>
 
   <h2 id="enhanced">New: start from a folder</h2>
   <p>Most authors keep a book in a folder: chapters in Word, pictures, recordings, a few old drafts. The skill called <strong>enhanced-book</strong> now starts there.</p>
@@ -63,44 +85,14 @@
   <table>
     <thead><tr><th>Tool</th><th>Works?</th><th>How to install</th></tr></thead>
     <tbody>
-      <tr><td>Claude desktop app (Cowork)</td><td>Yes, tested</td><td><a href="#cowork">Upload the plugin file</a> or <a href="#cowork-github">add it from GitHub</a></td></tr>
-      <tr><td>Claude Code (terminal, desktop or web)</td><td>Yes, tested</td><td><a href="#code">Two commands</a></td></tr>
-      <tr><td>Claude on the web (claude.ai)</td><td>Should work, not yet tested there</td><td><a href="#web">Upload the skill</a></td></tr>
+      <tr><td>Claude desktop app (Cowork)</td><td>Yes, tested</td><td><a href="#install">Add the marketplace</a></td></tr>
+      <tr><td>Claude Code (terminal, desktop or web)</td><td>Yes, tested</td><td><a href="#install">Add the marketplace</a>, or <a href="#code">two commands</a></td></tr>
+      <tr><td>Claude on the web (claude.ai)</td><td>Should work, not yet tested there</td><td><a href="#install">Add the marketplace</a></td></tr>
       <tr><td>Other assistants that read Agent Skills (Cursor, GitHub Copilot, Gemini CLI, Codex)</td><td>Should work, not yet tested</td><td><a href="#other">Copy the skill folder</a></td></tr>
       <tr><td>No AI at all</td><td>Yes</td><td>Use <a href="../write/">Liber Studio</a> in your browser: same converter, no install</td></tr>
     </tbody>
   </table>
   <p class="small">The plugin runs a small Node program on your computer, so the tool needs to be able to run commands.</p>
-
-  <h2 id="cowork">Install in the Claude desktop app: upload the file</h2>
-  <ol>
-    <li>Download <a href="liber.plugin" download>liber.plugin</a> (also on <a href="https://github.com/liberfree-org/liber/raw/main/books/plugin/liber.plugin">GitHub</a>).</li>
-    <li>In the Claude desktop app, open <strong>Cowork</strong>, then <strong>Customize</strong> in the sidebar, then <strong>Plugins</strong>.</li>
-    <li>Choose <strong>Add plugin</strong>, then <strong>Upload plugin</strong>, and pick the file you downloaded.</li>
-  </ol>
-
-  <h2 id="cowork-github">Install in the Claude desktop app: add it from GitHub</h2>
-  <p>This way Claude picks up new versions when you check for updates.</p>
-  <ol>
-    <li>In Cowork, open <strong>Customize</strong>, then <strong>Plugins</strong> (or <strong>Browse plugins</strong>).</li>
-    <li>Choose <strong>Add marketplace</strong> (sometimes a <strong>+</strong> button, then <strong>Add marketplace from GitHub</strong>) and enter <code>liberfree-org/plugins</code>.</li>
-    <li>Find <strong>liber</strong> in the list and choose <strong>Install</strong>.</li>
-  </ol>
-  <p class="small">Menu names can differ a little between app versions. Anthropic’s help: <a href="https://support.claude.com/en/articles/13837440">Use plugins in Claude</a> and <a href="https://claude.com/docs/cowork/guide/plugins">Cowork plugins guide</a>.</p>
-
-  <h2 id="web">Install in Claude on the web</h2>
-  <ol>
-    <li>Download <a href="enhanced-book.zip" download>enhanced-book.zip</a>. Leave it zipped.</li>
-    <li>In <a href="https://claude.ai/">Claude</a>, open <strong>Settings</strong>, then <strong>Capabilities</strong>, and turn on code execution.</li>
-    <li>Open <strong>Customize</strong>, then <strong>Skills</strong>, choose <strong>+</strong>, <strong>Create skill</strong>, <strong>Upload a skill</strong>, and pick the file.</li>
-    <li>Start a chat, attach the files of your book, and say <em>“Make a book from these files.”</em> Claude on the web can’t see a folder on your computer, and it doesn’t keep files between chats, so it gives you the finished folder to save.</li>
-  </ol>
-  <p class="small">Every Claude plan can add skills, though a long book can use up a free plan’s limit. Anthropic’s help: <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Use skills in Claude</a>.</p>
-
-  <h2 id="code">Install in Claude Code</h2>
-  <pre>/plugin marketplace add liberfree-org/plugins
-/plugin install liber@liber</pre>
-  <p>It needs Node 18 or later.</p>
 
   <h2 id="other">Other AI assistants</h2>
   <p>The plugin’s skill is a standard <a href="https://agentskills.io">Agent Skills</a> folder. Copy <a href="https://github.com/liberfree-org/plugins/tree/main/plugins/liber/skills/epub-to-liber">plugins/liber/skills/epub-to-liber</a> (the whole folder, with its <code>scripts</code>) into your assistant’s skills folder, for example <code>.cursor/skills</code>, <code>.github/skills</code> or <code>.gemini/skills</code>. Your assistant needs to be able to run Node 18 or later. Tell us how it went: <a href="https://github.com/liberfree-org/liber/issues">open an issue</a>.</p>

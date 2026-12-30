@@ -14,9 +14,11 @@ It runs the same code as [Liber Studio](https://liberfree.org/write/), on your o
 
 ## Install
 
-- **Claude desktop app (Cowork):** download [liber.plugin](https://liberfree.org/plugin/liber.plugin), then in Claude open **Customize › Plugins**, choose **Upload plugin** and pick the file. Or choose **Add marketplace** and enter `liberfree-org/plugins`. Steps with pictures: [liberfree.org/plugin](https://liberfree.org/plugin/).
-- **Claude Code:** `/plugin marketplace add liberfree-org/plugins`, then `/plugin install liber@liber`.
-- **Claude on the web or phone (claude.ai):** download [enhanced-book.zip](https://liberfree.org/plugin/enhanced-book.zip) and, on a computer, open **Customize › Skills › + › Create skill › Upload a skill**. Code execution must be on (**Settings › Capabilities**).
+- **Claude on the web or in the desktop app:** open [claude.ai/customize/plugins](https://claude.ai/customize/plugins), choose **Add › Add marketplace**, enter `liberfree-org/plugins`, then add **liber**. It is saved to your account, so Cowork and Claude Code get it too.
+- **Claude Code only:** `/plugin marketplace add liberfree-org/plugins`, then `/plugin install liber@liber`.
+- **From a file:** download [liber.plugin](https://liberfree.org/plugin/liber.plugin), then **Add › Upload plugin** on the same page.
+
+On the web, code execution must be on (**Settings › Capabilities**). More: [liberfree.org/plugin](https://liberfree.org/plugin/).
 
 Needs Node 18 or later where Claude runs commands (the Claude desktop app's workspace has it).
 
