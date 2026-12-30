@@ -28,19 +28,27 @@
 <!-- /site:header -->
 <main>
   <h1>Make a Liber book in Claude</h1>
-  <p>The Liber plugin teaches Claude to turn an EPUB into a Liber book: chapters as plain HTML, a stable ID on every paragraph so readers can link to any line, and one <code>.liber</code> file that opens anywhere. It also reads Word (.docx) and Markdown manuscripts.</p>
+  <p>The Liber plugin teaches Claude to turn an EPUB into a Liber book: chapters as plain HTML, a stable ID on every paragraph so readers can link to any line, and one <code>.liber</code> file that opens anywhere. It also makes a book from a whole folder of files.</p>
   <p>It runs the same code as <a href="../write/">Liber Studio</a>, on your computer. Nothing is uploaded. Claude adds what a converter can’t: it suggests which store pages to leave out, fills in missing details, describes pictures that have no description, and fixes what the checker finds.</p>
   <a class="btn primary" href="liber.plugin" download>Download liber.plugin</a>
-  <p class="small">Free and open source (MIT). Version 0.3.0. <a href="https://github.com/liberfree-org/liber/tree/main/plugins/liber">See the code on GitHub</a>.</p>
+  <p class="small">Free and open source (MIT). Version 0.4.0. <a href="https://github.com/liberfree-org/liber/tree/main/plugins/liber">See the code on GitHub</a>.</p>
 
-  <h2 id="enhanced">New: enhanced editions</h2>
-  <p>The plugin now has a second skill, <strong>enhanced-book</strong>. It adds what suits your book: notes, a who’s who, a timeline, a glossary, a map that follows the story, pictures beside the passage they show, and translations. Your text is never changed, everything Claude writes is labeled as AI, and each extra is tried before you get the book.</p>
+  <h2 id="enhanced">New: start from a folder</h2>
+  <p>Most authors keep a book in a folder: chapters in Word, pictures, recordings, a few old drafts. The skill called <strong>enhanced-book</strong> now starts there.</p>
+  <ol>
+    <li><strong>Name the folder once.</strong> Claude remembers it, so you can come back to the book later. It only reads the folder and never changes anything in it.</li>
+    <li><strong>See the book.</strong> Claude builds it in a new folder and shows it to you, as a page you can turn, wide or as a phone.</li>
+    <li><strong>Answer a few questions.</strong> If Claude can’t tell where a picture goes or which draft is the right one, it asks.</li>
+    <li><strong>Keep going.</strong> Add files to your folder, or ask for a change to the look, and Claude builds it again.</li>
+  </ol>
+  <p>It reads nearly any file: EPUB, Word, HTML, PDF, and plain text, and the usual types of pictures, film, and sound. A recording of a chapter plays while the page follows the voice. The timing is an estimate, so listen to the start of each one.</p>
+  <p>Claude can also add notes, a who’s who, a timeline, a glossary, a map that follows the story, and translations. Your text is never changed, everything Claude writes is labeled as AI, and each extra is tried before you get the book.</p>
   <p>Then you choose where it goes:</p>
   <ul>
     <li><strong>Bookstream:</strong> with your own free <a href="https://bookstream.global/account/">Bookstream account</a>. Claude prepares the submission, and you approve it before it is sent. Bookstream reviews every book.</li>
     <li><strong>Files, anywhere:</strong> a folder, a cloud drive, your own website, or another bookstore. You can have a <code>.liber</code>, a website, a copy that opens with a double-click, and an EPUB.</li>
   </ul>
-  <p>Say <em>“Make an enhanced edition of this book.”</em></p>
+  <p>Say <em>“Make a book from this folder.”</em> Later, say <em>“Go back to my book.”</em></p>
 
   <h2 id="what">What it does</h2>
   <ul>
@@ -85,7 +93,7 @@
     <li>Download <a href="enhanced-book.zip" download>enhanced-book.zip</a>. Leave it zipped.</li>
     <li>In <a href="https://claude.ai/">Claude</a>, open <strong>Settings</strong>, then <strong>Capabilities</strong>, and turn on code execution.</li>
     <li>Open <strong>Customize</strong>, then <strong>Skills</strong>, choose <strong>+</strong>, <strong>Create skill</strong>, <strong>Upload a skill</strong>, and pick the file.</li>
-    <li>Start a chat, attach your book, and say <em>“Make an enhanced edition of this book.”</em></li>
+    <li>Start a chat, attach the files of your book, and say <em>“Make a book from these files.”</em> Claude on the web can’t see a folder on your computer, and it doesn’t keep files between chats, so it gives you the finished folder to save.</li>
   </ol>
   <p class="small">Every Claude plan can add skills, though a long book can use up a free plan’s limit. Anthropic’s help: <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Use skills in Claude</a>.</p>
 
