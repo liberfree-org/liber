@@ -239,6 +239,43 @@ async function ownMapStyle(t) {
   must(asked.includes("own-style.json") && !asked.includes("basemap.json"), "the map ignores the style its book names");
 }
 
+/** The rough backup coastline shows only when the map's tiles do not come: not after one failed request, but always with
+    no signal. The tiles are made up here (empty ones: all sea), so any land on the map is the backup's. */
+async function backupCoast(t) {
+  if (t.size !== "laptop") return;
+  for (const [what, fails, online, wanted] of [["one tile fails", 1, true, false], ["every tile fails", 1e9, true, true], ["one tile fails with no signal", 1, false, true]]) {
+    const page = await t.context.newPage();
+    await page.addInitScript(({ fails, online }) => {
+      if (!online) Object.defineProperty(navigator, "onLine", { get: () => false });
+      let left = fails;
+      window.pmtiles = { Protocol: class { constructor() { this.tile = async (r) => {
+        if (r.type === "json") return { data: { tiles: [r.url + "/{z}/{x}/{y}"], minzoom: 0, maxzoom: 6 } };
+        if (left-- > 0) throw new Error("Failed to fetch");
+        await new Promise((ok) => setTimeout(ok, 300));
+        return { data: new ArrayBuffer(0) };
+      }; } } };
+    }, { fails, online });
+    await page.goto(`${t.site.base}/${t.book.slug}/${file(t.book)}`);
+    await settled(page);
+    await page.locator('.lx-fp [data-fp="map"]').click();
+    await page.waitForSelector(".lx-fp .lx-pin", { timeout: 20000 });
+    let land = false;
+    for (let n = 0; n < 12 && !(land && wanted); n++) {   /* 3 seconds: the coastline is a 1 MB file */
+      await page.waitForTimeout(250);
+      const shot = (await page.locator(".lx-fp .lx-map").first().screenshot()).toString("base64");
+      land = await page.evaluate(async (src) => {
+        const img = new Image(); img.src = "data:image/png;base64," + src; await img.decode();
+        const c = new OffscreenCanvas(img.width, img.height).getContext("2d"); c.drawImage(img, 0, 0);
+        const d = c.getImageData(0, 0, img.width, img.height).data; let n = 0;
+        for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - 0xf3) + Math.abs(d[i + 1] - 0xec) + Math.abs(d[i + 2] - 0xdc) < 9) n++;
+        return n > d.length / 4 / 20;
+      }, shot);
+    }
+    must(land === wanted, `the backup coastline ${wanted ? "is missing" : "stays"} when ${what}`);
+    await page.close();
+  }
+}
+
 async function lines(t) {
   await open(t, file(t.book));
   await press(t, t.page.locator(".lx-share-btn"));
@@ -565,7 +602,7 @@ async function membersOnly(t) {
 const CHECKS = [
   ["page turns", ALL, pageTurns], ["saved place", ALL, savedPlace], ["share link", ALL, shareLink], ["layers", ALL, layers], ["title notes", [TITLED], titleNotes],
   ["settings", ALL, settingsKept], ["search", ALL, search], ["offline", [PLAIN], readOffline],
-  ["lines", [POEMS], lines], ["story map", [MAPPED], storyMap], ["own map style", [MAPPED], ownMapStyle], ["read to me", [HEARD], readToMe], ["narrators", [HEARD], narrators], ["facing pages", [FACING], facing],
+  ["lines", [POEMS], lines], ["story map", [MAPPED], storyMap], ["own map style", [MAPPED], ownMapStyle], ["backup coast", [MAPPED], backupCoast], ["read to me", [HEARD], readToMe], ["narrators", [HEARD], narrators], ["facing pages", [FACING], facing],
   ["page color", [COLORED], pageColor],
   ["sounds", [TUNED], sounds],
   ["beside", [EDITIONS], beside],
