@@ -9,6 +9,7 @@ import { buildOpds } from "./opds.mjs";
 import { buildEpub } from "../tools/epub/liber2epub.mjs";
 import { pull, mediaFolders } from "../tools/media.mjs";
 import { terms, privacy } from "./legal.mjs";
+import { drawPathPictures } from "./path-pictures.mjs";
 import { isOutside, problems } from "./outside.mjs";
 import { COUNT, MAP_CODE, mapTemplate, streamBook } from "./stream.mjs";
 import { AWARD, WINNERS, monthName } from "../tools/site/award.mjs";
@@ -215,7 +216,7 @@ const page = ({ title, desc, body, depth, noindex, path, image, type = "website"
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:site_name" content="Bookstream">
 <meta property="og:type" content="${type}">
-${path != null ? `<link rel="canonical" href="${SITE}/${path}">\n<meta property="og:url" content="${SITE}/${path}">\n` : ""}${image ? `<meta property="og:image" content="${image.url}">\n<meta property="og:image:width" content="${image.w}">\n<meta property="og:image:height" content="${image.h}">\n<meta property="og:image:alt" content="${esc(image.alt)}">\n` : ""}<meta name="twitter:card" content="summary">\n${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` : ""}${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="stylesheet" href="${depth}store.css">
+${path != null ? `<link rel="canonical" href="${SITE}/${path}">\n<meta property="og:url" content="${SITE}/${path}">\n` : ""}${image ? `<meta property="og:image" content="${image.url}">\n<meta property="og:image:width" content="${image.w}">\n<meta property="og:image:height" content="${image.h}">\n<meta property="og:image:alt" content="${esc(image.alt)}">\n` : ""}<meta name="twitter:card" content="${image?.wide ? "summary_large_image" : "summary"}">\n${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` : ""}${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="stylesheet" href="${depth}store.css">
 ${FRAMED}
 <link rel="icon" href="${depth}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${depth}apple-touch-icon.png">
@@ -241,6 +242,7 @@ ${body}
 </html>
 `;
 
+const SPONSOR_MONTH = "$5 a month"; // the monthly Sponsor price, on /membership/ and the reading paths
 // A cover: the book's own for finished books, a typeset placeholder for planned ones.
 const hue = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 // Covers come in 400/600/900 px widths, WebP with JPEG fallback, so phones (3x) and laptops (2x)
@@ -592,6 +594,27 @@ writeFileSync(join(dist, "paths", "index.html"), page({
 <script defer src="../account.js"></script>
 <script defer src="../progress.js"></script>`,
 }));
+// The link-preview picture of each path (path-pictures.mjs), from the covers of its books on sale.
+const pathPictures = await drawPathPictures(pathsData.paths.map((p) => {
+  mkdirSync(join(dist, "paths", p.slug), { recursive: true });
+  return { path: p, covers: p.steps.map((s) => bySlug.get(s.book)).filter((b) => b.status === "live").map((b) => join(here, "site", "covers", `${b.slug}.jpg`)), out: join(dist, "paths", p.slug, "picture.jpg") };
+}).filter((x) => x.covers.length));
+// The fingerprint in the address makes LinkedIn and others fetch a changed picture.
+const pathMeta = (p) => pathPictures.has(p.slug)
+  ? { url: `${SITE}/paths/${p.slug}/picture.jpg?v=${pathPictures.get(p.slug)}`, w: 1200, h: 630, wide: true, alt: `${p.title}: a reading path on Bookstream` }
+  : coverMeta(bySlug.get(p.steps[0].book));
+// What the books on a path cost, when all of them on sale are $0.99. Sponsors don't see the offer (site/account.js).
+const pathPrice = (p) => {
+  const onSale = p.steps.map((s) => bySlug.get(s.book)).filter((b) => b.status === "live");
+  return onSale.length && onSale.every((b) => b.price === 99 && b.sponsor !== false)
+    ? `<p class="small path-price">Each book is $0.99, and yours to keep. <span data-not-sponsor hidden>Sponsors read every $0.99 book free, for ${SPONSOR_MONTH}. <a href="../../membership/">See membership ›</a></span></p>` : "";
+};
+// A path's note can link to a page here, as [Begin Again](/books/begin-again/), or to another site. A link to a book we don't have stops the build.
+const noteLinks = (t, slug) => linked(t).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (_, text, to) => {
+  const book = /^\/books\/([^/]+)\/$/.exec(to);
+  if (book && !bySlug.has(book[1])) throw new Error(`paths.json: the note of ${slug} links to ${to}, which isn't a book here.`);
+  return `<a href="${to}">${text}</a>`;
+});
 // Plain text with [title](https://...) links, as in a step's sources.
 const linked = (t) => esc(t).replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener"><cite>$1</cite></a>');
 for (const p of pathsData.paths) {
@@ -609,17 +632,18 @@ for (const p of pathsData.paths) {
   writeFileSync(join(dir, "index.html"), page({
     title: `${p.title} · Reading paths · Bookstream`,
     desc: p.goal || `${p.steps.length} books, in order: ${p.steps.map((s) => bySlug.get(s.book).title).join(", ")}.`,
-    depth: "../../", path: `paths/${p.slug}/`, image: coverMeta(bySlug.get(p.steps[0].book)),
+    depth: "../../", path: `paths/${p.slug}/`, image: pathMeta(p),
     body: `
 ${pathCount(p.slug)}
 <p class="crumbs"><a href="../">Reading paths</a></p>
 <h1>${esc(p.title)}</h1>
 ${p.goal ? `<p class="lede goal">${esc(p.goal)}</p>` : ""}
 <p class="small">${p.steps.length} books, in the order to read them${p.filling ? ". This path is still filling in: a new book joins it every day." : "."}</p>
+${pathPrice(p)}
 <div class="pg-top" data-pg-top data-books="${esc(pathBooks(p))}" hidden><p role="status"></p><div class="me-bar" aria-hidden="true"><i></i></div><a class="small" href="../../journey/">My reading journey ›</a></div>
 <p class="small" data-pg-out hidden><a href="../../account/?then=${encodeURIComponent(`/paths/${p.slug}/`)}">Join free or sign in</a> to tick off the books you finish.</p>
 <ol class="steps">${steps}</ol>
-${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p>' : ""}${p.note ? `<p class="small path-note">${esc(p.note)}</p>` : ""}
+${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p>' : ""}${p.note ? `<p class="small path-note">${noteLinks(p.note, p.slug)}</p>` : ""}
 <script defer src="../../account.js"></script>
 <script defer src="../../progress.js"></script>`,
   }));
@@ -638,7 +662,7 @@ const LEVELS = [
     cost: "Free", more: ["A verified email and a password"], button: ["Join free", "../account/?level=member"] },
   { name: "Sponsor", plus: "Everything in Member, plus:",
     benefits: ["Every $0.99 book free, to read and download", "Unlimited gifts: give those books to anyone, free"],
-    cost: "$50 a year or $5 a month", more: ["By card, or $40 a year in bitcoin"], button: ["Become a Sponsor", "../account/?level=sponsor"] },
+    cost: `$50 a year or ${SPONSOR_MONTH}`, more: ["By card, or $40 a year in bitcoin"], button: ["Become a Sponsor", "../account/?level=sponsor"] },
 ];
 const levelRows = (levels, cost) => `<div class="levels-box"><table class="levels">
 <thead><tr><th scope="col">Level</th><th scope="col">Benefits</th><th scope="col">Cost</th></tr></thead>
