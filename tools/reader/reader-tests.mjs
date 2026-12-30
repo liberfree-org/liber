@@ -223,6 +223,16 @@ async function readOffline(t) {
   await p.goto(url);
   await settled(p);
   must((await p.evaluate(look)).page === 2, "the place is lost offline");
+  /* A film in the book, asked for the way Safari does: in parts, and not played unless the type is right. */
+  const film = await p.evaluate(async (at) => {
+    const ask = async (range) => { const r = await fetch(at, { headers: range ? { Range: range } : {} }), b = new Uint8Array(await r.arrayBuffer()); return [r.status, r.headers.get("Content-Type"), r.headers.get("Content-Range"), b.length, b[0]].join(" "); };
+    const got = [await ask("bytes=0-1"), await ask("bytes=300-"), await ask("bytes=-10"), await ask("bytes=5000-"), await ask("")];
+    const c = await caches.open("liber-books-v1"), old = await (await c.match(at)).blob();   /* as an older app kept it */
+    await c.put(at, new Response(old, { headers: { "Content-Type": "application/octet-stream" } }));
+    return [...got, await ask("bytes=0-1")];
+  }, `${base}books/${t.book.slug}/media/film.mp4`);
+  const want = ["206 video/mp4 bytes 0-1/1000 2 0", "206 video/mp4 bytes 300-999/1000 700 49", "206 video/mp4 bytes 990-999/1000 10 237", "416  bytes */1000 0 ", "200 video/mp4  1000 0", "206 video/mp4 bytes 0-1/1000 2 0"];
+  film.forEach((x, i) => must(x.startsWith(want[i].trim()) || (i === 3 && x.startsWith("416")), `a film in a saved book answers "${x}", not "${want[i]}"`));
 }
 
 /** A book on map tiles of its own is drawn in the style it names, not the shared one, which knows nothing of its tiles. */

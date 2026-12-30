@@ -4,7 +4,7 @@
    relative to this file. */
 "use strict";
 var BASE = new URL("./", self.location).pathname;          /* e.g. /read/ */
-var SHELL = "liber-shell-v41";
+var SHELL = "liber-shell-v42";
 var BOOKS = "liber-books-v1";                               /* app.js writes books here */
 var SHELL_FILES = ["", "index.html", "app.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "catalog.json", "sync.js", "qrcode.js", "liber.js", "map/liber-map.js", "map/basemap.json"];
 
@@ -51,6 +51,23 @@ function scriptType(res, path) {
   return new Response(res.body, { status: res.status, headers: h });
 }
 
+/* Films and recordings inside a saved book. Safari plays them only if it can ask for them a part at a time (a Range
+   request, answered 206) and is told their type, which books kept before the app knew mp4, webm and wav don't have. */
+var PLAYS = { mp4: "video/mp4", m4v: "video/mp4", webm: "video/webm", mp3: "audio/mpeg", m4a: "audio/mp4", ogg: "audio/ogg", opus: "audio/ogg", wav: "audio/wav" };
+function playable(res, req, path) {
+  var type = PLAYS[(path.split(".").pop() || "").toLowerCase()];
+  if (!type) return null;
+  return res.blob().then(function (all) {
+    var m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("Range") || ""), size = all.size, h = { "Content-Type": type, "Accept-Ranges": "bytes" };
+    if (!m || (!m[1] && !m[2])) { h["Content-Length"] = size; return new Response(all, { headers: h }); }
+    var from = m[1] ? +m[1] : Math.max(0, size - m[2]), to = m[1] && m[2] ? Math.min(+m[2], size - 1) : size - 1;
+    if (from > to) return new Response("", { status: 416, headers: { "Content-Range": "bytes */" + size } });
+    h["Content-Range"] = "bytes " + from + "-" + to + "/" + size;
+    h["Content-Length"] = to - from + 1;
+    return new Response(all.slice(from, to + 1, type), { status: 206, headers: h });
+  });
+}
+
 self.addEventListener("fetch", function (e) {
   var req = e.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin || url.pathname.indexOf(BASE) !== 0) return;
@@ -76,7 +93,7 @@ self.addEventListener("fetch", function (e) {
   if (url.pathname.indexOf(BASE + "books/") === 0) {
     e.respondWith(caches.open(BOOKS).then(function (c) {
       return c.match(bookFile(req.url)).then(function (hit) {
-        if (hit) return req.mode === "navigate" ? withSync(hit) : scriptType(hit, url.pathname);
+        if (hit) return req.mode === "navigate" ? withSync(hit) : playable(hit, req, url.pathname) || scriptType(hit, url.pathname);
         return req.mode === "navigate" ? notHere(url.pathname) : new Response("", { status: 404 });
       });
     }));

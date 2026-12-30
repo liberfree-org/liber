@@ -63,6 +63,7 @@ async function packed(slug) {
     const name = join(e.parentPath, e.name).slice(dir.length + 1).split(sep).join("/");
     if (e.isFile() && !/(^|\/)\./.test(name)) files.set(name, name === "liber.js" ? "/* the reader this book was saved with */" : new Uint8Array(readFileSync(join(dir, name))));
   }
+  files.set("media/film.mp4", new Uint8Array(1000).map((x, i) => i % 251));   /* stands in for a film, to be asked for in parts */
   return Buffer.from(await packLiber(files));
 }
 export async function serve(reader) {
