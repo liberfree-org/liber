@@ -227,7 +227,7 @@ def prep(slugs):
             if r["slug"] in PICTURES_IN_TEXT:
                 cfg["images"] = True
             pub = cfg["published"] if isinstance(cfg["published"], int) else 0
-            if pub > 1930:   # US public domain only because the copyright was never renewed (Charlie, 12 Dec 2026)
+            if pub > datetime.date.today().year - 96:   # after the 95-year line: US public domain only because the copyright was never renewed (Charlie, 12 Dec 2026)
                 cfg["rightsRegion"] = "US"
                 cfg["rightsNote"] = (f"US public domain: first published {pub}, copyright not renewed "
                                      "(Standard Ebooks' US research). Still in copyright in the UK and EU.")
