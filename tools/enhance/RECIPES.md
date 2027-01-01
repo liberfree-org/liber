@@ -25,6 +25,10 @@ The queue's own rules stay where they are: [RUNBOOK.md](../queue/RUNBOOK.md) (or
   dash (which has hidden characters beside it) breaks it. The builders name each phrase they can't find.
 - **A reason is a sentence about this book.** `enhance.json` says `{"skip": {"map": "all of it happens in one house"}}`.
   "No time" is not a reason. Something worth doing later is: say what is missing.
+- **Gutenberg verse (When We Were Very Young).** `pg_convert` takes a div that holds a picture and under 400 characters
+  of text for a picture block and drops the text: move pictures out of poem divs first. Stanza classes vary
+  (`stanza`, `stanzax`, `stanzaxx`): match them all, or those stanzas come out as one long line. A refrain
+  repeats, so a note phrase must come from a line that is printed once.
 
 ## Each enhancement
 
