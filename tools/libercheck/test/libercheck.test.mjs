@@ -146,6 +146,14 @@ test("a post-1930 book passes when it is flagged US-only for non-renewal", async
   assert.ok(rules(bare).includes("rights/public-domain"));
 });
 
+test("US public domain moves each 1 January: a book 96 years old passes, one 95 years old fails", async () => {
+  const y = new Date().getUTCFullYear();
+  const old = await run(editBook((b) => { b.published = String(y - 96); }));
+  assert.ok(!rules(old).includes("rights/public-domain"));
+  const young = await run(editBook((b) => { b.published = String(y - 95); }));
+  assert.ok(rules(young).includes("rights/public-domain"));
+});
+
 test("--strict turns warnings into a fail", async () => {
   const rep = await run(editBook((b) => { b.edition = "Dec 2026"; }), { strict: true });
   assert.equal(rep.status, "fail");
