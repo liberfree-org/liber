@@ -1,0 +1,177 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Wang Lung’s China",
+ "description": "Northern Anhwei, where Wang Lung farms, and the southern city where the family lives through the famine.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. The book names neither Wang Lung’s town nor the southern city; their pins are placed where Pearl Buck lived, and are marked so.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "village",
+ "author": "Buck",
+ "view": {
+  "center": [
+   118.5,
+   33.0
+  ],
+  "zoom": 5.5,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "village",
+   "name": "Wang Lung’s village",
+   "lat": 33.633,
+   "lon": 116.98,
+   "region": "north",
+   "about": "The book names neither village nor town. Pearl Buck lived near Nanhsuchow (Suzhou, Anhui) in these years; the pin is placed there.",
+   "major": true,
+   "named": [
+    "c002-p0041",
+    "c003-p0004",
+    "c006-p0002",
+    "c007-p0005",
+    "c008-p0009",
+    "c009-p0007",
+    "c017-p0028",
+    "c018-p0004",
+    "c019-p0025",
+    "c021-p0079",
+    "c028-p0008",
+    "c029-p0045",
+    "c031-p0102"
+   ],
+   "first": "c002-p0041"
+  },
+  {
+   "id": "south",
+   "name": "The southern city",
+   "lat": 32.06,
+   "lon": 118.79,
+   "region": "south",
+   "about": "Unnamed in the book; usually taken to be Nanking, on the Yangtze, where Buck lived from 1920.",
+   "major": true,
+   "named": [
+    "c013-p0003",
+    "c019-p0029",
+    "c020-p0033",
+    "c023-p0001",
+    "c032-p0001"
+   ],
+   "first": "c011-p0013"
+  },
+  {
+   "id": "shantung",
+   "name": "Shantung",
+   "lat": 36.4,
+   "lon": 118.0,
+   "region": "north",
+   "about": "The northern province O-lan’s family came from in a famine year.",
+   "named": [
+    "c002-p0132",
+    "c009-p0018"
+   ],
+   "first": "c002-p0132"
+  },
+  {
+   "id": "soochow",
+   "name": "Soochow",
+   "lat": 31.3,
+   "lon": 120.585,
+   "region": "south",
+   "about": "Suzhou, a silk city of the Yangtze delta, home of Lotus.",
+   "named": [
+    "c006-p0038",
+    "c020-p0020",
+    "c031-p0013"
+   ],
+   "first": "c006-p0038"
+  },
+  {
+   "id": "hangchow",
+   "name": "Hangchow",
+   "lat": 30.274,
+   "lon": 120.155,
+   "region": "south",
+   "about": "Hangzhou, the other great silk city.",
+   "named": [
+    "c006-p0038"
+   ],
+   "first": "c006-p0038"
+  },
+  {
+   "id": "shanghai",
+   "name": "Shanghai",
+   "lat": 31.23,
+   "lon": 121.474,
+   "region": "south",
+   "about": "The great port, where the fashionable tailors were.",
+   "named": [
+    "c006-p0038"
+   ],
+   "first": "c006-p0038"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0041",
+   "kind": "scene",
+   "place": "village"
+  },
+  {
+   "at": "c002-p0132",
+   "kind": "mention",
+   "place": "shantung"
+  },
+  {
+   "at": "c006-p0038",
+   "kind": "mention",
+   "place": "soochow"
+  },
+  {
+   "at": "c011-p0013",
+   "kind": "route",
+   "route": [
+    "village",
+    "south"
+   ],
+   "label": "South by the railway in the famine"
+  },
+  {
+   "at": "c013-p0003",
+   "kind": "scene",
+   "place": "south"
+  },
+  {
+   "at": "c013-p0033",
+   "kind": "route",
+   "route": [
+    "south",
+    "village"
+   ],
+   "label": "Home again to the land"
+  }
+ ]
+}

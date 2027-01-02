@@ -1,0 +1,208 @@
+{
+ "id": "places",
+ "title": "Faulkner’s country",
+ "description": "Yoknapatawpha County, Memphis, and the South around them.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Jefferson and the Old Frenchman place are Faulkner’s inventions; their pins are placed at Oxford, Mississippi, and roughly south of it.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Faulkner",
+ "start": "frenchman",
+ "view": {
+  "center": [
+   -89.6,
+   34.4
+  ],
+  "zoom": 6,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "county",
+   "Yoknapatawpha County",
+   [
+    "county"
+   ]
+  ],
+  [
+   "south",
+   "Memphis and the South",
+   [
+    "south"
+   ]
+  ],
+  [
+   "abroad",
+   "Abroad",
+   [
+    "abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "jefferson",
+   "name": "Jefferson",
+   "lat": 34.3665,
+   "lon": -89.5193,
+   "region": "county",
+   "names": [
+    "Jefferson"
+   ],
+   "about": "Faulkner’s invented county seat, modeled on Oxford, Mississippi; the pin is placed there.",
+   "major": true
+  },
+  {
+   "id": "frenchman",
+   "name": "Old Frenchman place",
+   "lat": 34.24,
+   "lon": -89.62,
+   "region": "county",
+   "names": [
+    "Old Frenchman place"
+   ],
+   "about": "An invented ruin in the country outside Jefferson; its pin is placed roughly.",
+   "major": true
+  },
+  {
+   "id": "taylor",
+   "name": "Taylor",
+   "lat": 34.269,
+   "lon": -89.584,
+   "region": "county",
+   "names": [
+    "Taylor"
+   ],
+   "about": "A real village south of Oxford."
+  },
+  {
+   "id": "memphis",
+   "name": "Memphis",
+   "lat": 35.1495,
+   "lon": -90.049,
+   "region": "south",
+   "names": [
+    "Memphis"
+   ],
+   "about": "The city north of Faulkner’s country, where Miss Reba keeps her house.",
+   "major": true
+  },
+  {
+   "id": "starkville",
+   "name": "Starkville",
+   "lat": 33.4504,
+   "lon": -88.8184,
+   "region": "south",
+   "names": [
+    "Starkville"
+   ],
+   "about": "Home of the state agricultural college."
+  },
+  {
+   "id": "jackson",
+   "name": "Jackson",
+   "lat": 32.2988,
+   "lon": -90.1848,
+   "region": "south",
+   "names": [
+    "Jackson"
+   ],
+   "about": "The capital of Mississippi, Temple’s home."
+  },
+  {
+   "id": "birmingham",
+   "name": "Birmingham",
+   "lat": 33.5186,
+   "lon": -86.8104,
+   "region": "south",
+   "names": [
+    "Birmingham"
+   ],
+   "about": "The Alabama city where Popeye is arrested."
+  },
+  {
+   "id": "pensacola",
+   "name": "Pensacola",
+   "lat": 30.4213,
+   "lon": -87.2169,
+   "region": "south",
+   "names": [
+    "Pensacola"
+   ],
+   "about": "The Florida town where Popeye’s mother lives."
+  },
+  {
+   "id": "paris",
+   "name": "Luxembourg Gardens, Paris",
+   "lat": 48.8462,
+   "lon": 2.3372,
+   "region": "abroad",
+   "names": [
+    "Luxembourg Gardens"
+   ],
+   "about": "Where the book leaves Temple and her father."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   "known as the Old Frenchman place, built before the Civil War",
+   "frenchman"
+  ],
+  [
+   15,
+   "moonshiners and streetwalkers",
+   "jefferson"
+  ],
+  [
+   18,
+   "Miss Reba’s lap",
+   "memphis"
+  ],
+  [
+   31,
+   "in the Luxembourg Gardens",
+   "paris"
+  ]
+ ],
+ "routes": [
+  [
+   4,
+   "This is the road to Taylor",
+   [
+    "jefferson",
+    "taylor",
+    "frenchman"
+   ],
+   "Gowan and Temple’s drive toward Taylor"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "I’ll take you back to Memphis Sunday",
+   "memphis"
+  ],
+  [
+   3,
+   "He’s going to Starkville Saturday, to the baseball game",
+   "starkville"
+  ],
+  [
+   7,
+   "Judge Drake of Jackson",
+   "jackson"
+  ],
+  [
+   31,
+   "was arrested in Birmingham",
+   "birmingham"
+  ]
+ ],
+ "today": "world"
+}
